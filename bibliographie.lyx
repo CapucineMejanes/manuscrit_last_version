@@ -1,0 +1,5713 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass template_thesis/mythesis
+\begin_preamble
+\usepackage[most]{tcolorbox}
+\end_preamble
+\use_default_options true
+\master these.lyx
+\maintain_unincluded_children false
+\language french
+\language_package default
+\inputencoding utf8-plain
+\fontencoding global
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine natbib
+\cite_engine_type authoryear
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_minted 0
+\branch to do
+\selected 0
+\filename_suffix 0
+\color #faf0e6
+\end_branch
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style french
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Chapter
+État de l'art
+\begin_inset CommandInset label
+LatexCommand label
+name "chap:État-de-l'art"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Bibliographie sur la vitrification des déchets nucléaires
+\end_layout
+
+\begin_layout Subsection
+Les déchets nucléaires
+\end_layout
+
+\begin_layout Standard
+Le traitement des déchets issus des centrales est un des enjeux principaux
+ de l'industrie nucléaire.
+ Les déchets nucléaires sont définis comme des matériaux radioactifs pour
+ lesquels aucune utilisation ultérieure n'est prévue.
+ Ils sont classés en différents groupes en fonction de leur activité et
+ de leur durée de vie (qui correspond à la période sur laquelle les déchets
+ présentent une radioactivité importante).
+ On distingue alors 6 groupes de déchets radioactifs définis par l'Andra
+ (Agence Nationale pour la gestion des Déchets Radioactifs) 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{ANDRA}
+\end_layout
+
+\end_inset
+
+ : 
+\end_layout
+
+\begin_layout Itemize
+Les déchets à vie très courte (VTC)
+\end_layout
+
+\begin_layout Itemize
+Les déchets à très faible activité (TFA)
+\end_layout
+
+\begin_layout Itemize
+Les déchets à faible et moyenne activité et à vie courte (FMA-VC)
+\end_layout
+
+\begin_layout Itemize
+Les déchets à faible activité et à vie longue (FA-VL)
+\end_layout
+
+\begin_layout Itemize
+Les déchets à moyenne activité et à vie longue (MA-VL)
+\end_layout
+
+\begin_layout Itemize
+Les déchets à haute activité et à vie longue (HA-VL)
+\end_layout
+
+\begin_layout Standard
+Les déchets des cinq premiers groupes sont traités par décroissance radioactive
+ (VTC), par stockage de surface dans des usines (TFA, FMA-VC), ou par stockage
+ à faible profondeur (à l'étude pour les FA-VL).
+ Les deux dernières catégories (MA-VL et HA-VL) sont destinées à un stockage
+ géologique profond sur le centre de Mause/Haute-Marne (CMHM), qui hébergie
+ le projet Cigéo.
+ Les déchets radioactifs à haute activité et à vie longue sont les plus
+ dangereux en raison de leur très haute activité sur une longue période
+ : de l'ordre de plusieurs milliards de becquerels par gramme (Bq/g), avec
+ des demi-vies dépassant la trentaine d'années.
+ Ces déchets représentent 0.2% du volume totale de déchets mais 96% de la
+ radioactivité 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{ANDRA}
+\end_layout
+
+\end_inset
+
+.
+ Ils contiennent principalement des produits de fissions à vie longue et
+ des actinides mineurs dont les périodes radioactives peuvent atteindre
+ plus de 2 milliards d'années.
+ En France, les recherches portant sur l'immobilisation de ces déchets débutent
+ dans les années 50.
+ Le processus retenu est l'emprisonnement de la radioactivité au sein d'une
+ matrice de verre, retenu face à d'autres matrices telles que les matériaux
+ synthétiques en raison de leur faible porosité, leur capacité à incorporer
+ une grande quantité d'éléments, leur résistance à l'auto-irradiation ou
+ encore leur durabilité chimique notamment vis-à-vis de l'eau.
+ 
+\end_layout
+
+\begin_layout Standard
+Vers la fin des années 60, le Commissariat à l’énergie atomique (CEA) a
+ développé un procédé semi-industriel mis en place sur le site de Marcoule.
+ Après une phase d'industrialisation, ce procédé a été mis en œuvre sur
+ le site de La Hague au début des années 1990.
+ Le processus de vitrification des déchets nucléaires est initié par une
+ étape de calcination de la solution de déchets nitriques à 
+\begin_inset Formula $400\,°$
+\end_inset
+
+C afin de former un composé solide partiellement dénitré (appelé calcinât).
+ Il est ensuite introduit avec de ma fritte de verre dans le pot de fusion
+ métallique chauffé par induction indirecte (pot chaud) et mélangé à haute
+ température (environ 
+\begin_inset Formula $1100\,°$
+\end_inset
+
+C) pour conduire, après refroidissement, à un verre homogène.
+ Sous l'effet de la température, le mélange de calcinât et de fritte de
+ verre réagit pour former un liquide homogène, qui est ensuite coulé dans
+ des conteneurs en acier inoxydable.
+ Ces conteneurs, appelés colis sont progressivement refroidis, ce qui conduit
+ à la formation d'un verre solide dans lequel la radioactivité est confinée.
+ Les éléments radioactifs sont intégrés au sein de la structure moléculaire
+ du verre assurant ainsi un confinement à l'échelle atomique et non un enrobage
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{sfen_vitrification,cea_vitrification_creuset_froid}
+\end_layout
+
+\end_inset
+
+.
+ La stabilité du verre ainsi que sa résistance à la corrosion par l'eau
+ permettent d'envisager son stockage sur le long terme 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Gin2017}
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Afin d'accroître la capacité d'élaboration et éviter la corrosion des pots
+ de fusion, une nouvelle technologie a vu le jour dans les années 2000.
+ Il s'agit d'un four de fusion chauffé par induction directe (creuset froid)
+ Fig 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:creuset_froid"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+, qui permet d'atteindre des températures supérieures à celles accessibles
+ par le pot de fusion chauffé par induction indirecte.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename /nfs/home/catB/cm270055/Thèse/écrits/manuscrit/images/schema_vitrification.png
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Schéma d'un creuset froid utilisé pour la vitrification des déchets nucléaires,
+ CEA
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:creuset_froid"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Le four chauffé par induction directe tandis que ses parois sont refroidies
+ par circulation d'eau, permet la formation d'une couche solide de verre
+ à l'intérieur du creuset.
+ Ce dispositif permet ainsi l'atteinte de températures très élevées de l'ordre
+ de 
+\begin_inset Formula $1200-1300\,°$
+\end_inset
+
+C.
+\end_layout
+
+\begin_layout Standard
+Aujourd'hui, plus de 24000 colis vitrifiés ont été produits dans les ateliers
+ R7 et T7 de la Hague (Orano) et contiennent une activité totale de 
+\begin_inset Formula $4\times10^{8}$
+\end_inset
+
+ TBq 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{CEA_vitrif,CEA_Dechets_Radioactifs,gin_2013}
+\end_layout
+
+\end_inset
+
+.
+ Chaque colis pèse 490kg pour 400kg de déchets vitrifiés (déchets + matrice
+ de verre) 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Ghaleb2025Vitrification}
+\end_layout
+
+\end_inset
+
+ (cf maquette d'un colis vitrifié Fig.
+ Fig 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "maquette_csdv"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename images/colis-vitrifie.jpg
+	scale 60
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Maquette d'un colis vitrifié 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{andra_csdv}
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "maquette_csdv"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Actuellement, le verre utilisé dans le processus de vitrification est un
+ verre complexe de type aluminoborosilicaté contenant une trentaine d'éléments
+ différents.
+ Ce verre homogène est composé de nombreux éléments chimiques, dont environ
+ 70 à 80% massique représente des éléments non radioactif, principalement
+ du silicium SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+, du sodium Na
+\begin_inset Formula $_{2}$
+\end_inset
+
+O et du bore B
+\begin_inset Formula $_{2}$
+\end_inset
+
+O
+\begin_inset Formula $_{3}$
+\end_inset
+
+ représentant à eux trois quasiment 70% du verre R7/T7 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{cea2008_conditionnement_dechets}
+\end_layout
+
+\end_inset
+
+.
+ Cette composition a été établie en optimisant différents critères, dont
+ notamment les propriétés physico-chimiques (viscosité, conductivité, stabilité
+ thermique, altération par l'eau...).
+ Le reste, représentant environ 25% massique est composé des produits de
+ fissions comme des platinoïdes ou encore de l'oxyde de molybdène MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{advocate_2008}
+\end_layout
+
+\end_inset
+
+, des lanthanides (Ce, Pr, Nd, La...) et des actinides (Am, Cm...).
+ En fonction de leur concentration, ces différents éléments modifient la
+ structure du verre et ses propriétés physico-chimiques 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{McCloy2022}
+\end_layout
+
+\end_inset
+
+.
+ Par exemple, l'aluminium et le césium ont tendance à augmenter la vitesse
+ de silicatisation, c'est à dire la vitesse à laquelle le silicium se réorganise
+ pour former le réseau vitreux lors de l'élaboration.
+ Le magnésium quant à lui diminue la réactivité entre la fritte de verre
+ et le calcinât et est susceptible d'augmenter la cristallisation du verre.
+\end_layout
+
+\begin_layout Standard
+On s'intéresse dans cette étude à l'oxyde de molybdène MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ qui, au delà de 1.5mol% 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{schuller_2023}
+\end_layout
+
+\end_inset
+
+ et sous certaines conditions de composition et de température, entraîne
+ la formation de phases séparées et/ou de phases cristallines.
+ Ces différentes phases adviennent en raison d'un processus de séparation
+ de phase liquide-liquide qui se produit lorsque la température d'élaboration
+ est inférieure à la température de séparation de phase.
+ Les solutions de déchets issues du retraitement des combustibles Uranium-Molybd
+ène (UMO) utilisés dans des réacteurs Uranium Naturel Graphite Gaz (UNGG)
+ présentaient notamment d'importantes quantités d'oxyde de molybdène.
+ Une formulation de verre optimisée spécifiquement pour intégrer plus de
+ 6mol
+\begin_inset Formula $\%$
+\end_inset
+
+ de MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ a ainsi conduit à la formation d’une vitrocéramique présentant des phases
+ séparées partiellement cristallisées, enrichies en MoO3, dispersées dans
+ une matrice englobante enrichie en SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+ issues d’un processus de séparation de phase liquide-liquide lors de la
+ vitrification 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{schuller_2011}
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Le mécanisme de séparation de phase dans ce type de système complexe peut
+ s’illustrer de manière simplifiée par un mélange binaire SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+-MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ représenté schématiquement sur la Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:phase_diagrem_binaire"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ mettant en évidence l’immiscibilité des composés en fonction de la température.
+ Ce diagramme représente la lacune de miscibilité, région du diagramme de
+ phase dans laquelle un mélange binaire devient instable et tend à se séparer
+ spontanément en deux phases distinctes sous la température de séparation
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{pinet_2019}
+\end_layout
+
+\end_inset
+
+, chacune enrichie dans l’un des composants.
+ Cette zone est délimitée par la courbe binodale, à l’intérieur de laquelle
+ le système n’est pas thermodynamiquement stable.
+ Selon la composition initiale du mélange et de la température, la séparation
+ de phase peut se produire par nucléation et croissance (proche de la binodale,
+ pour des faibles ou fortes teneurs en MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+) ou par décomposition spinodale (au cœur de la lacune, pour des teneurs
+ intermédiaires en MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+).
+ Les premières mentions de ces deux instabilités provient des travaux de
+ Gibbs 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Gibbs1878}
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename images/PhaseDiagram.png
+	height 7cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset Argument 1
+status open
+
+\begin_layout Plain Layout
+Diagramme de séparation de phase pour un mélange binaire SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+-MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_inset
+
+Diagramme de séparation de phase pour un mélange binaire SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+-MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+.
+ La ligne rouge représente la ligne binodale, séparant les couples 
+\begin_inset Formula $(T,c)$
+\end_inset
+
+ donnant un mélange à une phase, des couples 
+\begin_inset Formula $(T,c)$
+\end_inset
+
+ entraînant de la séparation de phase.
+ En fonction de la composition en MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+, le régime de séparation de phase pourra être un régime de nucléation croissanc
+e, ou un régime de décomposition spinodale.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:phase_diagrem_binaire"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Dans le cas des verres nucléaires contenant de fortes teneurs en MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+, la présence d’une lacune de miscibilité entre les composés SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+ et MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ conduit à la formation d’une vitrocéramique lors du refroidissement pouvant
+ évoluer vers une distribution hétérogène de phases enrichies et appauvries
+ en certains éléments (par exemple le MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+) à l’origine de la modification des propriétés du verre à l’état liquide
+ et du matériau final après refroidissement en conteneur.
+\end_layout
+
+\begin_layout Standard
+Par exemple, lors de la phase d’élaboration des verres borosilicatés de
+ sodium riches en MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+, lorsque la température est supérieure à la température de séparation de
+ phase, le liquide est monophasé et homogène.
+ En revanche, dans le cas où la température est inférieure à la température
+ de séparation de phase, la quantité et la taille des phases enrichies en
+ MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ sont dépendantes de la concentration en MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ et de la température.
+ Une quantité de MoO
+\begin_inset Formula $_{3}>1.5\%$
+\end_inset
+
+ molaire peut conduire à la formation de phases de tailles importantes (de
+ 100 à 500 
+\begin_inset Formula $\mu$
+\end_inset
+
+m) pouvant impliquer des processus de sédimentation dû à un régime hydrodynamiqu
+e (
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Kroeker2016,schuller_2010,Nicoleau2015}
+\end_layout
+
+\end_inset
+
+).
+ La séparation de phase peut mener dans ce cas un liquide biphasique séparé
+ macroscopiquement.
+ Si la quantité de MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ est plus faible, on peut observer la formation de phases séparées dispersées
+ plus petites (quelques nanomètres) 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Pereira2025}
+\end_layout
+
+\end_inset
+
+.
+ Un régime diffusif peut intervenir et augmenter la taille des phases par
+ le phénomène de mûrissement d’Ostwald.
+ Les phases peuvent ensuite atteindre une taille plus importante au cours
+ du temps pouvant conduire in fine à des phénomènes hydrodynamiques.
+\end_layout
+
+\begin_layout Standard
+Lors du refroidissement des verres (coulée dans les conteneurs), des phases
+ séparées dispersées dans le verre peuvent se former.
+ Leurs tailles dépendent de quantité de MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ ainsi que de la vitesse de refroidissement du verre.
+ Plus la coulée est lente, plus les phases séparées formées ont une taille
+ importante.
+ Les phases séparées dispersées/isolées les unes des autres peuvent être
+ de l’ordre de la dizaine de nanomètres voire du micromètre.
+ En fonction de l’écart entre la température de séparation de phase et la
+ température de solidification, les phases séparées peuvent croître par
+ diffusion (mûrissement d’Ostwald) ou rentrer dans un régime hydrodynamique
+ conduisant à de la sédimentation et de la séparation de phase macroscopique
+ en deux liquides.
+ 
+\end_layout
+
+\begin_layout Standard
+Aussi, il est important de contrôler les cinétiques de formation des phases
+ séparées lors de l’élaboration et du refroidissement du verre afin de maîtriser
+ la microstructure et la morphologie du verre final en évitant la formation
+ de phases séparées macroscopiques, et en s’assurant du bon fonctionnement
+ du four de vitrification.
+\end_layout
+
+\begin_layout Standard
+Cette thèse s’inscrit dans le cadre du projet SIVIT (SImulation de la VITrificat
+ion) du CEA.
+ L’objectif est de simuler la cinétique de séparation de phase et de coalescence
+ d’un verre de type vitrocéramique, comprenant deux phases, dont une phase
+ enrichie en MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ et une phase silicatée.
+ Une approche simplificatrice est de représenter le verre complexe (contenant
+ une trentaine d’éléments) comme un système simplifié ternaire, avec deux
+ composants constitutifs de la fritte de verre, l’oxyde de silicium (SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+) et de sodium (Na
+\begin_inset Formula $_{2}$
+\end_inset
+
+O) et un composant pour les déchets, l’oxyde de molybdène (MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+Ce système ternaire est régi par la thermodynamique des éléments chimiques,
+ qu’il est donc essentiel de prendre en compte dans le cadre du projet.
+ Le choix du système étudié découle ainsi des recherches qui ont été menées
+ pour développer un modèle et une base thermodynamique sur le système ternaire
+ SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+-Na
+\begin_inset Formula $_{2}$
+\end_inset
+
+O-MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{bordier_2015}
+\end_layout
+
+\end_inset
+
+, ainsi que des études expérimentales sur ce même système 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Sugawara2024}
+\end_layout
+
+\end_inset
+
+.
+ Dans un cas de système ternaire, plus représentatif d'un verre complexe
+ que l'exemple binaire précédent, l'ajout d'un composant rend la thermodynamique
+ plus complexe, mais le principe reste similaire au cas binaire et sera
+ décrit par la suite.
+ Il est important de noter qu'en réalité, le système SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+-Na
+\begin_inset Formula $_{2}$
+\end_inset
+
+O-MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ est un système quaternaire, composé des éléments Si, O, Na et Mo.
+ On suppose ici que l'oxygène ne se déplace pas entre les molécules ou en
+ dehors, permettant de considérer le système stable SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+-Na
+\begin_inset Formula $_{2}$
+\end_inset
+
+O-MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Dans le cadre de cette étude, des verres de compositions 60SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+-40Na
+\begin_inset Formula $_{2}$
+\end_inset
+
+O-
+\begin_inset Formula $x$
+\end_inset
+
+MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ (
+\begin_inset Formula $x$
+\end_inset
+
+ compris entre 1 et 3
+\begin_inset Formula $\%$
+\end_inset
+
+) seront étudiés.
+ Une illustration de la morphologie des phases séparées enrichies en MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ et Na
+\begin_inset Formula $_{2}$
+\end_inset
+
+O correspond à un régime de gouttes dispersées dans une matrice vitreuse
+ continue enrichie en SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+ et Na
+\begin_inset Formula $_{2}$
+\end_inset
+
+O est présentée en Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:demixtion"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename images/Droplets.png
+	height 7cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset Argument 1
+status open
+
+\begin_layout Plain Layout
+Séparation de phase liquide/liquide pour un verre ternaire.
+\end_layout
+
+\end_inset
+
+Séparation de phase liquide/liquide pour un verre ternaire comprenant une
+ quantité d'oxyde de molybdène supérieure à 2%.
+ Image au microscope à balayage électronique, CEA.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:demixtion"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+La simulation mathématique de l’évolution temporelle de ce type de phases
+ séparées dispersées sous forme de gouttelettes, ainsi que leur regroupement
+ et leur sédimentation a été réalisée, en développant un modèle ternaire
+ basé sur la méthode du champ de phase couplée à une résolution numérique
+ de type Lattice Boltzmann 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{verdier_2022,Verdier_2024}
+\end_layout
+
+\end_inset
+
+.
+ Ces études ont conduit à une première série de simulations prenant en compte
+ les phénomènes hydrodynamiques et diffusifs notamment à travers le phénomène
+ de mûrissement d’Ostwald.
+ L'importance d'observer les différents phénomènes, thermodynamique et hydrodyna
+mique, provient des différents événements pouvant avoir lieu lors de la
+ vitrification des déchets nucléaires :
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Au sein du creuset froid 
+\series default
+: lors du mélange des déchets avec le verre, une quantité importante de
+ molybdène peut mener à la formation de phases enrichies en déchet, dont
+ la taille et la viscosité dépend de la quantité insérée.
+ Une grande quantité de MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ peut amener à la création de trop grosses gouttes et donc de la sédimentation
+ au sein du creuset froid à travers un régime hydrodynamique.
+ Si la quantité est suffisante, la séparation de phase peut mener à un verre
+ liquide à deux fluides différents.
+ Si la composition en molybdène est faible, on peut observer la création
+ de phases dispersées plus petites, et un régime diffusif peut intervenir
+ et augmenter la taille des grains par le phénomène de mûrissement d'Ostwald
+ qui sera décrit par la suite.
+ Les grains peuvent donc atteindre un taille plus importante, menant à des
+ phénomènes hydrodynamiques.
+ Lors de cette étape, la température est gardée constante par le creuset.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Au sein du colis vitrifié 
+\series default
+: lors du refroidissement, même pour des faibles quantité de molybdène,
+ des phases dispersées peuvent se créer, dont la taille dépend de la vitesse
+ de trempe et de coulée du verre.
+ Plus la coulée est lente, plus les grains créés auront une taille importante.
+ Si la quantité est assez faible, les grains seront de l'ordre de la dizaine
+ de nanomètres et les phases seront isolées les unes des autres.
+ Elles subiront tout de même le mûrissement d'Ostwald, amenant à une croissance
+ du rayon moyen.
+ Si le rayon augmente suffisamment, le régime hydrodynamique pourra également
+ intervenir.
+ Ici, la température diminue dans le temps.
+\end_layout
+
+\begin_layout Standard
+L'objectif est d'éviter la formation de percolation et la formation de structure
+s interconnectées de la phase riche en oxyde de molybdène afin d'assurer
+ la qualité du verre et le bon fonctionnement du four de vitrification.
+ Nous allons désormais décrire plus en détail le processus à l'étude menant
+ à deux phases distinctes au sein du verre.
+ Avant de nous pencher sur les méthodes utilisées dans la littérature, nous
+ allons tout d'abord décrire les mécanismes du mûrissement d'Ostwald qui
+ régit l'évolution des phases hors équilibre, et qui sera étudié dans la
+ suite du manuscrit.
+\end_layout
+
+\begin_layout Subsection
+Le mûrissement d'Ostwald
+\end_layout
+
+\begin_layout Standard
+Le phénomène de mûrissement d'Ostwald a été premièrement observé par Ostwald
+ en 1897, puis décrit mathématiquement par Lifshitz et Slyozov dans les
+ années 50 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{lifshitz_1961}
+\end_layout
+
+\end_inset
+
+.
+ Peu après et de manière indépendante, Wagner publia ses recherches sur
+ les mêmes phénomènes ce qui mena à des conclusions similaires sur les phénomène
+s de diffusion 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{wagner_1961}
+\end_layout
+
+\end_inset
+
+.
+ En raison de barrières géopolitiques, ces recherches sont restés déconnectées
+ pendant de nombreuses années jusqu'à ce qu'en 1975, Kahlweit rassembla
+ ces travaux sous le nom de théorie de Lifshitz-Slyozov-Wagner (LSW) du
+ mûrissement d'Ostwald 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{kahlweit_1975}
+\end_layout
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+Ce phénomène découle de la thermodynamique hors équilibre des systèmes diphasiqu
+es.
+ Si l'on considère des particules de tailles différentes, le mécanisme de
+ mûrissement d'Ostwald entraîne la dissolution progressive des petites particule
+s menant à un transfert de composition dans la système, au profit des plus
+ grosses particules.
+ Ce mécanisme provient de la différence de potentiel chimique entre les
+ particules, celui-ci étant inversement proportionnel au rayon de la particule.
+ En effet, la condition de Gibbs-Thomson, à l'origine du mécanisme, s'écrit
+ selon la relation suivante :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mu(R)=\mu_{\infty}+\frac{2\sigma\Omega}{R},
+\end{equation}
+
+\end_inset
+
+où 
+\begin_inset Formula $\sigma$
+\end_inset
+
+ est l'énergie d'interface, 
+\begin_inset Formula $R$
+\end_inset
+
+ le rayon de la particule, 
+\begin_inset Formula $\mu_{\infty}$
+\end_inset
+
+ le potentiel chimique de l'interface plane et 
+\begin_inset Formula $\Omega$
+\end_inset
+
+ le volume molaire.
+ Le flux de matière s’effectue donc des zones à fort potentiel chimique
+ vers celles à plus faible potentiel, c’est-à-dire des petites particules
+ vers les grandes, dans le but de diminuer l'énergie libre du système.
+ C'est ce que l'on peut observer sur le schéma en Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:schema_ostwald"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename images/schema_physique_thermo.pdf
+	height 7cm
+	BoundingBox 130bp 100bp 385bp 333bp
+	clip
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset Argument 1
+status open
+
+\begin_layout Plain Layout
+Schéma représentant les transferts de masse en fonction du potentiel chimique.
+\end_layout
+
+\end_inset
+
+Schéma représentant les transferts de masse des zones de fort potentiel
+ chimique (faible rayon) vers les zones de faible potentiel chimique (fort
+ rayon).
+ 
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:schema_ostwald"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Ce comportement peut également s’interpréter en termes de stabilité moléculaire.
+ En effet, une molécule située à l’interface possède moins de voisins, et
+ donc moins de liaisons, qu'une molécule au sein volume de la particule.
+ Les petites particules, ayant un rapport surface/volume plus élevé, contiennent
+ proportionnellement plus de molécules en surface, ce qui les rend moins
+ stables.
+ À l’inverse, pour des particules plus volumineuses, la majorité des molécules
+ possèdent un environnement stable en raison du nombre de liaison avec ses
+ voisins, et donc un environnement plus stable.
+ Ainsi, le système évolue naturellement vers une configuration où les grosses
+ particules croissent aux dépens des plus petites, réduisant ainsi l’énergie
+ libre totale.
+\end_layout
+
+\begin_layout Standard
+Ce mécanisme intervient dans de nombreuses applications, par exemple dans
+ les émulsions 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{taylor_1998}
+\end_layout
+
+\end_inset
+
+, dans les alliages multicomposants 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{umantsev_1993}
+\end_layout
+
+\end_inset
+
+, les nanocatalyseurs 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{hu_2021}
+\end_layout
+
+\end_inset
+
+ mais encore dans les nuages et gouttelettes atmosphériques 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{wood_2002}
+\end_layout
+
+\end_inset
+
+.
+ Enfin, ce phénomène intervient également dans les verres multicomposants
+ liquides lors d'un cas de séparation de phase 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Verdier_2024}
+\end_layout
+
+\end_inset
+
+.
+\begin_inset Newline newline
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{tcolorbox}[colback=gray!10, colframe=gray!50, title=Conclusion brève,
+ sharp corners, boxrule=0.5pt] Pour conclure cette section, le procédé de
+ vitrification est une technique de référence pour le traitement des déchets
+ radioactifs.
+ Cette étude s'inscrit dans le cadre d’une collaboration entre le CEA, EDF
+ et Orano, dont le but est de développer un verre vitrocéramique capable
+ d’augmenter la charge radioactive au sein d'un colis vitrifié, et de ce
+ fait de réduire le volume total de déchets à stocker.
+ Les recherches portent à la fois sur les aspects théoriques, expérimentaux
+ et numériques liés aux verres nucléaires.
+ Dans ce contexte, nous nous concentrons plus particulièrement sur la simulation
+ des phénomènes de démixtion dans les verres non homogènes, avec des faibles
+ concentrations en molybdène.
+ Les études précédentes ont permis de réaliser des premières simulations
+ sur les phénomènes thermodynamiques et hydrodynamiques.
+ Toutefois, ces travaux portent uniquement sur des compositions vitreuses
+ arbitraires, ce qui limite leur capacité à modéliser des verres nucléaires
+ réels en intégrant simultanément les paramètres hydrodynamiques et thermodynami
+ques.
+  La suite de ce chapitre présente les approches de modélisation et de simulatio
+n employées pour modéliser les systèmes vitreux diphasiques, telles qu’elles
+ sont décrites dans la littérature, et qui constituent la base de notre
+ démarche.
+ 
+\backslash
+end{tcolorbox} 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Bibliographie sur les méthodes à champ de phase
+\end_layout
+
+\begin_layout Standard
+Les méthodes à champ de phase sont des approches numériques permettant de
+ modéliser l’évolution d’interfaces, sans suivre explicitement leur position.
+ Elles utilisent une variable d’ordre continue pour décrire la transition
+ entre les phases.
+ Cette partie est dédiée à la description des éléments fondamentaux des
+ méthodes à champ de phase ainsi que les raisons de son utilisation dans
+ cette étude.
+\end_layout
+
+\begin_layout Subsection
+Origines et utilisation des méthodes à champ de phase
+\end_layout
+
+\begin_layout Standard
+Les deux objectifs principaux de la modélisation des phénomènes intervenant
+ dans les verres nucléaires hétérogènes sont de suivre l’évolution de l’interfac
+e entre les différentes phases mais également de pouvoir considérer les
+ phénomènes thermodynamiques ayant lieu, et donc d'utiliser un modèle thermodyna
+miquement cohérent.
+ Ce point est particulièrement important en raison de l'utilisation de données
+ thermodynamiques issues des bases CALPHAD.
+ La manière dont sont obtenues ces données doit être cohérente avec le modèle
+ utilisé, afin de les prendre en compte correctement.
+ Pour ces différentes raisons, le choix d'une méthode à champ de phase est
+ pertinent afin de représenter l'interface entre les deux phases du système,
+ la phase enrichie en molybdène, et la phase silicatée, tout en prenant
+ en compte la thermodynamique.
+ En effet, nous expliciterons par la suite l'origine thermodynamique de
+ la méthode utilisée.
+ Cette méthode a pour but de modéliser des systèmes multiphases en réalisant
+ un suivi d'interface indirecte entre ces dernières grâce à une équation
+ d'interface issue de la thermodynamique.
+ L’appellation 
+\begin_inset Quotes fld
+\end_inset
+
+indirecte
+\begin_inset Quotes frd
+\end_inset
+
+ du suivi d'interface provient du fait que l'on ne suit pas la position
+ exacte de cette interface, mais l'on résout un champ continu 
+\begin_inset Formula $\phi$
+\end_inset
+
+ dans tout le domaine.
+ Cette grandeur varie entre deux valeurs distincte dans chaque phase, par
+ exemple 
+\begin_inset Formula $\phi_{0}$
+\end_inset
+
+ et 
+\begin_inset Formula $\phi_{1}$
+\end_inset
+
+ pour deux phases 
+\begin_inset Formula $0$
+\end_inset
+
+ et 
+\begin_inset Formula $1$
+\end_inset
+
+.
+ Dans ce cas, on peut définir 
+\begin_inset Formula $\frac{\phi_{0}+\phi_{1}}{2}$
+\end_inset
+
+ comme la position exacte de l'interface entre les deux phases.
+ Cette méthode est aujourd'hui utilisée dans divers domaines de la physique,
+ notamment dans les phénomènes de solidification 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{karma_2002,Zhao_2019}
+\end_layout
+
+\end_inset
+
+, l'étude des fractures 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{bourdin_2000,karma_2001,Ambati_2015}
+\end_layout
+
+\end_inset
+
+ ou encore les écoulements multiphasiques 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{sun_2007,fakhari_2017}
+\end_layout
+
+\end_inset
+
+.
+ Contrairement à d'autres approches souvent utilisées avec la méthode de
+ Boltzmann sur réseau, comme par exemple la méthode pseudo-potentielle 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{shan_chen_1993, sbragaglia_2007, li_2012}
+\end_layout
+
+\end_inset
+
+ ou la méthode du gradient de couleur 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{gunstensen_1993,leclaire_2017}
+\end_layout
+
+\end_inset
+
+, la méthode à champ de phase a une réelle origine thermodynamique, justifiant
+ son utilisation dans cette étude.
+\begin_inset Newline newline
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+L'idée de modéliser les états thermodynamiques de systèmes multiphasiques
+ fut introduite par Van der Walls 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{VDW_1979}
+\end_layout
+
+\end_inset
+
+, qui considère les effets capillaires comme provenant de la continuité
+ de la densité à l'interface entre deux phases.
+ Dans les années 1960, le modèle de Landau est utilisé pour décrire les
+ transitions de phases en introduisant l'idée d'un paramètre d'ordre.
+ Cette théorie, datant des années 1930 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{LANDAU1936}
+\end_layout
+
+\end_inset
+
+, à permis le développement des méthodes d'interfaces diffuse au lieu de
+ discrète.
+ Tout d'abord, la théorie de Landau dans les années 1930 est appliquée aux
+ transitions de phases.
+ Par la suite, en 1947, ce modèle est appliqué à la supraconductivité avec
+ la théorie de Gintzburg-Landau.
+ C'est dans les années 1950-1960 que ces modèles se généralise à d'autres
+ phénomènes, et l'apparition des méthodes numériques associées en 1970 a
+ ouvert le champ de possibles.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Équation de Cahn Hilliard
+\end_layout
+
+\begin_layout Standard
+En 1958, Cahn et Hilliard 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{cahn_hilliard}
+\end_layout
+
+\end_inset
+
+ introduisent une équation variationnelle sur un paramètre d'ordre 
+\begin_inset Formula $c$
+\end_inset
+
+, représentant à la fois l'interface et les grandeurs macroscopiques (par
+ exemple la densité, la composition, etc.).
+ Cette équation inclut un terme de diffusion (représentatif de l'équation
+ cinétique) et un terme de gradient (représentatif de l'énergie libre),
+ permettant de représenter des interfaces diffuses.
+ Cette équation permet d'étudier les transitions de phases de second ordre,
+ comme la décomposition spinodale 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Cahn1965,Cahn1998}
+\end_layout
+
+\end_inset
+
+.
+ Elle s'obtient à partir d'une fonctionnelle d'énergie libre 
+\begin_inset Formula $\mathscr{F}=\int F(c)dV$
+\end_inset
+
+ dont l'expression sera décrite ultérieurement à travers l'expression suivante
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial c}{\partial t}=\boldsymbol{\nabla}\cdot\Bigg(M\boldsymbol{\nabla}\Big(\frac{\delta\mathscr{F}}{\delta c}\Big)\Bigg),
+\end{equation}
+
+\end_inset
+
+où 
+\begin_inset Formula $M$
+\end_inset
+
+ représente la mobilité de dimension [L]
+\begin_inset Formula $^{5}$
+\end_inset
+
+/[E][T], paramètre qui influence la vitesse de déplacement de l'interface.
+ Cette équation assure la minimisation de l'énergie libre ainsi que la conservat
+ion du paramètre d'ordre.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Équation d'Allen Cahn
+\end_layout
+
+\begin_layout Standard
+Inspirée de ce modèle est née l'équation d'Allen-Cahn 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{allen_cahn}
+\end_layout
+
+\end_inset
+
+, dont la résolution permet d'étudier le processus de transition de phase
+ du premier ordre (par exemple nucléation-croissance) avec un paramètre
+ d'ordre 
+\begin_inset Formula $\phi$
+\end_inset
+
+ non conservée.
+ Dans ce modèle, l'interface représentée par la variable 
+\begin_inset Formula $\phi$
+\end_inset
+
+ est découplée de la grandeur macroscopique, et le système est alors représenté
+ par une équation d'interface et une équation sur la grandeur macroscopique.
+ L'équation d'interface est obtenue par minimisation de la fonctionnelle
+ 
+\begin_inset Formula $\mathscr{F}$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\phi}{\partial t}=-\mathcal{M}_{\phi}\frac{\delta\mathscr{F}}{\delta\phi},
+\end{equation}
+
+\end_inset
+
+où 
+\begin_inset Formula $\mathcal{M}_{\phi}$
+\end_inset
+
+ représente cette fois-ci la mobilité de l'interface de dimension [L]
+\begin_inset Formula $^{3}$
+\end_inset
+
+/[E][T].
+ L'obtention de cette équation sera explicitée dans la suite du chapitre.
+ 
+\end_layout
+
+\begin_layout Standard
+Ces deux équations sont issues d'une fonctionnelle d'énergie libre 
+\begin_inset Formula $\mathscr{F}$
+\end_inset
+
+ permettant aux modèles d'être thermodynamiquement consistant.
+ Le couplage thermodynamique a lieu à travers le choix de l'énergie libre.
+ On remarque que l'équation de Cahn-Hilliard est d'ordre 4 en espace contre
+ 2 pour l'équation d'Allen-Cahn, ce qui implique une résolution numérique
+ plus simple pour l'équation d'Allen-Cahn.
+ 
+\end_layout
+
+\begin_layout Standard
+Afin de justifier la méthode que nous utiliserons par la suite, nous commençons
+ par introduire certains concepts thermodynamiques.
+ Tout d'abord, les deux différents phénomènes de séparation de phase : la
+ décomposition spinodale et la nucléation-croissance, interviennent sous
+ différentes conditions énergétiques.
+ Si l'on considère un mélange binaire de deux composants 
+\begin_inset Formula $A$
+\end_inset
+
+ et 
+\begin_inset Formula $B$
+\end_inset
+
+, on peut représenter l'énergie libre du système en fonction de la composition
+ sous la forme d'un double puits.
+ Un état instable correspondant à un maximum local d'énergie (partie concave,
+ à l'intérieur de la binodale) entraîne l'apparition spontanée de deux phases,
+ c'est à dire la décomposition spinodale.
+ Les positions métastables correspondant à des minimums locaux (parties
+ convexes, aux extrémités de la binodale) entraînent la nucléation-croissance
+ (Fig 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Énergie-libre-c-1-1"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename /nfs/home/catB/cm270055/Thèse/écrits/manuscrit/images/f_c_binaire.pdf
+	width 7cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset Argument 1
+status open
+
+\begin_layout Plain Layout
+Énergie libre en fonction de la composition.
+\end_layout
+
+\end_inset
+
+Énergie libre 
+\begin_inset Formula $F$
+\end_inset
+
+ en fonction de la composition.
+ On y représente les deux états énergétiques importants, la position instable
+ où l'absence de barrière énergétique entraîne l'apparition spontanée de
+ deux phases (décomposition spinodale), tandis que les états métastables
+ correspondent au phénomène de nucléation-croissance.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Énergie-libre-c-1-1"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Ces deux phénomènes peuvent être résumés par le signe de la dérivée seconde
+ de l'énergie libre par rapport à la variable composition, donnant les condition
+s suivantes pour les deux différents mécanismes :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\frac{\partial^{2}F(c)}{\partial c^{2}}<0 & \quad\text{Décomposition spinodale,}\\
+\frac{\partial^{2}F(c)}{\partial c^{2}}>0 & \text{\quad Nucléation-croissance, }
+\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Ce profil d'énergie est valable à température fixée.
+ Ainsi, toutes les températures ne donneront pas la possibilité d'obtenir
+ deux phases séparées.
+ Augmenter la température au-delà de la température critique entraîne la
+ disparition des puits d'énergies et donc l'impossibilité d'observer deux
+ phases distinctes mais seulement une phase homogène.
+ En effet, augmenter la température fait passer le système au dessus de
+ la ligne binodale, dans la zone monophasique (Fig 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:phase_diagrem_binaire"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+L'obtention des profils d'énergies pour un mélange binaire se fait grâce
+ aux bases de données thermodynamiques de type CALPHAD (CALculation of PHAse
+ Diagram).
+ Cette méthode est une approche thermodynamique permettant de calculer les
+ diagrammes de phases ainsi que les équilibres de phases dans des systèmes
+ multi-composants de différente nature (alliages métalliques, oxydes, silicates,
+ etc.).
+ Elle repose sur des approximations d’énergie libre de Gibbs pour chaque
+ phase, ajustées à partir de données expérimentales et/ou de calculs.
+ L'énergie dépend de la composition de chaque phase mais également de la
+ température.
+ Il est important de noter que pour simplifier cette étude, on considère
+ des phénomènes isothermes, et donc aucun couplage à la température (outre
+ les données thermodynamiques obtenues à une température donnée).
+ Les méthodes CALPHAD sont développées à l'aide d'un modèle d'énergie libre
+ qui peut prendre différentes formes, dont des formes quadratiques.
+ Les travaux de Verdier 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{verdier_2022}
+\end_layout
+
+\end_inset
+
+ s'appuient sur l'approximation du double puits par deux fonctions paraboliques
+ pour chaque phase 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Choudhury_2012}
+\end_layout
+
+\end_inset
+
+, comme on peut le voir en Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Énergie-libre_approx"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+, utilisant le même modèle quadratique que la méthode CALPHAD.
+ En revanche, cette approximation fait disparaître les informations de la
+ partie concave du double puits, rendant alors impossible la décomposition
+ spinodale.
+ Comme nous l'avons mentionné précédemment, la séparation de phase pour
+ un système pauvre en molybdène survient par nucléation et croissance et
+ non par décomposition spinodale.
+ 
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename /nfs/home/catB/cm270055/Thèse/écrits/manuscrit/images/double_well_approx.pdf
+	width 7cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset Argument 1
+status open
+
+\begin_layout Plain Layout
+Approximation quadratique des deux puits d'énergies dans un cas binaire.
+\end_layout
+
+\end_inset
+
+Approximation quadratique des deux puits d'énergies correspondant chacun
+ à une phase 
+\begin_inset Formula $0$
+\end_inset
+
+ ou 
+\begin_inset Formula $1$
+\end_inset
+
+ dans un cas binaire.
+ On remarque la perte d'information sut la partie concave du double puits,
+ qui correspond à la décomposition spinodale.
+ On ne pourra donc pas simuler ce phénomène avec cette hypothèse.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Énergie-libre_approx"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On représente en Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Énergie-libre_approx"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ la tangente commune aux deux paraboles, dont la pente représente le potentiel
+ chimique 
+\begin_inset Formula $\mu$
+\end_inset
+
+, variable conjuguée de la composition.
+ Les points des paraboles appartenant à la tangente commune sont les composition
+s de coexistence, c'est ce qu'on appelle les compositions d'équilibre 
+\begin_inset Formula $c_{\alpha,\text{eq}}$
+\end_inset
+
+.
+ Ces points peuvent être des minimums locaux des paraboles.
+ 
+\end_layout
+
+\begin_layout Standard
+Les travaux de Verdier 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{verdier_2022, Verdier_2024}
+\end_layout
+
+\end_inset
+
+ utilisent donc l'équation d'Allen-Cahn pour étudier le phénomène de nucléation-
+croissance.
+ La suite de cette section est consacrée à la dérivation de l’équation d’interfa
+ce à partir de considérations thermodynamiques fondamentales.
+\end_layout
+
+\begin_layout Standard
+Pour résumer, nous listons ici les raisons principales poussant à l'utilisation
+ du modèle Allen-Cahn :
+\end_layout
+
+\begin_layout Itemize
+Résolution moins coûteuse numériquement que l'équation de Cahn Hilliard.
+\end_layout
+
+\begin_layout Itemize
+Les énergies libres sont approximées par des paraboloïdes dans chaque phase
+ pour simplifier le développement du modèle et le lien avec les bases de
+ données de type CALPHAD.
+\end_layout
+
+\begin_layout Itemize
+Adapté pour du suivi d'interface (découplage de l'équation d'interface avec
+ les autres équations).
+\end_layout
+
+\begin_layout Itemize
+L'enjeu principal est d'observer l'évolution des phases dans le temps.
+\end_layout
+
+\begin_layout Standard
+En revanche, il est impossible d'observer la création des phases depuis
+ un mélange homogène.
+ Les simulations nécessitent une initialisation de phases déjà séparées.
+ Maintenant que le choix du modèle d’Allen-Cahn a été justifié, nous allons
+ à présent en décrire plus en détail les fondements et les principales caractéri
+stiques.
+\end_layout
+
+\begin_layout Subsection
+Description de la méthode d'Allen Cahn
+\end_layout
+
+\begin_layout Standard
+Dans cette partie, on présente les bases de l'équation d'Allen Cahn afin
+ de pouvoir dans la suite décrire les particularités du modèle lié aux verres.
+ Davantage de détails peuvent être trouvés dans la littérature 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{kruger_2016, allen_cahn,cahn_hilliard}
+\end_layout
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Obtention de l'équation d'Allen-Cahn
+\end_layout
+
+\begin_layout Standard
+Pour obtenir une équation d'évolution temporelle, on cherche à modéliser
+ la transition de phase des particules, passant localement d'une valeur
+ de paramètre d'ordre 
+\begin_inset Formula $\phi_{0}$
+\end_inset
+
+ à 
+\begin_inset Formula $\phi_{1}$
+\end_inset
+
+.
+ La valeur du paramètre d'ordre ne devant pas être conservée, on cherche
+ à obtenir une équation de la forme suivante :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\phi}{\partial t}=S.
+\end{equation}
+
+\end_inset
+
+Or, la diminution de l'énergie du système pour se rapprocher d'un équilibre
+ impose 
+\begin_inset Formula $\frac{\partial\mathscr{F}}{\partial t}<0$
+\end_inset
+
+.
+ On peut écrire la condition suivante sur l'évolution de l'énergie libre
+ 
+\begin_inset Formula $\mathscr{F}$
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\mathscr{F}}{\partial t}=\int_{V}\frac{\partial\phi}{\partial t}\frac{\delta\mathscr{F}}{\delta\phi}=\int_{V}S\frac{\delta\mathscr{F}}{\delta\phi}.
+\end{equation}
+
+\end_inset
+
+Afin d'assurer que ce terme est négatif, le choix du terme 
+\begin_inset Formula $S$
+\end_inset
+
+ est choisi sous la forme suivante :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+S=-\mathcal{M}_{\phi}\frac{\delta\mathscr{F}}{\delta\phi},
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+où 
+\begin_inset Formula $\mathcal{M}_{\phi}$
+\end_inset
+
+ représente la mobilité de l'interface, comme définie précédemment.
+ En imposant cette mobilité comme un paramètre positif, l'évolution de l'énergie
+ libre s'écrit alors : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\mathscr{F}}{\partial t}=\int_{V}-\mathcal{M}_{\phi}\Big(\frac{\delta\mathscr{F}}{\delta\phi}\Big)^{2}<0.
+\end{equation}
+
+\end_inset
+
+On peut alors écrire l'équation d'évolution du paramètre d'ordre 
+\begin_inset Formula $\phi$
+\end_inset
+
+ : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\phi}{\partial t}=-\mathcal{M}_{\phi}\frac{\delta\mathscr{F}}{\delta\phi}.\label{eq:allen_cahn-1}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Cette équation n'est pas conservative.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Énergie libre sans couplage
+\end_layout
+
+\begin_layout Standard
+Dans un cas stationnaire, l'expression de l'énergie libre est composée de
+ deux termes liés à l'énergie de l'interface représentée par la variable
+ 
+\begin_inset Formula $\phi$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mathscr{F}[\phi]=\int_{V}Hf_{\text{dw}}(\phi)+\frac{\zeta}{2}|\nabla\phi|^{2}dV,\label{eq:fonctionnelle}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+où 
+\begin_inset Formula $H$
+\end_inset
+
+ (
+\begin_inset Formula $E.L^{-3}$
+\end_inset
+
+) est la barrière énergétique du double puits.
+ Ce double puits respecte les conditions 
+\begin_inset Formula $f_{dw}(\phi_{0})=f_{\text{dw}}(\phi_{1})=0$
+\end_inset
+
+ et est donc différent de 0 à l'interface.
+ Le second terme représente l'énergie de gradient avec 
+\begin_inset Formula $\zeta$
+\end_inset
+
+ (
+\begin_inset Formula $E.L^{-1}$
+\end_inset
+
+) le poids du gradient d'énergie par rapport au double puits d'énergie.
+ Le second terme permet de lisser l'interface en évitant les transitions
+ abruptes.
+ L'équilibre de ces deux termes permets d'obtenir la structure diffuse de
+ l'interface.
+ Afin d'obtenir un profil d'équilibre de l'interface, on cherche à obtenir
+ une solution analytique à l'équation :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\delta\mathscr{F}}{\delta\phi}=0.
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Cette équation traduit le fait qu'une interface à l'équilibre minimise l'énergie
+ du système.
+ On obtient alors l'équation d'Euler-Lagrange suivante :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\delta\mathscr{F}}{\delta\phi}=\frac{\partial f}{\partial\phi}-\nabla\cdot\Bigg(\frac{\partial f}{\partial(\nabla\phi)}\Bigg)=0,
+\end{equation}
+
+\end_inset
+
+où l'on a défini la densité d'énergie libre 
+\begin_inset Formula $f(\phi)=Hf_{dw}(\phi)+\frac{\zeta}{2}|\nabla\phi|^{2}dV$
+\end_inset
+
+.
+ Développer cette équation permet d'obtenir la formulation suivante :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+Hf_{dw}^{'}(\phi)-\zeta\nabla^{2}\phi=0.
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+En multipliant cette équation par 
+\begin_inset Formula $\nabla\phi$
+\end_inset
+
+ et en intégrant par rapport à 
+\begin_inset Formula $\boldsymbol{x}$
+\end_inset
+
+, on trouve l'équation suivante : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\zeta}{2}(\nabla\phi)^{2}=Hf_{\text{dw}}(\phi).\label{eq:phi_grad}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+En choisissant 
+\begin_inset Formula $\phi_{0}=0$
+\end_inset
+
+, 
+\begin_inset Formula $\phi_{1}=1$
+\end_inset
+
+ comme valeurs pour chaque phase, on peut définir la forme suivante pour
+ la fonction double puits idéale :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+f_{\text{dw}}(\phi)=8\phi^{2}(1-\phi)^{2},
+\end{equation}
+
+\end_inset
+
+dont on peut voir le profil en Fig 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Double-puit-idéal"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ On remarque que cette fonction vaut 0 dans les phases et 0.5 à l'interface.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename images/double_puit.pdf
+	height 7cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Double puits idéal.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Double-puit-idéal"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+En remplaçant cette fonction double puits dans l'équation 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:phi_grad"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+, on obtient alors la solution en tangente hyperbolique suivante pour l'indicatr
+ice de phase 
+\begin_inset Formula $\phi(x)$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\phi(x)=\frac{1}{2}\Big(1+\text{tanh}(\frac{2x}{W})\Big),
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+où l'épaisseur de l'interface 
+\begin_inset Formula $W$
+\end_inset
+
+ est introduite et définie par la relation : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+W=\sqrt{\frac{\zeta}{H}}.\label{eq:interface}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Ce profil est observable en Fig 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:profil_phi"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ Les deux phases 0 et 1 sont définies comme étant tous les points de l’espace
+ où respectivement 
+\begin_inset Formula $\phi=0$
+\end_inset
+
+ et 
+\begin_inset Formula $\phi=1$
+\end_inset
+
+.
+ Le profil de l'interface sera généralement proche de cette solution d'équilibre
+ sur tout le domaine.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename /home/catB/cm270055/These/écrits/manuscrit_remanie/images/diffuse_interface.pdf
+	height 7cm
+	BoundingBox 30bp 0bp 380bp 226bp
+	clip
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset Argument 1
+status open
+
+\begin_layout Plain Layout
+Profil de l'indicatrice de phase.
+ 
+\end_layout
+
+\end_inset
+
+Profil de l'indicatrice de phase 
+\begin_inset Formula $\phi$
+\end_inset
+
+ avec 
+\begin_inset Formula $W$
+\end_inset
+
+ l'épaisseur de l'interface.
+ Le profil est en tangente hyperbolique, et continue entre les deux phases.
+ On défini la phase 0 et la phase 1 comme étant tous les points de l’espace
+ où respectivement 
+\begin_inset Formula $\phi=0$
+\end_inset
+
+ et 
+\begin_inset Formula $\phi=1$
+\end_inset
+
+ .
+ 
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:profil_phi"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Nous cherchons à présent à établir un lien entre la tension de surface et
+ les paramètres d'énergie du système.
+ La tension de surface correspond à l’énergie nécessaire pour maintenir
+ une interface plane entre deux phases.
+ Dans ce cadre, on considère une interface plane de surface 
+\begin_inset Formula $S$
+\end_inset
+
+ et l’on évalue l’énergie associée en intégrant la densité d'énergie libre,
+ sans tenir compte à ce stade d’un éventuel couplage avec la thermodynamique
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\sigma=\int_{-\infty}^{+\infty}Hf_{dw}(\phi)+\frac{\zeta}{2}|\nabla\phi|^{2}dV.
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+D'après l'équation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:phi_grad"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+), cette relation peut s'écrire de la manière suivante :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\sigma=\int_{-\infty}^{+\infty}2Hf_{\text{dw}}(\phi)dV,
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+et en remplaçant 
+\begin_inset Formula $\phi$
+\end_inset
+
+ par son profil d'équilibre obtenu précédemment, on obtient :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\sigma=\frac{2}{3}\sqrt{H\zeta}.
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Cette relation peut également s'exprimer en fonction de l'épaisseur d'interface
+ du modèle à l'aide de la relation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:interface"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\sigma=\frac{2}{3}WH.
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Cette relation peut s'interpréter comme une énergie diffusée sur l'épaisseur
+ de l'interface 
+\begin_inset Formula $W$
+\end_inset
+
+.
+ On peut alors interpréter H comme une densité d’énergie volumique au sein
+ de l’interface diffuse.
+ On peut donc contrôler la tension de surface et l'épaisseur d'interface
+ à l'aide des paramètres 
+\begin_inset Formula $\zeta$
+\end_inset
+
+ et 
+\begin_inset Formula $H$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Nous verrons dans le chapitre suivant l'équation que nous utiliserons, dont
+ la forme dépend du choix de la fonctionnelle d'énergie libre.
+ Le choix le plus simple d'énergie libre (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:fonctionnelle"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) c'est à dire sans couplage à d'autres phénomènes, permet d'obtenir l'équation
+ suivante, à partir de l'équation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:allen_cahn-1"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\phi}{\partial t}=\mathcal{M}_{\phi}\zeta\boldsymbol{\nabla}^{2}\phi-\mathcal{M}_{\phi}Hf'_{\text{dw}}(\phi),\label{eq:allen_cahn}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+qui peut s'écrire, à l'aide de la relation 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:interface"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+entre 
+\begin_inset Formula $\zeta$
+\end_inset
+
+, 
+\begin_inset Formula $H$
+\end_inset
+
+ et 
+\begin_inset Formula $W$
+\end_inset
+
+ et en définissant une nouvelle mobilité 
+\begin_inset Formula $M_{\phi}=\zeta\mathcal{M}_{\phi}$
+\end_inset
+
+ de dimension [L]
+\begin_inset Formula $^{2}$
+\end_inset
+
+/[T] :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\phi}{\partial t}=M_{\phi}\boldsymbol{\nabla}^{2}\phi-\frac{M_{\phi}}{W^{2}}f'_{\text{dw}}(\phi).
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Équation de Allen Cahn conservative
+\end_layout
+
+\begin_layout Standard
+Comme nous l’avons discuté précédemment, la définition de l'énergie libre
+ fait intervenir des effets de courbure liés à la tension de surface.
+ L’expression de cette tension de surface en relation aux autres paramètres
+ du modèle a été obtenue en intégrant l’énergie interfaciale sur une interface
+ plane à l’équilibre.
+ Lorsque cette interface n’est plus plane, on a alors un déséquilibre d’énergie
+ qui nous permet d’observer des phénomènes non conservatifs.
+ Ces effets de courbure sont proportionnels à l’épaisseur d’interface, qui
+ est choisie de manière à équilibrer la résolution du maillage et la taille
+ des micro-structures étudiées.
+ Cette interface étant surestimée pour la résolution numérique, on peut
+ donc arriver à des effets de courbure beaucoup trop importants.
+ Afin de contrebalancer les effets de courbure liés à l'épaisseur de l'interface
+, on peut également utiliser la forme conservative de l'équation d'Allen-Cahn
+ en rajoutant un terme annulant les effets de courbure de l'interface 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{sun_2007,chiu_2011}
+\end_layout
+
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\phi}{\partial t}=-\frac{M_{\phi}}{\zeta}\frac{\delta\mathscr{F}}{\delta\phi}-\kappa(\phi)M_{\phi}||\nabla\phi||,
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+avec 
+\begin_inset Formula $\kappa(\phi)=\nabla\cdot\boldsymbol{n}$
+\end_inset
+
+ où 
+\begin_inset Formula $\boldsymbol{n}=\frac{\nabla\phi}{|\nabla\phi|}$
+\end_inset
+
+ représente la normale à l'interface.
+ L’équation résultante est conservative et appelée équation d’Allen-Cahn
+ Conservative (CAC).
+ Elle permet de simuler des phénomènes sans changement de phase.
+ À l'aide de l'équation 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:phi_grad"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+, on peut écrire une expression approximative de la norme du gradient, stricteme
+nt vrai pour une interface plane au repos :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+||\nabla\phi||=\frac{4}{W}\phi(1-\phi).
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+L'équation de Allen-Cahn Conservative s'écrit alors :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\phi}{\partial t}=M_{\phi}\nabla\cdot\Big[\nabla\phi-\frac{4}{W}\phi(1-\phi)\boldsymbol{n}\Big].\label{eq:CAC}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Couplage à l'hydrodynamique
+\end_layout
+
+\begin_layout Standard
+Le système considéré présente deux phases liquides sous l'influence de diverses
+ forces extérieures qui seront explicitée par la suite.
+ Il est donc nécessaire de coupler le système d'équations aux équations
+ de Navier-Stokes pour en étudier l'évolution hydrodynamique.
+ En effet, la vitesse 
+\begin_inset Formula $\boldsymbol{u}=(u_{x},u_{y},u_{z})^{T}$
+\end_inset
+
+ entraînera le déplacement des espèces chimiques ou des interfaces par un
+ processus d'advection qu'il est nécessaire de prendre en compte dans les
+ équations.
+ L'équation d'Allen Cahn (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:allen_cahn"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) s'écrit alors :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\phi}{\partial t}+\boldsymbol{\nabla}\cdot\phi\boldsymbol{u}=M_{\phi}\boldsymbol{\nabla}^{2}\phi-\frac{M_{\phi}}{W^{2}}f'_{\text{dw}}(\phi).
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+L'équation d'Allen Cahn conservative s'écrit quant à elle :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\phi}{\partial t}+\boldsymbol{\nabla}\cdot\phi\boldsymbol{u}=M_{\phi}\nabla\cdot\Big[\nabla\phi-\frac{4}{W}\phi(1-\phi)\boldsymbol{n}\Big].
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Ces équations sont à coupler aux équations d'advection-diffusion sur les
+ composants, et aux équations de Navier Stokes qui seront décrites par la
+ suite, dont les inconnues sont la vitesse 
+\begin_inset Formula $\boldsymbol{u}$
+\end_inset
+
+ et la pression 
+\begin_inset Formula $p$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Couplage à la thermodynamique
+\end_layout
+
+\begin_layout Standard
+Le couplage à la thermodynamique se fait par la définition de l'énergie
+ libre, précédemment constitué des deux termes d'énergie d'interface, auxquels
+ on rajoute un terme de 
+\begin_inset Quotes fld
+\end_inset
+
+bulk
+\begin_inset Quotes frd
+\end_inset
+
+ dépendant de la composition, de l'interface et de la température :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mathscr{F}[\phi]=\int_{V}Hf_{\text{dw}}(\phi)+\frac{\zeta}{2}|\nabla\phi|^{2}+f_{\text{bulk}}(\phi,c,T)dV.
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Ce terme est une interpolation des énergies libres des deux phases par une
+ fonction 
+\begin_inset Formula $p$
+\end_inset
+
+ monotone telle que 
+\begin_inset Formula $p(\phi_{0}=0)=0$
+\end_inset
+
+ et 
+\begin_inset Formula $p(\phi_{1}=1)=1$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+f_{\text{bulk}}(\phi,c,T)=p(\phi)f_{1}(c,T)+(1-p(\phi))f_{0}(c,T).
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Sous cette formulation, les variables représentatives du système sont la
+ composition et la température.
+ Cependant ce choix dépend du système étudié, mais également du modèle considéré
+, comme nous le verrons par la suite avec l'introduction du modèle grand
+ potentiel.
+ En appliquant la même méthode que précédemment pour minimiser la nouvelle
+ fonctionnelle d'énergie libre, l'équation résultante s'écrit :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\phi}{\partial t}=M_{\phi}\boldsymbol{\nabla}^{2}\phi-\frac{M_{\phi}}{W^{2}}f'_{\text{dw}}(\phi)-\frac{M_{\phi}}{W²H}p'(\phi)\Big[f_{1}(c,T)-f_{0}(c,T)\Big],
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+et avec le couplage à l'hydrodynamique, l'équation est :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\phi}{\partial t}+\boldsymbol{\nabla}\cdot\phi\boldsymbol{u}=M_{\phi}\boldsymbol{\nabla}^{2}\phi-\frac{M_{\phi}}{W^{2}}f'_{\text{dw}}(\phi)-\frac{M_{\phi}}{W²H}p'(\phi)\Big[f_{1}(c,T)-f_{0}(c,T)\Big].
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Nous avons présenté dans cette section les éléments fondamentaux de la méthode
+ à champ de phase, notamment la description de l’interface ainsi que la
+ démarche permettant d’établir une équation d’interface à partir de considératio
+ns thermodynamiques et notamment d'une fonctionnelle d'énergie.
+ L’intérêt principal de cette approche dans l’étude des verres nucléaires
+ provient de sa capacité à suivre l’évolution spatio-temporelle de l’interface
+ entre les phases, et dans son origine thermodynamique, permettant le couplage
+ aux données issues de bases thermodynamiques existantes.
+\end_layout
+
+\begin_layout Standard
+Nous avons également comparé les équations de Cahn–Hilliard et d’Allen–Cahn,
+ en explicitant les différences fondamentales entre ces formulations qu
+ nous ont permis de justifier le choix de l’équation d’Allen–Cahn pour notre
+ problématique.
+ Dans la suite du manuscrit, nous détaillerons comment a lieu le couplage
+ entre cette équation pour prendre en compte la thermodynamique spécifique
+ des verres nucléaires, via le terme d’énergie volumique (énergie de bulk).
+\end_layout
+
+\begin_layout Standard
+Dans la partie suivante, nous allons introduire les bases de la méthode
+ à grand potentiel, introduite par Plapp 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{plapp}
+\end_layout
+
+\end_inset
+
+ et permettant de représenter l'énergie en fonction du potentiel chimique.
+ L'équilibre thermodynamique peut être décrit par l'homogénéité de cette
+ variable dans tout le système.
+ Développé initialement pour des applications de solidification, ce modèle
+ a également été utilisé afin de représenter un système ternaire pouvant
+ être appliqué aux verres nucléaires 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{verdier_2022, Verdier_2024}
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+Formulation grand potentiel
+\end_layout
+
+\begin_layout Standard
+Nous avons vu précédemment les bases de la méthode à champ de phase permettant
+ d'obtenir l'équation d'Allen-Cahn, que l'on utilise pour les transitions
+ de phase du premier ordre.
+ Cette équation sur le paramètre d'ordre 
+\begin_inset Formula $\phi$
+\end_inset
+
+ permet de suivre l'interface.
+ Le couplage à la thermodynamique introduit dans la fonctionnelle d'énergie
+ libre un terme supplémentaire dépendant, ici, de la composition.
+ Les travaux de Kim, Kim et Suzuki 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{KKS_1999}
+\end_layout
+
+\end_inset
+
+ (aussi appelé modèle KKS) décrivent l'évolution des champs de composition
+ par une loi de Fick.
+ Cette méthode nécessite de résoudre localement les compositions ce qui
+ peut engendrer des lourdeurs de calculs.
+ La formulation grand potentiel introduite par 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{plapp}
+\end_layout
+
+\end_inset
+
+ repose sur l’idée que le modèle KKS vise à résoudre un champ de composition
+ conforme à la construction de la tangente commune sur les courbes d’énergie
+ libre.
+ Cette construction graphique correspond à une condition d’équilibre entre
+ phases et peut être interprétée comme la minimisation de la transformée
+ de Legendre de l’énergie libre.
+ Cette grandeur thermodynamique est le grand potentiel, noté généralement
+ 
+\begin_inset Formula $\Omega$
+\end_inset
+
+, qui constitue le potentiel pertinent lorsque la variable naturelle est
+ le potentiel chimique, plutôt que la composition.
+ Cette méthode est équivalente à la formulation introduite par Echebarria
+ et al.
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{echebarria_2005}
+\end_layout
+
+\end_inset
+
+ utilisant la supersaturation (pour des modèles de solidification), qui
+ est elle même équivalente à un potentiel chimique, comme l'a démontre Plapp
+ dans ses travaux 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{plapp,Plapp_2016}
+\end_layout
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+On peut définir les densités volumique de grand potentiel dans chaque phase
+ en fonction du potentiel chimique à travers la relation suivante, à l'aide
+ d'une transformée de Legendre de l'énergie 
+\begin_inset Formula $f_{\pi}(c_{\pi})$
+\end_inset
+
+, 
+\begin_inset Formula $\pi=0,1$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\omega_{\pi}(\mu_{\pi})=f_{\pi}\big(c_{\pi}(\mu_{\pi})\big)-\mu c_{\pi}(\mu_{\pi}),
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+où le potentiel chimique 
+\begin_inset Formula $\mu_{\pi}$
+\end_inset
+
+ est obtenu par la relation suivante :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mu_{\pi}=\frac{\partial f_{\pi}}{\partial c_{\pi}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+L'équation résultante est alors une équation de diffusion couplée entre
+ la variable extensive et la variable intensive, puisque la composition
+ diffuse selon les flux de potentiel chimique : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial c}{\partial t}+\nabla\cdot c\boldsymbol{u}=\nabla\cdot[M\nabla\mu],\label{eq:equation_c}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+avec 
+\begin_inset Formula $M$
+\end_inset
+
+ la mobilité et 
+\begin_inset Formula $\nabla\cdot c\boldsymbol{u}$
+\end_inset
+
+ est une terme d'advection de la composition avec la vitesse 
+\begin_inset Formula $\boldsymbol{u}$
+\end_inset
+
+.
+ Les compositions d'équilibre dans chacune des phases respectent le conditions
+ de tangente commune, dont la pente correspond au potentiel chimique.
+ Cette construction revient à minimiser la transformée de Legendre de l'énergie
+ libre, qui correspond alors à la fonction grand potentiel.
+ Cette énergie est une fonction du potentiel chimique, dont la minimisation
+ donne le potentiel chimique d'équilibre.
+ Les travaux de Verdier 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{verdier_2022}
+\end_layout
+
+\end_inset
+
+ ont utilisé cette formulation grand potentiel en supposant les profils
+ quadratiques des énergies de chaque phase (Fig 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Énergie-libre_approx"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+ 
+\end_layout
+
+\begin_layout Standard
+En définissant une fonctionnelle grand potentiel, elle-même correspondant
+ à la transformée de Legendre de la fonctionnelle d'énergie libre, on peut
+ alors obtenir une nouvelle équation d'interface à l'aide de la minimisation
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\partial_{t}\phi+\nabla\cdot\phi\boldsymbol{u}=-\mathcal{M}_{\phi}\frac{\delta\Omega}{\delta\phi}.
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+La description de la fonctionnelle avec couplage à la thermodynamique, et
+ donc l'expression exacte de l'équation d'interface seront explicitées dans
+ le chapitre suivant, on se concentre ici seulement sur les bases de la
+ méthode.
+ On a ici montré le principe fondamentale de la méthode à champ de phase
+ et ses domaines d'application principaux.
+ Nous avons en particulier introduit la méthode grand potentiel, dont l'idée
+ est d'exprimer la diffusion chimique en fonction de la variable intensive,
+ homogène à l'équilibre.
+ 
+\end_layout
+
+\begin_layout Standard
+Cette équation peut également être écrite sous la forme conservative en
+ annulant le mouvement lié à la courbure de l'interface :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\phi}{\partial t}+\nabla\cdot\phi\boldsymbol{u}=-\mathcal{M}_{\phi}\frac{\delta\Omega}{\delta\phi}-\kappa(\phi)\zeta\mathcal{M}_{\phi}||\nabla\phi||.
+\end{equation}
+
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Nous avons ici résumé les principaux éléments de la méthode à champ de phase
+ à travers ses origines, ses particularités et les raisons de son utilisation
+ dans cette étude.
+ En effet, cette méthode permet notamment un couplage à la thermodynamique
+ direct, très important dans le cas des verres nucléaires.
+ Nous avons également décrit l'équation d'interface utilisée, appelée équation
+ d'Allen-Cahn.
+ Cependant, elle est basée sur la formulation grand potentiel plutôt que
+ l'énergie libre plus classique, d'après les travaux de Plapp 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{plapp}
+\end_layout
+
+\end_inset
+
+.
+ Cette formulation a l'avantage d'introduire la variable du potentiel chimique,
+ variable intensive homogène entre les phases à l'équilibre.
+ 
+\end_layout
+
+\begin_layout Subsection
+Limite interface nette
+\end_layout
+
+\begin_layout Standard
+Les modèles à champ de phase introduisent une variable d'épaisseur d'interface
+ 
+\begin_inset Formula $W\ll1$
+\end_inset
+
+, mais de plusieurs ordres de grandeur plus grand que l'interface réelle,
+ dont l'épaisseur est de l'ordre de quelques angström (quelques atomes mélangé
+ à l'interface entre deux espèces).
+ Afin d'assurer la validité du modèle, il est nécessaire de considérer la
+ limite interface nette, c'est à dire 
+\begin_inset Formula $W\rightarrow0$
+\end_inset
+
+ .
+ Lorsque l'épaisseur tend vers 0, on peut distinguer deux différentes zones,
+ celle à l'intérieur des phases, c'est à dire 
+\begin_inset Formula $\phi=0$
+\end_inset
+
+ ou 
+\begin_inset Formula $\phi=1$
+\end_inset
+
+, et la zone à l'interface, c'est à dire une zone de transition d'épaisseur
+ ~
+\begin_inset Formula $W$
+\end_inset
+
+.
+ Des développements asymptotiques raccordés entre les deux domaines permettent
+ de retrouver la condition de Gibbs-Thomson à l'interface, montrant la validité
+ de la méthode.
+ Les calculs ne seront pas montré dans ce manuscrit mais sont bien connu
+ de la littérature et montrent comment les paramètres du champ de phase
+ viennent lisser l'interface 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{verdier_2020, boutin_2022,verdier_2022}
+\end_layout
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{tcolorbox}[colback=gray!10, colframe=gray!50, title=Conclusion brève,
+ sharp corners, boxrule=0.5pt] Dans cette section, nous avons présenté les
+ fondements de la méthode du champ de phase, qui permet de dériver une équation
+ d’interface à partir de considérations thermodynamiques, en particulier
+ par la minimisation d’un potentiel thermodynamique.
+ La variable de champ de phase $
+\backslash
+phi$ joue un rôle central en permettant l’interpolation continue de grandeurs
+ physiques entre les deux phases mais également de suivre l'interface à
+ travers une équation d'évolution.
+ Nous avons justifié l'utilité de la méthode à champ de phase, et particulièreme
+nt la résolution de l'équation d'Allen Cahn dans cette étude, par sa simplicité
+ de résolution et les phénomènes que l'on cherche à étudier, adapter à une
+ telle équation.
+ Enfin nous avons présenté la méthode grand potentiel, transformée de Legendre
+ de l'énergie libre, dont la variable principale est le potentiel chimique
+ qui est lui même moteur des transferts de compositions aux interfaces.
+ La suite de ce chapitre consiste à décrire les éléments principaux de la
+ méthode utilisée pour résoudre numériquement le système d'équation aux
+ dérivées partielles, la méthode de Boltzmann sur réseau.
+\end_layout
+
+\begin_layout Plain Layout
+
+ 
+\backslash
+end{tcolorbox} 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Section
+La méthode de Boltzmann sur réseau
+\end_layout
+
+\begin_layout Standard
+Nous présentons dans cette section les origines de la méthode de Boltzmann
+ sur réseau (LBM) ainsi que ses éléments principaux.
+ Le modèle à champ de phase nous permet d'obtenir un ensemble d'équations
+ dont la résolution numérique peut se faire via diverses méthodes.
+ La méthode LBM présente divers avantages, notamment la facilité d’application
+ à un système couplé d’EDP.
+ La méthode offre également de bonnes propriétés de stabilité et précision.
+ Enfin, la discrétisation en espace se fait sur un réseau régulier ce qui
+ permet une parallélisation efficace et facilement implémentable.
+ La méthode de Boltzmann sur réseau consiste à se placer à l’échelle microscopiq
+ue.
+ À cette échelle, on observe des particules de fluides qui se déplacent
+ de manière isotropes.
+ Cette approche statistique permet de remonter aux grandeurs macroscopiques
+ à partir de la probabilité pour chaque particule de se trouver à une position
+ de l'espace à un certain instant et de se déplacer selon une certaine vitesse.
+ On définit alors une densité de probabilité, que l'on note 
+\begin_inset Formula $f(\boldsymbol{x},\boldsymbol{\xi},t)$
+\end_inset
+
+ avec 
+\begin_inset Formula $\boldsymbol{x}$
+\end_inset
+
+ la position, 
+\begin_inset Formula $\boldsymbol{\xi}$
+\end_inset
+
+ la vitesse et 
+\begin_inset Formula $t$
+\end_inset
+
+ le temps.
+ Les grandeurs macroscopiques du système sont obtenues à partir des moments
+ de la densité de probabilité.
+ La méthode consiste à discrétiser l’équation de Boltzmann issue de la physique
+ statistique qui décrit l’évolution de cette fonction.
+ Initialement développée pour la simulation des gaz 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{McNamara1988,Higuera1989}
+\end_layout
+
+\end_inset
+
+, la LBM a progressivement élargi son champ d’application.
+ En mécanique des fluides, elle est utilisée pour modéliser des régimes
+ laminaires dans des contextes variés : microfluidique 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{li_2010}
+\end_layout
+
+\end_inset
+
+, aérodynamique 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{suss_2023}
+\end_layout
+
+\end_inset
+
+, écoulements multiphasiques (bulles, gouttes) 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{li_2016,verdier_2020,Zheng2006,kumar_2019}
+\end_layout
+
+\end_inset
+
+, milieux poreux 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Liu2015}
+\end_layout
+
+\end_inset
+
+ ou encore interaction fluide-structure 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{li_2020}
+\end_layout
+
+\end_inset
+
+.
+ Elle est également utilisé pour modéliser des écoulements turbulents 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{suga_2015}
+\end_layout
+
+\end_inset
+
+.
+ Au-delà des fluides classiques, la LBM est utilisé pour des applications
+ provenant de domaines plus larges.
+ En thermique, elle est utilisée pour simuler la conduction et la convection
+ de la chaleur 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Verhaeghe_2007}
+\end_layout
+
+\end_inset
+
+.
+ En science des matériaux, elle est appliquée pour simuler la croissance
+ de structures cristallines 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{cartalade_2016}
+\end_layout
+
+\end_inset
+
+.
+ La méthode continue également de se développer avec des nouvelles méthodes
+ numériques, notamment avec l’intégration de techniques avancées de schéma
+ de collision, rendant le domaine des applications de plus en plus important.
+ 
+\end_layout
+
+\begin_layout Standard
+On retrouvera plus d’informations sur la méthode en 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{kruger_2016}
+\end_layout
+
+\end_inset
+
+, on présente ici les éléments principaux pour la compréhension de la suite
+ du manuscrit.
+ Les informations sur les conditions aux bords sont également disponibles
+ dans la littérature 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Ginzburg2005,kruger_2016}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Discrétisation en vitesse, temps et espace
+\end_layout
+
+\begin_layout Standard
+L'équation de Boltzmann s'écrit :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\partial_{t}f(\boldsymbol{x},\boldsymbol{\xi},t)+\boldsymbol{\xi}\cdot\nabla_{x}f(\boldsymbol{x},\boldsymbol{\xi},t)+\frac{\boldsymbol{F}}{\rho}\cdot\boldsymbol{\nabla}_{\boldsymbol{\xi}}f(\boldsymbol{x},\boldsymbol{\xi},t)=\Omega(\boldsymbol{x},\boldsymbol{\xi},t),
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+où 
+\begin_inset Formula $\Omega(\boldsymbol{x},\boldsymbol{\xi},t)$
+\end_inset
+
+ est un opérateur de collision, représentant les collisions entre particules
+ et 
+\begin_inset Formula $\boldsymbol{\xi}\cdot\nabla f(\boldsymbol{x},\boldsymbol{\xi},t)$
+\end_inset
+
+ est un terme d'advection des particules avec la vitesse 
+\begin_inset Formula $\boldsymbol{\xi}$
+\end_inset
+
+.
+ Le dernier terme du membre de gauche correspond aux forces volumiques extérieur
+es qui s'appliquent au système et modifient la vitesse des particules.
+ On peut par exemple citer la force de gravité, dont la forme volumique
+ s'écrit 
+\begin_inset Formula $\boldsymbol{F}=\rho\boldsymbol{g}$
+\end_inset
+
+ avec 
+\begin_inset Formula $\rho$
+\end_inset
+
+ la masse volumique en kg/m
+\begin_inset Formula $^{3}$
+\end_inset
+
+ et 
+\begin_inset Formula $\boldsymbol{g}$
+\end_inset
+
+ le vecteur gravité.
+ En l'absence de forces extérieures, on considère simplement cette équation
+ avec 
+\begin_inset Formula $\boldsymbol{F}=\boldsymbol{0}$
+\end_inset
+
+.
+ La densité de probabilité permet de retrouver les grandeurs macroscopiques
+ à travers les moments, par exemple pour l'équation de composition (Eq 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:equation_c"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}c=\int f(\boldsymbol{x},\boldsymbol{\xi},t)d³\boldsymbol{\xi},\\
+c\boldsymbol{u}=\int f(\boldsymbol{x},\boldsymbol{\xi},t)\boldsymbol{d}³\boldsymbol{\xi}.
+\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+En fonction de l'équation considérée, les moments peuvent également correspondre
+ à d'autres grandeurs, comme la masse volumique et la quantité de mouvement
+ pour les équations de Navier-Stokes.
+ Pour ces équations, la puissance de la LBM réside dans la résolution d'une
+ équation linéaire, alors que les développements de Chapman-Enskog 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{chapman_1954}
+\end_layout
+
+\end_inset
+
+ permettant de remonter aux équations continues font naturellement apparaître
+ les termes non linéaires de Navier-Stokes.
+ Nous allons désormais montrer comment la discrétisation de l'équation de
+ Boltzmann permet d'obtenir un schéma numérique simple et robuste pouvant
+ représenter des équations complexes.
+ 
+\end_layout
+
+\begin_layout Standard
+Comme la fonction de distribution dépend du temps, de l’espace et de la
+ vitesse, ces trois variables doivent être discrétisées afin de pouvoir
+ développer un schéma numérique.
+ La discrétisation en espace se fait sur une grille régulière qu’on appelle
+ aussi réseau, dont le pas d’espace est constant et se note 
+\begin_inset Formula $\delta x$
+\end_inset
+
+.
+ La fonction 
+\begin_inset Formula $f$
+\end_inset
+
+ est également discrétisée en temps avec un pas de temps 
+\begin_inset Formula $\delta t$
+\end_inset
+
+.
+ Il reste à discrétiser les vitesses de particule.
+ Afin d’assurer l’isotropie des particules de fluides, on définit un ensemble
+ fini de vitesses microscopiques qui impose aux particules d’emprunter l’une
+ de ces vitesses pour se déplacer sur le réseau.
+ On note 
+\begin_inset Formula $\boldsymbol{\xi}_{i}=(\xi_{ix},\xi_{iy},\xi_{iz})^{T}$
+\end_inset
+
+ l’ensemble de vitesse empruntée par les particules pour se déplacer sur
+ le réseau.
+ On peut alors regrouper les particules selon leur vitesse avec une fonction
+ de distribution discrétisée : 
+\begin_inset Formula $f_{i}(\boldsymbol{x},t)$
+\end_inset
+
+.
+ On peut définir l’ensemble de vitesses normalisées 
+\begin_inset Formula $\boldsymbol{e}_{i}$
+\end_inset
+
+ telle que 
+\begin_inset Formula $\boldsymbol{\xi}_{i}=(\delta x/\delta t)\boldsymbol{e}_{i}$
+\end_inset
+
+.
+ On représente en Fig 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:reseau_2D_3D"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ et en Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:vectors_D2Q9"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ deux exemples d’ensembles normalisés de vitesses discrétisées en 2D et
+ en 3D.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename /home/catB/cm270055/These/écrits/manuscrit_remanie/images/grille_LBM_2D_3D.pdf
+	height 7cm
+	BoundingBox 0bp 70bp 496bp 367bp
+	clip
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset Argument 1
+status open
+
+\begin_layout Plain Layout
+Ensembles de vitesses discrétisées et normalisées.
+\end_layout
+
+\end_inset
+
+Ensembles de vitesses discrétisées et normalisées.
+ À gauche, un réseau de vitesse D2Q9 avec deux dimensions et 9 vitesses
+ discrètes.
+ À droite, un réseau de vitesse D3Q19 avec trois dimensions et 19 vitesses
+ discrètes.
+ Ces vitesses permettent aux particules de fluides de se déplacer d'un nœud
+ du réseau à un de ses voisins.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:reseau_2D_3D"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Float table
+placement h
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="1" columns="26">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Base de vecteur D2Q9
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="1" columns="5">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{0}=\Big(\begin{array}{c}
+0\\
+0
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{1}=\Big(\begin{array}{c}
+1\\
+0
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{2}=\Big(\begin{array}{c}
+0\\
+1
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{3}=\Big(\begin{array}{c}
+-1\\
+0
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{4}=\Big(\begin{array}{c}
+0\\
+-1
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="2" columns="7">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{5}=\Big(\begin{array}{c}
+1\\
+1
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{6}=\Big(\begin{array}{c}
+-1\\
+1
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{7}=\Big(\begin{array}{c}
+-1\\
+-1
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{8}=\Big(\begin{array}{c}
+1\\
+-1
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Base de vecteur D3Q19
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="1" columns="5">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{0}=\Bigg(\begin{array}{c}
+0\\
+0\\
+0
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{1,3}=\Bigg(\begin{array}{c}
+\pm1\\
+0\\
+0
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{2,4}=\Bigg(\begin{array}{c}
+0\\
+\pm1\\
+0
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{5,6}=\Bigg(\begin{array}{c}
+0\\
+0\\
+\pm1
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{7,...,10}=\Bigg(\begin{array}{c}
+\pm1\\
+\pm1\\
+0
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="1" columns="13">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{11,...,14}=\Bigg(\begin{array}{c}
+\pm1\\
+0\\
+\pm1
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{15,...,18}=\Bigg(\begin{array}{c}
+0\\
+\pm1\\
+\pm1
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Base de vecteur 
+\begin_inset Formula $\boldsymbol{e}_{i}$
+\end_inset
+
+ pour différents réseaux
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:vectors_D2Q9"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Si l'on considère pour simplifier l'équation de Boltzmann sans forces extérieure
+s que l'on cherche à discrétiser en temps par une méthode de type Euler,
+ on peut intégrer cette équation sur un pas de temps de sorte à obtenir
+ l'équation suivante :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\int_{t}^{t+\delta t}\Big(\frac{\partial f_{i}}{\partial t}+\boldsymbol{\xi}_{i}\cdot\boldsymbol{\nabla}_{x}f_{i}\Big)dt=\int_{t}^{t+\delta t}\Omega(f_{i})dt.
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+À l'aide de la méthode des caractéristiques, on obtient l'équation de Boltzmann
+ discrétisée suivante : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+f_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=f_{i}(\boldsymbol{x},t)+\Omega_{i}(\boldsymbol{x},t),
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+avec 
+\begin_inset Formula $\Omega_{i}(\boldsymbol{x},t)$
+\end_inset
+
+ l'opérateur de collision qui fait tendre le système vers son équilibre.
+ Le plus simple est l'opérateur BGK (Bhatnagar-Gross-Krook) qui considère
+ que le système se relaxe de manière exponentielle vers le système d'équilibre.
+ Il s'écrit de la manière suivante : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\Omega_{i}^{BGK}(\boldsymbol{x},t)=-\frac{1}{\tau}\Big(f_{i}(\boldsymbol{x},t)-f_{i}^{eq}(\boldsymbol{x},t)\Big),
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+où 
+\begin_inset Formula $f_{i}^{eq}$
+\end_inset
+
+ représente la fonction d'équilibre et 
+\begin_inset Formula $\tau$
+\end_inset
+
+ représente le temps de collision, lié à la stabilité du schéma numérique
+ et aux paramètres de l'équation considérée.
+ Les grandeurs macroscopiques du système sont retrouvées grâce aux moments
+ de la fonction de distribution qui, par conservation, doit être égaux aux
+ moments de la fonction d'équilibre :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}M_{0}=\sum_{i}f_{i}=\sum_{i}f_{i}^{eq},\\
+M_{1,\alpha}=\sum_{i}f_{i}\xi_{i\alpha}=\sum_{i}f_{i}^{eq}\xi_{i\alpha},\\
+M_{2,\alpha\beta}=\sum_{i}f_{i}\xi_{i\alpha}\xi_{i\beta}=\sum_{i}f_{i}^{eq}\xi_{i\alpha}\xi_{i\beta}.
+\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Les grandeurs macroscopiques dépendent alors de l'expression de la fonction
+ d'équilibre.
+ Le développement de Chapman-Enskog 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{kruger_2016}
+\end_layout
+
+\end_inset
+
+ permet de remonter aux équations continues à partir de l'équation discrétisée
+ et de l'expression de la fonction d'équilibre.
+ Les moments se retrouvent alors dans l'équation de la forme suivante :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial M_{0}}{\partial t}+\nabla\cdot\boldsymbol{M}_{1}\propto\nabla\cdot(\nabla\boldsymbol{M}_{2}).\label{eq:eq_moment_continue}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Par exemple, pour l'équation scalaire 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:equation_c"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+, on peut définir la fonction d'équilibre discrétisée suivante :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+f_{i}^{eq}=\Bigg\{\begin{array}{ccc}
+c-(1-\omega_{0})\mu &  & i=0,\\
+w_{i}(\mu+c\frac{\boldsymbol{\xi}_{i}\cdot\boldsymbol{u}}{c_{s}^{2}}) &  & i\neq0.
+\end{array}\label{eq:distrib_eq_c}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On a ici introduit l'ensemble de poids 
+\begin_inset Formula $\omega_{i}$
+\end_inset
+
+ respectant les conditions suivantes :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{gathered}\sum_{i}w_{i}=1,\\
+\sum_{i}w_{i}\xi_{i\alpha}=0,\\
+\sum_{i}w\omega\xi_{i\alpha}\xi_{i\beta}=c_{s}^{2}\delta_{\alpha\beta},\\
+\sum_{i}w_{i}\xi_{i\alpha}\xi_{i\beta}\xi_{i\gamma}=0,\\
+\sum_{i}w_{i}\xi_{i\alpha}\xi_{i\beta}\xi_{i\gamma}\xi_{i\nu}=c_{s}^{4}(\delta_{\alpha\beta}\delta_{\gamma\nu}+\delta_{\alpha\gamma}\delta_{\beta\nu}+\delta_{\alpha\nu}\delta_{\beta\gamma}),
+\end{gathered}
+\label{eq:relations_omega_i}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+avec 
+\begin_inset Formula $c_{s}^{2}=e^{2}\frac{\delta x^{2}}{\delta t^{2}}$
+\end_inset
+
+.
+ Ces poids permettent la pondération des différentes vitesses, et assurent
+ la bonne reconstruction des grandeurs macroscopiques à partir des moments
+ de la fonction d'équilibre.
+ Les valeurs des ensembles 
+\begin_inset Formula $\omega_{i}$
+\end_inset
+
+ et des valeurs de 
+\begin_inset Formula $e^{2}$
+\end_inset
+
+ sont données dans le Tableau 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:weights"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ pour les deux ensembles de vitesses décrits en Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:reseau_2D_3D"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Float table
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="4" columns="6">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Réseau
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $N_{pop}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $e^{2}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $w_{0}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $w_{1,...,4}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $w_{5,...,8}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+D2Q9
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $9$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1/3$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $4/9$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1/9$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1/36$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Réseau
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $N_{pop}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $e^{2}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $w_{0}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $w_{1,...,6}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $w_{6,...,18}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+D3Q19
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $19$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1/3$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1/3$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1/18$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1/36$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Valeurs des poids pour deux différents réseaux
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:weights"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+À partir des relations 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:relations_omega_i"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ et de la fonction d'équilibre 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:distrib_eq_c"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+, les grandeurs macroscopiques du système sont alors :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}M_{0}=\sum_{i}f_{i}^{eq}=c,\\
+M_{1\alpha}=\sum_{i}f_{i}^{eq}c_{i\alpha}=u_{\alpha}c,\\
+M_{2\alpha\beta}=\sum_{i}f_{i}^{eq}c_{i\alpha}c_{i\beta}=c_{s}^{2}\mu_{\alpha}\delta_{\alpha\beta}.
+\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Et d'après la relation 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:distrib_eq_c"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+, on remonte à une équation continue de la forme suivante :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial c}{\partial t}+\nabla\cdot c\boldsymbol{u}=\nabla\cdot(c_{s}^{2}(\tau\delta t-\frac{\delta t}{2})(\nabla\mu),
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+qui correspond bien à la forme d'équation recherchée (Eq 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:equation_c"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+), en définissant la mobilité en fonction du temps de collision :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+M=c_{s}^{2}(\tau\delta t+\frac{\delta t}{2}),
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+ce qui donne l'expression suivante pour le taux de collision :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\tau=\frac{M}{c_{s}²\delta t}+\frac{1}{2}.
+\end{equation}
+
+\end_inset
+
+Cette méthode permet de résoudre tout type d'équations aux dérivées partielles
+ de type advection diffusion, mais également les équations de Navier-Stokes.
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{fakhari_2017,kruger_2016}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Autres opérateurs de collisions
+\end_layout
+
+\begin_layout Standard
+Jusqu'ici, le seul opérateur de collision présenté est l'opérateur le plus
+ simple : 
+\begin_inset Formula $\Omega^{\text{BGK}}(\boldsymbol{x},t)$
+\end_inset
+
+, représentant un système se relaxant vers un état d'équilibre selon le
+ temps de collision 
+\begin_inset Formula $\tau$
+\end_inset
+
+.
+ Cependant, cet opérateur de collision impose une relation entre la viscosité
+ et 
+\begin_inset Formula $\tau$
+\end_inset
+
+, dont la valeur doit être supérieur à 0.5 pour assurer la stabilité du calcul.
+ L'expression de 
+\begin_inset Formula $\tau$
+\end_inset
+
+ pour l'équation de Navier-Stokes s'écrit :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\tau=\frac{\nu}{c_{s}^{2}\delta t}+\frac{1}{2}.
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On remarque l'analogie entre cette expression et celle pour l'équation de
+ composition.
+ Pour palier à cette dépendance entre les temps de collision et les paramètres
+ macroscopiques du système, d'autres méthodes ont été développées.
+ Par exemple, la méthode Multiple Relaxation Time) défini un temps de collision
+ 
+\begin_inset Formula $\tau_{i}$
+\end_inset
+
+ pour chaque fonction 
+\begin_inset Formula $f_{i}$
+\end_inset
+
+, permettant d'adapter certains temps pour améliorer la stabilité 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{dhumieres}
+\end_layout
+
+\end_inset
+
+.
+ Les étapes de collisions et d'advections s'écrivent alors :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+f_{i}(\boldsymbol{x}+\boldsymbol{\xi}_{i}\delta t,t+\delta t)=f_{i}(\boldsymbol{x},t)-\boldsymbol{M}^{-1}\boldsymbol{S}\boldsymbol{M}(\boldsymbol{f}-\boldsymbol{f}^{\text{eq}}),
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+avec 
+\begin_inset Formula $\boldsymbol{M}$
+\end_inset
+
+ et 
+\begin_inset Formula $\boldsymbol{S}$
+\end_inset
+
+ des matrices carrées dont la dimension correspond au nombre de vitesses
+ microscopiques et 
+\begin_inset Formula $\boldsymbol{f}=(f_{i})_{i=1,...,n}$
+\end_inset
+
+ le vecteur de fonction de distribution.
+ La matrice 
+\begin_inset Formula $\boldsymbol{M}$
+\end_inset
+
+ permet de passer de l'espace des populations à l'espace des moments, et
+ la matrice 
+\begin_inset Formula $\boldsymbol{S}$
+\end_inset
+
+ est une matrice diagonale comprenant les temps de relaxation 
+\begin_inset Formula $\tau_{i}$
+\end_inset
+
+.
+ On impose alors un temps de collision que l'on peut modifier en fonction
+ de la fonction de distribution.
+ Dans la littérature, il a été montré que certains temps de relaxation sont
+ des paramètres libres pouvant être modifiés pour améliorer la stabilité
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{dhumieres,kruger_2016,MRT}
+\end_layout
+
+\end_inset
+
+.
+ Un autre exemple d'opérateur de collision est l'opérateur Two Relaxation
+ Time (TRT), qui est un cas spécial du MRT avec seulement deux temps de
+ collision différents, 
+\begin_inset Formula $\tau_{+}$
+\end_inset
+
+ et 
+\begin_inset Formula $\tau_{-}$
+\end_inset
+
+.
+ Ces opérateurs de collision sont utiles pour des nombres de Reynolds élevés
+ mais sont plus complexes à implémenter et d'avantages coûteux que l'opérateur
+ BGK.
+\end_layout
+
+\begin_layout Subsection
+Code LBM_Saclay
+\end_layout
+
+\begin_layout Standard
+Le code utilisé pour la résolution des systèmes d'équation est le code LBM_Sacla
+y, développé au Service de Thermohydraulique et de Mécanique des Fluides
+ du CEA.
+ Ce code, développé depuis 2012, est basé sur la méthode de Boltzmann sur
+ réseau pour simuler des phénomènes thermodynamique, notamment suite à des
+ observations expérimentales dans les verres nucléaires, menées sur le site
+ de Marcoule.
+ Il est utilisé pour résoudre différents systèmes d'équations aux dérivées
+ partielles représentant diverses applications industrielles ou de recherche.
+ 
+\end_layout
+
+\begin_layout Standard
+Ce code développé en C++ utilise les avantages de la méthode de Boltzmann
+ sur réseau pour s'articuler autour de la performance de calcul à travers
+ la parallélisation, en partie distribuée par implémentation MPI et également
+ partagée via la librairie Kokkos.
+ Cette librairie permet notamment une forte portabilité sur différentes
+ architectures de calcul, permettant de se détacher des difficultés de conservat
+ion de performance lors des passages sur les différentes architectures (par
+ exemple CPU ou GPU, de différentes générations ou de différents fabricants).
+ Kokkos se concentre sur l’abstraction et l’optimisation de la parallélisation
+ en fonction de l’architecture cible, ce qui permet d’adapter le code à
+ de nouvelles architectures avec un effort minimal.
+ Les performances obtenues avec cette approche ont démontré une bonne efficacité
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{verdier_2020}
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{tcolorbox}[colback=gray!10, colframe=gray!50, title=Conclusion brève,
+ sharp corners, boxrule=0.5pt] Cette dernière partie a consisté à décrire
+ la méthode de Boltzmann sur réseau (LBM) utilisée pour résoudre le système
+ d’équations aux dérivées partielles représentant le système des verres
+ nucléaires liquides, en mettant en avant les avantages de cette approche.
+ Nous avons illustré le passage des équations continues aux équations discrètes
+ à travers l'exemple d’une équation classique d’advection-diffusion, qui
+ servira ensuite de base pour traiter l’ensemble des équations du système
+ qui seront détaillées dans la suite du manuscrit.
+ Une brève introduction du code utilisé a également été présentée, soulignant
+ ses atouts et son intérêt pour ce type de modélisation.
+\end_layout
+
+\begin_layout Plain Layout
+
+ 
+\backslash
+end{tcolorbox} 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Dans le chapitre suivant, l'accent portera sur la définition du modèle pour
+ le système de verre ternaire, en mettant en évidence les couplages à la
+ thermodynamique et à l'hydrodynamique à travers les différentes équations
+ du système, notamment à travers l'expression de la fonctionnelle de grand
+ potentiel.
+ On montrera également des validations de ce modèle pour les différentes
+ équations, ainsi qu'une proposition d'amélioration permettant de coupler
+ le modèle aux données thermodynamiques réelles.
+\end_layout
+
+\end_body
+\end_document

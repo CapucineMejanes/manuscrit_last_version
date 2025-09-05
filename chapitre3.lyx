@@ -1,0 +1,197 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass template_thesis/mythesis
+\use_default_options true
+\master these.lyx
+\maintain_unincluded_children false
+\language french
+\language_package default
+\inputencoding utf8-plain
+\fontencoding global
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine natbib
+\cite_engine_type authoryear
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_minted 0
+\branch to do
+\selected 0
+\filename_suffix 0
+\color #faf0e6
+\end_branch
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style french
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Chapter
+Extension au modele quaternaire
+\end_layout
+
+\begin_layout Standard
+Le système ternaire considéré jusqu'à présent est un système simplifié d'un
+ verre nucléaire complexe, comprenant plusieurs dizaines d'éléments chimiques.
+ Des études ont montrés que l'ajout du Bore dans le modèle de verre permet
+ de représenter de manière plus réaliste les verres complexes.
+ Cependant, l'ajout d'un quatrième composant nécessite un modèle thermodynamique
+ adapté actuellement à l'étude afin de fournir des bases de données thermodynami
+ques pour le modèle SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+ - Na
+\begin_inset Formula $_{2}$
+\end_inset
+
+O - MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ - B
+\begin_inset Formula $_{2}$
+\end_inset
+
+O
+\begin_inset Formula $_{3}$
+\end_inset
+
+.
+ Cependant, le modèle peut être d'hors et déjà être adapté afin de simuler
+ des mélange quaternaire arbitraires.
+ Des simulations réelles nécessiteront l'ajustement des valeurs des matrices
+ et des compositions d'équilibres.
+ Le système d'équation reste inchangé à l'exception de l'ajout d'une équation
+ de composition 
+\begin_inset Formula $c_{C}$
+\end_inset
+
+ puisque l'on a désormais la relation : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+c_{A}+c_{B}+c_{C}+c_{D}=1
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On a toujours l'équation suivante sur le vecteur composition 
+\begin_inset Formula $\boldsymbol{c}=(c_{A},c_{B},c_{c})$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\partial_{t}\boldsymbol{c}+\nabla\cdot\boldsymbol{u}c=\nabla\cdot\boldsymbol{M}(\phi)\nabla\boldsymbol{\mu}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Ici, la relation de fermeture est identique entre la composition et le potentiel
+ chimique 
+\begin_inset Formula $\boldsymbol{\mu}=(\mu_{A},\mu_{B},\mu_{C})$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{\mu}(\phi)=\boldsymbol{K}(\phi)\big(\boldsymbol{c}-\boldsymbol{c}_{eq}(\phi)\big)
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+La différence avec le modèle ternaire intervient dans la matrice 
+\begin_inset Formula $\boldsymbol{K}(\phi)$
+\end_inset
+
+ qui interpolent les matrices 
+\begin_inset Formula $\boldsymbol{K}_{\pi},\ \pi=0,1$
+\end_inset
+
+ de dimension 3 avec les coefficients 
+\begin_inset Formula $K_{\pi,\alpha\beta\gamma}$
+\end_inset
+
+.
+\end_layout
+
+\end_body
+\end_document

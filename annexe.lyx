@@ -1,0 +1,731 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass template_thesis/mythesis
+\use_default_options true
+\master these.lyx
+\maintain_unincluded_children false
+\language french
+\language_package default
+\inputencoding utf8-plain
+\fontencoding global
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine natbib
+\cite_engine_type authoryear
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_minted 0
+\branch to do
+\selected 0
+\filename_suffix 0
+\color #faf0e6
+\end_branch
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style french
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+addcontentsline{toc}{chapter}{Annexe}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Chapter
+Développement de Chapman-Enskog pour les équations de Navier-Stokes appliquées
+ à la croissance cristalline
+\end_layout
+
+\begin_layout Standard
+Cette annexe est dédiée au développement de Chapman-Enskog pour les équations
+ de Navier-Stokes dans le cadre de la croissance cristalline.
+ Le terme source 
+\begin_inset Formula $Q_{m}$
+\end_inset
+
+ et le schéma d'ordre 2 ne sont pas considérés ici, pas soucis de simplification.
+\end_layout
+
+\begin_layout Standard
+La fonction d'équilibre est de la forme suivante, sans considérer de terme
+ source :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+f_{i}^{\text{eq}}=w_{i}\Big(\frac{1-\phi}{2}\Big)\Bigg[p^{\star}+\frac{u_{\alpha}\xi_{i\alpha}}{c_{s}^{2}}+\Big(\frac{1-\phi}{2}\Big)\frac{u_{\alpha}u_{\beta}\xi_{i\alpha}\xi_{i\beta}}{2c_{s}^{4}}-\Big(\frac{1-\phi}{2}\Big)\frac{u_{\alpha}u_{\alpha}}{2c_{s}^{2}}\Bigg].
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Cette formulation permet de retrouver les moments d'ordre 0, 1, 2 et 3 suivants
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+M_{0}=\Big(\frac{1-\phi}{2}\Big)p^{\star},
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+M_{1\alpha}=\Big(\frac{1-\phi}{2}\Big)u_{\alpha},
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+M_{2}^{\alpha\beta}=\Big(\frac{1-\phi}{2}\Big)\Big[p^{\star}c_{s}^{2}\delta_{\alpha\beta}+\Big(\frac{1-\phi}{2}\Big)u_{\alpha}u_{\beta}\delta_{\alpha\beta}\Big],
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+M_{3}^{\alpha\beta\gamma}=\Big(\frac{1-\phi}{2}\Big)c_{s}^{2}\Big[u_{\alpha}\delta_{\gamma\beta}+u_{\gamma}\delta_{\alpha\beta}+u_{\beta}\delta_{\alpha\gamma}\Big].
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Le schéma numérique (en BGK ici, pour simplifier le développement) est de
+ la forme suivante :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+f_{i}(\boldsymbol{x}+\delta t\boldsymbol{\xi}_{i},t+\delta t)=f_{i}(\boldsymbol{x},t)-\frac{1}{\tau}\Big[f_{i}(\boldsymbol{x},t)-f_{i}^{\text{eq}}(\boldsymbol{x},t)\Big].
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+En réalisant l'expansion du terme de gauche à l'ordre 2 à l'aide de la formule
+ de Taylor, l'équation devient :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\delta t(\partial_{t}+\boldsymbol{\xi}_{i}\cdot\nabla)f_{i}+\frac{\delta t^{2}}{2}(\partial_{t}+\boldsymbol{\xi}_{i}\cdot\nabla)^{2}f_{i}+o(\delta t^{3})=-\frac{1}{\tau}\Big[f_{i}(\boldsymbol{x},t)-f_{i}^{\text{eq}}(\boldsymbol{x},t)\Big].
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On applique désormais l'opérateur 
+\begin_inset Formula $\Big(1-\frac{\delta t}{2}(\partial_{t}+\boldsymbol{\xi}_{i}\cdot\nabla\Big)$
+\end_inset
+
+ à cette équation, en négligeant les terme d'ordre 3 en 
+\begin_inset Formula $\delta t$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\delta t\Big(\partial_{t}+\boldsymbol{\xi}_{i}\cdot\nabla\Big)f_{i}+o(\delta t^{3})=-\frac{1}{\tau}\Big[f_{i}(\boldsymbol{x},t)-f_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+\frac{\delta t}{2\tau}(\partial_{t}+\boldsymbol{\xi}_{i}\cdot\nabla)\Big[f_{i}(\boldsymbol{x},t)-f_{i}^{\text{eq}}(\boldsymbol{x},t)\Big].\label{eq:discret_1}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+La fonction de distribution est décomposée une partie d'équilibre 
+\begin_inset Formula $f_{i}^{\text{eq}}$
+\end_inset
+
+ et une partie de non-équilibre 
+\begin_inset Formula $f_{i}^{(n)}$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+f_{i}=f_{i}^{\text{eq}}+\delta tf_{i}^{(1)}+\delta t^{2}f_{i}^{(2)}.
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Étant donné la conservation des moments aux différents ordres, cela impose
+ les conditions suivantes sur les parties de non-équilibre :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\sum_{i}f_{i}^{(n)}=0,\quad\sum_{i}f_{i}^{(n)}\boldsymbol{\xi}_{i}=\boldsymbol{0}.
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+En remplaçant l'expression de 
+\begin_inset Formula $f_{i}$
+\end_inset
+
+ dans l'équation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:discret_1"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+), on obtient :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\delta t\Big(\partial_{t}+\boldsymbol{\xi}_{i}\cdot\nabla\Big)(f_{i}^{\text{eq}}+\delta tf_{i}^{(1)})=-\frac{\delta t}{\tau}f_{i}^{(1)}-\frac{\delta t^{2}}{\tau}f_{i}^{(2)}+\frac{\delta t}{2\tau}(\partial_{t}+\boldsymbol{\xi}_{i}\cdot\nabla)\Big(\delta tf_{i}^{(1)}+\delta t^{2}f_{i}^{(2)}\Big).
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+En divisant par 
+\begin_inset Formula $\delta t$
+\end_inset
+
+, cette équation se simplifie sous le forme :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\Big(\partial_{t}+\boldsymbol{\xi}_{i}\cdot\nabla\Big)(f_{i}^{\text{eq}}+\delta tf_{i}^{(1)})=-\frac{1}{\tau}f_{i}^{(1)}-\frac{\delta t}{\tau}f_{i}^{(2)}+\frac{1}{2\tau}(\partial_{t}+\boldsymbol{\xi}_{i}\cdot\nabla)\Big(\delta tf_{i}^{(1)}+\delta t^{2}f_{i}^{(2)}\Big).
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+À cette étape, on récupère les différents ordres en 
+\begin_inset Formula $\delta t$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\partial_{t}f_{i}^{\text{eq}}+\xi_{i\alpha}\partial_{\alpha}f_{i}^{\text{eq}} & =-\frac{1}{\tau}f_{i}^{(1)}, & O_{0}\\
+\partial_{t}\Big((1-\frac{1}{2\tau})f_{i}^{(1)}\Big)+\xi_{i\alpha}\partial_{\alpha}\Big((1-\frac{1}{2\tau})f_{i}^{(1)}\Big) & =-\frac{1}{\tau}f_{i}^{(2)}. & O_{1}
+\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+En réalisant les moments d'ordre 0, 1 et 2 sur l'équation d'ordre 0 et d'ordre
+ 0 et 1 sur l'équation d'ordre 1, on obtient le système d'équation suivant
+ : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\partial_{t}(\sum_{i}f_{i}^{\text{eq}})+\partial_{\alpha}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}) & =0, & O_{0}M_{0}\\
+\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha})+\partial_{\beta}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}) & =0, & O_{0}M_{1}\\
+\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta})+\partial_{\gamma}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}\xi_{i\gamma}) & =-\frac{1}{\tau}\sum_{i}f_{i}^{(1)}\xi_{i\alpha}\xi_{i\beta}, & O_{0}M_{2}\\
+0+0 & =0, & O_{1}M_{0}\\
+0+\partial_{\beta}\Big[\big(1-\frac{1}{2\tau}\big)\sum_{i}f_{i}^{(1)}\xi_{i\alpha}\xi_{i\beta}\Big] & =0. & O_{1}M_{1}
+\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+L'équation 
+\begin_inset Formula $O_{0}M_{2}$
+\end_inset
+
+ donne l'expression du moment d'ordre 2 de la fonction 
+\begin_inset Formula $f_{i}^{(1)}$
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\sum_{i}f_{i}^{(1)}\xi_{i\alpha}\xi_{i\beta}=-\tau\Bigg[\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta})+\partial_{\gamma}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}\xi_{i\gamma})\Bigg].
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+En introduisant cette expression dans l'équation 
+\begin_inset Formula $O_{1}M_{1}$
+\end_inset
+
+, on obtient :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\partial_{\beta}\big(\frac{1}{2}-\tau\big)\Bigg[\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta})+\partial_{\gamma}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}\xi_{i\gamma})\Bigg] & =0. & O_{1}M_{1}\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+En sommant les équations 
+\begin_inset Formula $O_{0}M_{0}$
+\end_inset
+
+ et 
+\begin_inset Formula $O_{1}M_{0}$
+\end_inset
+
+, on obtient :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\partial_{t}(\sum_{i}f_{i}^{\text{eq}})+\partial_{\alpha}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha})=0,
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+qui, en remplaçant par les moments de la fonctions d'équilibre, donne l'équation
+ de conservation de la masse :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\partial_{t}\Bigg[\Big(\frac{1-\phi}{2}\Big)p^{\star}\Bigg]+\partial_{\alpha}\Bigg[\Big(\frac{1-\phi}{2}\Big)u_{\alpha}\Bigg]=0.
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Pour l'équation de conservation de la quantité de mouvement, on réalise
+ la somme 
+\begin_inset Formula $O_{0}M_{1}+O_{1}M_{1}$
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha})+\partial_{\beta}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta})+\partial_{\beta}\big(\frac{1}{2}-\tau\big)\Bigg[\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta})+\partial_{\gamma}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}\xi_{i\gamma})\Bigg] & =0,\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+ce qui donne :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha})+\partial_{\beta}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta})=\partial_{\beta}\big(\tau-\frac{1}{2}\big)\Bigg[\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta})+\partial_{\gamma}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}\xi_{i\gamma})\Bigg]
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Afin d'obtenir l'équation, il est nécessaire de calculer 
+\begin_inset Formula $\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta})$
+\end_inset
+
+ et 
+\begin_inset Formula $\partial_{\gamma}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}\xi_{i\gamma})$
+\end_inset
+
+.
+ Pour le premier terme, on obtient, à l'aide du moment d'ordre 2 de la fonction
+ d'équilibre :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}) & =\partial_{t}\Bigg[\Big(\frac{1-\phi}{2}\Big)\Big[p^{\star}c_{s}^{2}\delta_{\alpha\beta}+\Big(\frac{1-\phi}{2}\Big)u_{\alpha}u_{\beta}\delta_{\alpha\beta}\Big]\Bigg]\\
+ & =c_{s}^{2}\delta_{\alpha\beta}\partial_{t}\Big(\frac{1-\phi}{2}\Big)p^{\star}+\partial_{t}\Big(\frac{1-\phi}{2}\Big)^{2}u_{\alpha}u_{\beta}\delta_{\alpha\beta}
+\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Or, d'après l'équation de la conservation de la masse, on sait que :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\partial_{t}\Bigg[\Big(\frac{1-\phi}{2}\Big)p^{\star}\Bigg] & =-\partial_{\alpha}\Bigg[\Big(\frac{1-\phi}{2}\Big)u_{\alpha}\Bigg],\\
+\partial_{t}\Bigg[\Big(\frac{1-\phi}{2}\Big)u_{\alpha}\Bigg] & =-\partial_{\beta}\Big(\frac{1-\phi}{2}\Big)\Big[p^{\star}c_{s}^{2}\delta_{\alpha\beta}+\Big(\frac{1-\phi}{2}\Big)u_{\alpha}u_{\beta}\delta_{\alpha\beta}\Big].
+\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+La dérivée temporelle du moment d'ordre 2 s'écrit alors :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}) & =c_{s}^{2}\delta_{\alpha\beta}\partial_{t}\Big(\frac{1-\phi}{2}\Big)p^{\star}+\partial_{t}\Big(\frac{1-\phi}{2}\Big)^{2}u_{\alpha}u_{\beta}\delta_{\alpha\beta}\\
+ & =-c_{s}^{2}\delta_{\alpha\beta}\partial_{\gamma}\Bigg[\Big(\frac{1-\phi}{2}\Big)u_{\gamma}\Bigg]+\partial_{t}\Big(\frac{1-\phi}{2}\Big)^{2}u_{\alpha}u_{\beta}\delta_{\alpha\beta}
+\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On calcule à présent le gradient du moment d'ordre 3 
+\begin_inset Formula $\partial_{\gamma}\big(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}\xi_{i\gamma}\big)$
+\end_inset
+
+, :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\partial_{\gamma}\big(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}\xi_{i\gamma}\big) & =\partial_{\gamma}\Big(\frac{1-\phi}{2}\Big)c_{s}^{2}\Big[u_{\alpha}\delta_{\gamma\beta}+u_{\gamma}\delta_{\alpha\beta}+u_{\beta}\delta_{\alpha\gamma}\Big],\\
+ & =c_{s}^{2}\Big[\partial_{\gamma}\Big(\frac{1-\phi}{2}\Big)u_{\alpha}\delta_{\gamma\beta}+\partial_{\gamma}\Big(\frac{1-\phi}{2}\Big)u_{\gamma}\delta_{\alpha\beta}+\partial_{\gamma}\Big(\frac{1-\phi}{2}\Big)u_{\beta}\delta_{\alpha\gamma}\\
+ & =c_{s}^{2}\Big[\partial_{\beta}\Big(\frac{1-\phi}{2}\Big)u_{\alpha}+\partial_{\gamma}\Big(\frac{1-\phi}{2}\Big)u_{\gamma}\delta_{\alpha\beta}+\partial_{\alpha}\Big(\frac{1-\phi}{2}\Big)u_{\beta}\Big],
+\end{aligned}
+,
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+En sommant ces deux termes calculés, on obtient :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta})+\partial_{\gamma}\big(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}\xi_{i\gamma}\big) & =\partial_{t}\Big(\frac{1-\phi}{2}\Big)^{2}u_{\alpha}u_{\beta}\delta_{\alpha\beta}+c_{s}^{2}\Big[\partial_{\beta}\Big(\frac{1-\phi}{2}\Big)u_{\alpha}+\partial_{\alpha}\Big(\frac{1-\phi}{2}\Big)u_{\beta}\Big]\end{aligned}
+.
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+où l'on a négligé le terme 
+\begin_inset Formula $\partial_{t}\Big(\frac{1-\phi}{2}\Big)u_{\alpha}u_{\beta}\delta_{\alpha\beta}$
+\end_inset
+
+ car il est d'ordre 
+\begin_inset Formula $o(\text{Ma}^{2})$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+On peut à présent écrire l'équation de conservation de la quantité de mouvement
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha})+\partial_{\beta}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta})=\partial_{\beta}\big(\tau-\frac{1}{2}\big)\Bigg[\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta})+\partial_{\gamma}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}\xi_{i\gamma})\Bigg],\\
+\partial_{t}\Big(\frac{1-\phi}{2}\Big)u_{\alpha}+\partial_{\beta}\Big(\frac{1-\phi}{2}\Big)\Big[p^{\star}c_{s}^{2}\delta_{\alpha\beta}+\Big(\frac{1-\phi}{2}\Big)u_{\alpha}u_{\beta}\delta_{\alpha\beta}\Big]=\partial_{\beta}c_{s}^{2}\partial_{\beta}\big(\tau-\frac{1}{2}\big)\Big[\partial_{\beta}\Big(\frac{1-\phi}{2}\Big)u_{\alpha}+\partial_{\alpha}\Big(\frac{1-\phi}{2}\Big)u_{\beta}\Big].
+\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+En définissant la vitesse interpolée 
+\begin_inset Formula $\boldsymbol{u}^{\prime}=\Big(\frac{1-\phi}{2}\Big)\boldsymbol{u}$
+\end_inset
+
+, 
+\begin_inset Formula $p^{\prime}=\Big(\frac{1-\phi}{2}\Big)p$
+\end_inset
+
+ et la viscosité 
+\begin_inset Formula $\nu=c_{s}^{2}(\tau-\frac{1}{2})$
+\end_inset
+
+ , on obtient l'équation suivante :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\partial_{t}\boldsymbol{u}^{\prime}+\nabla\cdot\boldsymbol{u}^{\prime}\boldsymbol{u}^{\prime}=-\nabla\frac{p^{\prime}}{\rho}+\nabla\cdot\nu\Big[\nabla\boldsymbol{u}^{\prime}+\nabla\boldsymbol{u}^{\prime T}\Big].
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On multiplie cette équation par la densité 
+\begin_inset Formula $\rho$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\rho\partial_{t}\boldsymbol{u}^{\prime}+\rho\nabla\cdot\boldsymbol{u}^{\prime}\boldsymbol{u}^{\prime}=-\rho\nabla\frac{p^{\prime}}{\rho}+\rho\nabla\cdot\nu\Big[\nabla\boldsymbol{u}^{\prime}+\nabla\boldsymbol{u}^{\prime T}\Big].
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Or, pour retrouver l'équation de conservation de la quantité de mouvement
+ classique, il est nécessaire d'intégrer 
+\begin_inset Formula $\rho$
+\end_inset
+
+ à l'intérieur du tenseur des contraintes.
+ C'est donc ici qu'intervient la force 
+\begin_inset Formula $\boldsymbol{F}_{v}=\nu[\nabla\boldsymbol{u}+\nabla\boldsymbol{u}^{T}]\cdot\nabla\rho$
+\end_inset
+
+.
+ En effet, l'ajout de ce terme permet d'intégrer la densité :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\rho\partial_{t}\boldsymbol{u}^{\prime}+\rho\nabla\cdot\boldsymbol{u}^{\prime}\boldsymbol{u}^{\prime}=-\rho\nabla\Big(\frac{1-\phi}{2}\Big)\frac{p}{\rho} & +\rho\nabla\cdot\nu\Big[\nabla\boldsymbol{u}^{\prime}+\nabla\boldsymbol{u}^{\prime T}\Big]+\nu[\nabla\boldsymbol{u}+\nabla\boldsymbol{u}^{T}]\cdot\nabla\rho,\\
+\rho\partial_{t}\boldsymbol{u}^{\prime}+\rho\nabla\cdot\boldsymbol{u}^{\prime}\boldsymbol{u}^{\prime}=-\rho\nabla\Big(\frac{1-\phi}{2}\Big)\frac{p}{\rho} & +\nabla\cdot\rho\nu\Big[\nabla\boldsymbol{u}^{\prime}+\nabla\boldsymbol{u}^{\prime T}\Big].
+\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Ensuite, si on veut faire apparaître le bon terme pour le gradient de pression,
+ à savoir 
+\begin_inset Formula $-\nabla p^{\prime}$
+\end_inset
+
+, on développe le terme 
+\begin_inset Formula $-\rho\nabla\frac{p^{\prime}}{\rho}$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\rho\partial_{t}\boldsymbol{u}^{\prime}+\rho\nabla\cdot\boldsymbol{u}^{\prime}\boldsymbol{u}^{\prime} & =-\rho\nabla\frac{p^{\prime}}{\rho}+\nabla\cdot\rho\nu\Big[\nabla\boldsymbol{u}^{\prime}+\nabla\boldsymbol{u}^{\prime T}\Big],\\
+ & =-\nabla p^{\prime}+\frac{p^{\prime}}{\rho}\nabla\rho+\nabla\cdot\rho\nu\Big[\nabla\boldsymbol{u}^{\prime}+\nabla\boldsymbol{u}^{\prime T}\Big].
+\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+C'est donc pour cette raison que la force 
+\begin_inset Formula $\boldsymbol{F}_{p}=-\frac{p^{\prime}}{\rho}\nabla\rho$
+\end_inset
+
+ est ajouté dans le schéma.
+ On remarque d'ailleurs que la force 
+\begin_inset Formula $\boldsymbol{F}_{v}$
+\end_inset
+
+ ne nécessite pas d'être multipliée par 
+\begin_inset Formula $\Big(\frac{1-\phi}{2}\Big)$
+\end_inset
+
+ car elle fait directement apparaître les vitesses interpolées.
+\end_layout
+
+\end_body
+\end_document

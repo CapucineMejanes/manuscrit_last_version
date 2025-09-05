@@ -1,0 +1,1313 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\maintain_unincluded_children false
+\language english
+\language_package default
+\inputencoding auto
+\fontencoding global
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_minted 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\leftmargin 3cm
+\topmargin 3cm
+\rightmargin 3cm
+\bottommargin 6cm
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Section
+Bibliographie sur la vitrification des déchets nucléaires
+\end_layout
+
+\begin_layout Standard
+Le traitement des déchets issus des centrales est un des enjeux principaux
+ de l'industrie nucléaire.
+ Les déchets nucléaires sont définis comme des matériaux radioactifs pour
+ lesquels aucune utilisation ultérieure n'est prévue.
+ Ils sont classés en différents groupes en fonction de leur activité et
+ de leur durée de vie (plus précisément leur demi-vie, qui correspond à
+ la période au bout de laquelle les matériaux ont perdu la moitié de leur
+ radioactivité).
+ On distingue alors 6 groupes de déchets radioactifs : 
+\end_layout
+
+\begin_layout Enumerate
+Les déchets à vie très courte (VTC)
+\end_layout
+
+\begin_layout Enumerate
+Les déchets à très faible activité (TFA)
+\end_layout
+
+\begin_layout Enumerate
+Les déchets à faible et moyenne activité et à vie courte (FMA-VC)
+\end_layout
+
+\begin_layout Enumerate
+Les déchets à faible activité et à vie longue (FA-VL)
+\end_layout
+
+\begin_layout Enumerate
+Les déchets à moyenne activité et à vie longue (MA-VL)
+\end_layout
+
+\begin_layout Enumerate
+Les déchets à haute activité et à vie longue (HA-VL)
+\end_layout
+
+\begin_layout Standard
+Les déchets des cinq premiers groupes sont traités par décroissance radioactive
+ (VTC), par stockage de surface dans des usines (TFA, FMA-VC), ou par stockage
+ à faible profondeur (à l'étude pour les FA-VL).
+ Les deux dernières catégories (MA-VL et HA-VL) sont destinées à un stockage
+ géologique profond sur le site de Bures (projet Cigéo).
+ Les déchets radioactifs à haute activité et à vie longue sont les plus
+ dangereux en raison de leur très haute activité sur une longue période
+ : de l'ordre de plusieurs milliards de becquerels par gramme (Bq/g), avec
+ des demi-vies dépassant 31 ans.
+ Ces déchets représentent 0.2% du volume totale de déchets mais 96% de la
+ radioactivité.
+ Ils contiennent principalement des produits de fissions à vie longue et
+ des actinides mineurs dont les périodes radioactives peuvent atteindre
+ plus de 2 milliards d'années.
+ Avant le stockage géologique final, ces déchets doivent être traités par
+ un processus qu'on appelle vitrification.
+ Ils sont alors calcinés afin d'être réduits sous forme de poudre.
+ Cette dernière est ensuite introduite dans un pot métallique et mélangée
+ à de la fritte de verre.
+ Une des technique utilisée et développée par le CEA sur le centre de Marcoule
+ est le creuset froid dont on peut observé un schéma en Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:creuset_froid"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ Le pot métallique est alors chauffé par induction et refroidi sur les parois,
+ ce qui permet la création d'une couche solide à l'intérieur du creuset,
+ permettant de monter à de très hautes températures (
+\begin_inset Formula $1200-1300^{\circ}$
+\end_inset
+
+C) tout en augmentant la durée de vie de la cuve.
+ En montant en température, le mélange de la poudre et de la fritte de verre
+ devient un liquide homogène qui est ensuite coulé dans des conteneurs en
+ inox.
+ Ces colis sont ensuite entreposés afin de baisser en température et d'être
+ par la suite enfouis dans des dépôts géologiques profonds.
+ La baisse de température crée alors un colis vitrifié.
+ La radioactivité est ainsi confinée dans le verre solide.
+ La vitrification permet d'assurer le confinement de la radioactivité dans
+ le temps grâce à la stabilité du verre, sa résistance à la corrosion et
+ aux attaques microbiennes.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename /nfs/home/catB/cm270055/Thèse/écrits/manuscrit/images/creuset_froid_CEA
+	width 8cm
+	height 8cm
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Schéma d'un creuset froid utilisé pour la vitrification des déchets nucléaires,
+ CEA
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:creuset_froid"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Actuellement, les déchets HA-VL sont vitrifiés dans un verre complexe borosilica
+té supportant les hautes températures.
+ Ce verre est homogène est composé de nombreux éléments chimiques, dont
+ environ 70 à 80% massiques représentent des d'éléments inactifs, principalement
+ du silicium 
+\begin_inset Formula $SiO_{2}$
+\end_inset
+
+, du sodium 
+\begin_inset Formula $Na_{2}O$
+\end_inset
+
+ et du bore 
+\begin_inset Formula $B_{2}O_{3}$
+\end_inset
+
+.
+ Le reste, représentant environ 25% massique est composé des produits de
+ fissions nucléaires, comme de aluminium, du magnésium, des platinoïdes,
+ ou encore de l'oxyde de molybdène 
+\begin_inset Formula $MoO_{3}$
+\end_inset
+
+.
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{advocate_2008}
+\end_layout
+
+\end_inset
+
+ Ces différents éléments modifient les propriétés du verre en fonction de
+ leur pourcentage.
+ On s'intéresse ici à l'oxyde de molybdène 
+\begin_inset Formula $MoO_{3}$
+\end_inset
+
+qui, au delà de 2% et sous certaintes conditions de composition, entraîne
+ l'apparition d'une phase cristalline résiduelle en raison d'une séparation
+ de phase liquide/liquide lorsque la température d'élaboration devient inférieur
+e à une certaine valeur.
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{schuller_2011}
+\end_layout
+
+\end_inset
+
+ Ainsi, si l'on souhaite s'intéresser à un verre comprenant une charge en
+ produit de fission plus importante afin de réduire d'avantage les volumes
+ de déchets, il est nécessaire d'étudier cette cinétique de séparation de
+ phase en fonction de la quantité de 
+\begin_inset Formula $MoO_{3}$
+\end_inset
+
+ afin de s'assurer du bon fonctionnement des fours de vitrifications sous
+ d'autres conditions que le verre homogène actuel.
+ Cette thèse s'inscrit dans le projet SIVIT du CEA, mettant à l'étude un
+ verre vitrocéramique, comprenant deux phases, dont une phase enrichie en
+ 
+\begin_inset Formula $MoO_{3}$
+\end_inset
+
+et une phase silicatée.
+ Elle a pour but de déterminer les mécanismes de maturation des phases en
+ fonction de la quantité de molybdène.
+ 
+\end_layout
+
+\begin_layout Section
+Bibliographie sur la méthode à champ de phase
+\end_layout
+
+\begin_layout Standard
+
+\color red
+Objectif : Dans cette partie, on présente l'état de l'art sur la méthode
+ à champ de phase qui sera utilisée par la suite
+\end_layout
+
+\begin_layout Subsection
+Origines et utilisation des méthodes à champ de phase
+\end_layout
+
+\begin_layout Standard
+Cette étude utilise une méthode à champ de phase afin de représenter l'interface
+ entre les deux phases de notre système, la phase enrichie en molybdène,
+ et la phase silicatée.
+ Cette méthode a pour but de modéliser des systèmes multiphases en réalisant
+ un suivi d'interface indirecte entre ces dernières grâce à une équation
+ d'interface issue de la thermodynamique.
+ L'appelation 
+\begin_inset Quotes fld
+\end_inset
+
+indirecte
+\begin_inset Quotes frd
+\end_inset
+
+ du suivi d'interface provient du fait que l'on ne suit pas la position
+ exacte de cette interface, mais l'on résout un champ continu 
+\begin_inset Formula $\phi$
+\end_inset
+
+ dans tout le domaine, dont la valeur dans chaque phase est distincte, par
+ exemple 
+\begin_inset Formula $\phi_{0}$
+\end_inset
+
+ et 
+\begin_inset Formula $\phi_{1}$
+\end_inset
+
+ pour deux phases 
+\begin_inset Formula $0$
+\end_inset
+
+ et 
+\begin_inset Formula $1$
+\end_inset
+
+.
+ Dans ce cas, l'interface se retrouve immédiatement à la valeur 
+\begin_inset Formula $\frac{\phi_{0}+\phi_{1}}{2}$
+\end_inset
+
+.
+ Cette méthode est aujourd'hui utilisée dans divers domaines de la physique,
+ notamment dans les phénomènes de solidification
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{karma_2002}
+\end_layout
+
+\end_inset
+
+, mais également l'étude des fractures 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{bourdin_2000,karma_2001}
+\end_layout
+
+\end_inset
+
+ ou encore les écoulements multiphasiques 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{sun_2007,fakhari_2017}
+\end_layout
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+L'idée de modéliser les états thermodynamiques de systèmes multiphasiques
+ fut introduite par Van der Walls 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{VDW_1979}
+\end_layout
+
+\end_inset
+
+, pour qui les effets capillaires proviennent d'une continuité entre les
+ densités aux interfaces.
+ Dans les années 1960, le modèle de Landau est utilisé pour décrire les
+ transitions de phases en introduisant l'idée d'un paramètre d'ordre.
+ Cette théorie, datant des années 1930, à ouvert la voie aux méthodes considéran
+t les interfaces de manière diffuse au lieu de discrète.
+ En 1958, Cahn et Hilliard 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{cahn_hilliard}
+\end_layout
+
+\end_inset
+
+ introduisent une équation variationnelle dont le but est de considérer
+ ces interfaces comme diffuses et représentées par une variable à champ
+ de phase 
+\begin_inset Formula $\phi$
+\end_inset
+
+.
+ Cette équation inclut un terme de diffusion et un terme de gradient, permettant
+ de représenter des interfaces diffuses et d'étudier les transitions de
+ phases de second ordre, comme la décomposition spinodale.
+ Inspirée de ce modèle est née l'équation d'Allen-Cahn 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{allen_cahn}
+\end_layout
+
+\end_inset
+
+, dont la résolution permet d'étudier le processus de transition de phase
+ du premier ordre avec une variable 
+\begin_inset Formula $\phi$
+\end_inset
+
+ non conservée, par exemple nucléation-croissance.
+ Ces deux équations sont issues d'une fonctionnelle d'énergie libre permettant
+ aux modèles d'être thermodynamiquement consistants.
+ Le couplage thermodynamique a lieu à travers le choix de l'énergie libre.
+ 
+\begin_inset Newline newline
+\end_inset
+
+Afin de justifier la méthode que nous utiliserons par la suite, il est nécessair
+e d'introduire certains concepts thermodynamiques.
+ Tout d'abord, les deux différents phénomènes de séparation de phase : la
+ décomposition spinodale et la nucléation-croissance, interviennent sous
+ différentes conditions énergétiques.
+ Si l'on considère un mélange binaire de deux composants 
+\begin_inset Formula $A$
+\end_inset
+
+ et 
+\begin_inset Formula $B$
+\end_inset
+
+, on peut représenter l'énergie libre du système en fonction de la composition
+ comme un double puit.
+ Un état instable correspondant à un maximum local d'énergie entraîne l'appariti
+on spontanée de deux phases (décomposition spinodale).
+ Cela correspond à la partie concave du double pui ttandis que les positions
+ métastable correspondant à des minimums locaux entraîne la nucléation-croissanc
+e (Fig 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Énergie-libre-c-1-1"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+ 
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename /nfs/home/catB/cm270055/Thèse/écrits/manuscrit/images/f_c_binaire.pdf
+	width 7cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Énergie libre 
+\begin_inset Formula $F$
+\end_inset
+
+ en fonction de la composition.
+ On y représente les deux états énergétiques importants, la position instable
+ où l'absence de barrière énergétique entraîne l'apparition spontanée de
+ deux phases (décomposition spinodale), tandis que les états métastables
+ correspondent au phénomène de nucléation-croissance.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Énergie-libre-c-1-1"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On a donc les conditions suivantes :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\frac{\partial^{2}F}{\partial c^{2}}<0 & \text{Décomposition spinodale}\\
+\frac{\partial^{2}F}{\partial c^{2}}>0 & \text{Nucléation-croissance }
+\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Ce profil d'énergie se trouve à température fixé.
+ Ainsi, toutes les températures ne donneront pas la possibilité d'obtenir
+ deux phases séparées.
+ Augmenter la température au delà de la température critique entraîne la
+ disparition des puits d'énergies et donc l'impossibilité d'observer deux
+ phases distinctes mais seulement une phase homogène.
+ 
+\end_layout
+
+\begin_layout Standard
+Obtenir les profils d'énergies pour un tel mélange binaire est possible
+ grâce aux bases deent données thermodynamiques de type CALPHAD (CALculation
+ of PHAse Diagram).
+ Cependant cette énergie dépend de la composition de chaque phase mais également
+ de la température.
+ Ici, pour simplifier, on considère des phénomènes isothermes.
+ En revanche, la composition varie bien durant les simulations, ce qui implique
+ la nécessité de coupler les bases de données thermodynamiques à notre code
+ de simulation à chaque pas de temps, ce qui engendre une augmentation du
+ coût de calcul considérable.
+ Afin de s'affranchir de cette contrainte, les travaux de 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{verdier_2022}
+\end_layout
+
+\end_inset
+
+ suppose un profil d'énergie parabolique pour chaque phase comme on peut
+ le voir en Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Énergie-libre_approx"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ On représente sur cette figure la tangente commune aux deux paraboles,
+ dont la pente représente le potentiel chimique 
+\begin_inset Formula $\mu$
+\end_inset
+
+, variable conjuguée de la composition.
+ Les points des paraboles appartenant à la tangente commune sont les composition
+s de coexistence, c'est ce qu'on appelle les compositions d'équilibre 
+\begin_inset Formula $c_{\alpha,eq}$
+\end_inset
+
+.
+ Ces points peuvent être légèrement différents des minimums locaux des paraboles.
+ Cela permet de ne pas avoir besoin d'utiliser la base thermodynamique à
+ chaque pas de temps mais cela fait disparaître les informations quant à
+ l'état instable et donc la décomposition spinodale.
+ 
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename /nfs/home/catB/cm270055/Thèse/écrits/manuscrit/images/double_well_approx.pdf
+	width 7cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Approximation quadratique des deux puits d'énergies correspondant chacun
+ à une phase 
+\begin_inset Formula $0$
+\end_inset
+
+ ou 
+\begin_inset Formula $1$
+\end_inset
+
+ dans un cas binaire.
+ On remaque la perte d'information entre ces puits d'énergies, qui correspondent
+ à l'apparition de la décomposition spinodale.
+ On ne pourra donc pas simuler ce phénomène avec cette hypothèse.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Énergie-libre_approx"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Les travaux de Verdier 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{verdier_2022, Verdier_2024}
+\end_layout
+
+\end_inset
+
+ utilisent donc l'équation de Allen-Cahn pour étudier le phénomène de nucléation
+-croissance sans considérer la partie décomposition spinodale.
+ La partie suivante présente les bases de la méthode à champ de phase et
+ en particulier l'obtention de l'équation d'Allen-Cahn.
+\end_layout
+
+\begin_layout Subsection
+Description de la méthode d'Allen Cahn
+\end_layout
+
+\begin_layout Standard
+Dans cette partie, on présente les bases de la méthode à champ de phase
+ et notamment de l'équation d'Allen Cahn afin de pouvoir dans la suite décrire
+ les particularités du modèle lié aux verres.
+ La méthode est basée sur une énergie libre thermodynamique 
+\begin_inset Formula $F$
+\end_inset
+
+ que l'on peut simplement écrire comme une énergie comprenant un terme de
+ double puit pour la coexistence de deux phases, et un terme d'énergie de
+ gradient assurant la diffusivité de l'interface :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+F[\phi]=\int_{V}Hf_{dw}(\phi)+\frac{\xi}{2}|\nabla\phi|^{2}dV
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Où 
+\begin_inset Formula $H$
+\end_inset
+
+ (
+\begin_inset Formula $E.L^{-3}$
+\end_inset
+
+) est la barrière énergétique du double puit.
+ Ce double puit est nul à l'intérieur des phases (
+\begin_inset Formula $\phi=0$
+\end_inset
+
+ ou 
+\begin_inset Formula $1$
+\end_inset
+
+) et n'est différent de 0 que à l'interface.
+ Le second terme représente l'énergie de gradient avec 
+\begin_inset Formula $\xi$
+\end_inset
+
+ (
+\begin_inset Formula $E.L^{-1}$
+\end_inset
+
+) le poids du gradient d'énergie par rapport au double puits d'énergie.
+ Afin d'obtenir un profil d'équilibre de l'interface, on cherche à obtenir
+ une solution analytique à l'équation :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\delta F}{\delta\phi}=0
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+Hf_{dw}^{'}(\phi)-\xi\nabla^{2}\phi=0
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Avec un peu de manipulation, on trouve l'équation suivante : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\xi}{2}(\nabla\phi)^{2}=Hf_{dw}(\phi)\label{eq:phi_grad}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Un choix classique de fonction double puit est la fonction d'ordre deux
+ suivante :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+f_{dw}(\phi)=8\phi^{2}(1-\phi)^{2}
+\end{equation}
+
+\end_inset
+
+On a ainsi la solution donne un profil en tangente hyperbolique pour l'indicatri
+ce de phase 
+\begin_inset Formula $\phi(x)$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\phi(x)=\frac{1}{2}\Big(1+\text{tanh}(\frac{2x}{W})\Big)
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Où l'épaisseur de l'interface 
+\begin_inset Formula $W$
+\end_inset
+
+ est introduite et définie par la relation : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+W=\sqrt{\frac{\xi}{H}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On observe ce profil en Fig 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:profil_phi"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ On défini la phase 0 et la phase 1 comme étant tous les points de l’espace
+ où respectivement 
+\begin_inset Formula $\phi=0$
+\end_inset
+
+ et 
+\begin_inset Formula $\phi=1$
+\end_inset
+
+ .
+ Il sera imposé sur tout le domaine et on considérera que le profil d’interface
+ entre les phases respectera toujours ce profil d’équilibre.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename /nfs/home/catB/cm270055/Thèse/écrits/manuscrit/images/diffuse_interface.pdf
+	width 7cm
+	BoundingBox 30bp 0bp 380bp 226bp
+	clip
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Profil de l'indicatrice de phase 
+\begin_inset Formula $\phi$
+\end_inset
+
+ avec 
+\begin_inset Formula $W$
+\end_inset
+
+ l'épaisseur de l'interface.
+ Le profil est en tangente hyperbolique, et continue entre les deux phases.
+ On défini la phase 0 et la phase 1 comme étant tous les points de l’espace
+ où respectivement 
+\begin_inset Formula $\phi=0$
+\end_inset
+
+ et 
+\begin_inset Formula $\phi=1$
+\end_inset
+
+ .
+ 
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:profil_phi"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On cherche désormais à relier la tension de surface aux paramètres du grand
+ potentiel.
+ La tension de surface est liée à l’énergie nécessaire à la surface pour
+ maintenir une interface plane.
+ On intègre alors l’énergie de grand potentiel (toujours sans considérer
+ le couplage à la thermodynamique) sur une interface plane de surface S
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\sigma=\int_{-\infty}^{+\infty}Hf_{dw}(\phi)+\frac{\xi}{2}\Big(\frac{d\phi}{dx}\Big)^{2}dx=\int_{-\infty}^{+\infty}2Hf_{dw}(\phi)dx
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Et en remplaçant 
+\begin_inset Formula $\phi$
+\end_inset
+
+ par son profil d'équilibre obtenu précedemment, on obtient :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\sigma=\frac{2}{3}\sqrt{H\xi}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On peut alors interpréter H comme une densité d’énergie volumique au sein
+ de l’interface diffuse.
+ Changer la tension de surface revient donc à modifier les paramètres de
+ l’énergie du système.
+ Pour obtenir l'équation de Allen Cahn, on considère que l'interface évolue
+ de sorte à minimiser l'énergie libre de son système.
+ On peut alors écrire : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\phi}{\partial t}+\nabla\cdot\phi\boldsymbol{u}=-\frac{M_{\phi}}{\xi}\frac{\delta F}{\delta\phi}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Avec 
+\begin_inset Formula $M_{\phi}$
+\end_inset
+
+ la mobilité de l'interface et 
+\begin_inset Formula $\nabla\cdot\phi\boldsymbol{u}$
+\end_inset
+
+ est le terme d'advection par la vitesse 
+\begin_inset Formula $\boldsymbol{u}$
+\end_inset
+
+.
+ Ce terme provient du couplage à la mécanique des fluides, permettant aux
+ équations d'être advectées en fonction de l'écoulement.
+ Cette équation n'est pas conservative, ce qui permet d'étudier les dynamiques
+ impliquant des changements de phases.
+ Nous verrons dans le chapitre suivant l'équation que nous utiliserons,
+ dont la forme dépend du choix de la fonctionnelle d'énergie libre.
+ 
+\end_layout
+
+\begin_layout Standard
+Comme nous l’avons discuté précédemment, la définition de l'énergie libre
+ fait intervenir des effets de courbure liés à la tension de surface.
+ L’expression de cette tension de surface en relation aux autres paramètres
+ du modèle a été obtenue en intégrant l’énergie interfaciale sur une interface
+ plane à l’équilibre.
+ Lorsque cette interface n’est plus plane, on a alors un déséquilibre d’énergie
+ qui nous permet d’observer des phénomènes non conservatifs.
+ Ces effets de courbure sont proportionnels à l’épaisseur d’interface, qui
+ est choisie de manière à équilibrer la résolution du maillage et la taille
+ des micro-structures étudiées.
+ Cette interface est surestimée pour la résolution numérique, on peut donc
+ arriver à des effets de courbure beaucoup trop importants.
+ Afin de contre balancer les effets de courbure lié à l'épaisseur de l'interface
+, on peut également utilisé la forme conservative de l'équation d'Allen-Cahn
+ en rajoutant un terme annulant les effets de courbure de l'interface :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\phi}{\partial t}+\nabla\cdot\phi\boldsymbol{u}=-M_{\phi}\frac{\delta F}{\delta\phi}-\kappa(\phi)M_{\phi}||\nabla\phi||
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Avec 
+\begin_inset Formula $\kappa(\phi)=\nabla\cdot\boldsymbol{n}$
+\end_inset
+
+ où 
+\begin_inset Formula $\boldsymbol{n}=\frac{\nabla\phi}{|\nabla\phi|}$
+\end_inset
+
+ représente la normale à l'interface.
+ L’équation résultante est conservative et appelée équation d’Allen-Cahn
+ Conservative (CAC) et permet de simuler des phénomènes sans changement
+ de phase, en annulant les erreurs liées à l'importante épaisseur de l'interface
+ par rapport à la réalité.
+ Nous avons ici présenté les principaux éléments de la méthode à champ de
+ phase, la description de l'interface et la méthode pour obtenir une équation
+ d'interface.
+ Nous verrons par la suite comment coupler cette équation aux phénomènes
+ de changement de phase et plus particulièrement à la thermodynamique des
+ verres.
+ 
+\end_layout
+
+\begin_layout Standard
+Des études ont introduits la formulation grand potentiel 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{plapp}
+\end_layout
+
+\end_inset
+
+ permettant de représenter l'énergie en fonction du potentiel chimique qui
+ est une variable intensive.
+ L'équilibre thermodynamique peut être décrit par l'homogénéité de cette
+ variable dans tout le système.
+ Ce modèle a été utilisé afin de représenter un système ternaire pouvant
+ être appliqué aux verres nucléaires 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{verdier_2022, Verdier_2024}
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+Formulation grand potentiel
+\end_layout
+
+\begin_layout Standard
+Nous avons vu précedemment les bases de la méthode à champ de phase permettant
+ d'obtenir l'équation d'Allen-Cahn, que l'on utilise pour les transitions
+ de phase du premier ordre.
+ Cette équation sur le paramètre d'ordre 
+\begin_inset Formula $\phi$
+\end_inset
+
+ permet de suivre l'interface.
+ Le couplage à la thermodynamique introduit dans la fonctionnelle d'énergie
+ libre un terme supplémentaire dépendant, ici, de la composition.
+ Les travaux de Kim, Kim et Suzuki 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{KKS_1999}
+\end_layout
+
+\end_inset
+
+ (aussi appelé modèle KKS) décrivent l'évolution des champs de composition
+ par une loi de Fick.
+ Cette méthode nécessite de résoudre localement les compositions ce qui
+ peut engendrer des lourdeurs de calculs.
+ La formulation grand potentiel introduite par Plapp 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{plapp}
+\end_layout
+
+\end_inset
+
+ permet d'obtenir une équation de composition faisant intervenir sa variable
+ conjuguée intensive : le potentiel chimique.
+ Cette méthode est équivalente à la formulation introduite en 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{echebarria_2005}
+\end_layout
+
+\end_inset
+
+ utilisant la supersaturation, qui est elle même équivalente à un potentiel
+ chimique.
+ L'équation résultante est alors une équation de diffusion couplée entre
+ la variable extensive et la variable intensive : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial c}{\partial t}=\nabla\cdot[M\nabla\mu]
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Avec 
+\begin_inset Formula $M$
+\end_inset
+
+ la mobilité.
+ Les compositions d'équilibre dans chacune des phases respectent le conditions
+ de tangente commune, dont la pente correspond au potentiel chimique.
+ Cette construction revient à minimiser la transformée de Legendre de l'énergie
+ libre, qui correspond alors à la fonction grand potentiel.
+ Cette énergie est une fonction du potentiel chimique, dont la minimisation
+ donne le potentiel chimique d'équilibre.
+ Les travaux de Verdier ont utilisé cette formulation grand potentiel en
+ supposant les profils quadratiques des énergies de chaque phase (Fig 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Énergie-libre_approx"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+ Ils ont alors défini les fonctions grand potentiel de chaque phase à l'aide
+ d'une transformée de Legendre de l'énergie 
+\begin_inset Formula $f_{\pi}(c_{\pi})$
+\end_inset
+
+, 
+\begin_inset Formula $\pi=0,1$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\omega_{\pi}(\mu_{\pi})=f_{\pi}\big(c_{\pi}(\mu_{\pi})\big)-\mu c_{\pi}(\mu_{\pi})
+\end{equation}
+
+\end_inset
+
+Où le potentiel chimique 
+\begin_inset Formula $\mu_{\pi}$
+\end_inset
+
+ est obtenu par la relation suivante :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mu_{\pi}=\frac{\partial f_{\pi}}{\partial c_{\pi}}
+\end{equation}
+
+\end_inset
+
+Et 
+\begin_inset Formula $c_{\pi}(\mu_{\pi})$
+\end_inset
+
+ est obtenue en inversant cette dernière relation.
+ Or, d'après la construction de la tangente commune, le potentiel chimique
+ est continu à l'interface à l'équilibre et donc 
+\begin_inset Formula $\mu_{0}=\mu_{1}=\mu$
+\end_inset
+
+ .
+ 
+\end_layout
+
+\begin_layout Subsection
+Ses avantages
+\end_layout
+
+\begin_layout Standard
+L'avantage de cette méthode par rapport à notre cas d'étude est l'origine
+ thermodynamique de l'équation d'interface, obtenue par minimisation d'une
+ énergie libre qui peut elle même être couplée à des phénomènes de changement
+ de phase basé sur la thermodynamique.
+ Dans le cas des verres nucléaires, l'impact des transferts d'éléments chimiques
+ dans le système rend nécessaire la prise en compte de la thermodynamique
+ complexe, expliquant ainsi le choix d'un modèle à champ de phase.
+ 
+\end_layout
+
+\begin_layout Subsection
+Ses limites
+\end_layout
+
+\begin_layout Standard
+Considérer une interface diffuse de plusieurs ordres de grandeur supérieurs
+ à la réalité implique des artefacts numérique à considérer et corriger
+ afin d'annuler les effets de cette interface.
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset bibtex
+LatexCommand bibtex
+btprint "btPrintCited"
+bibfiles "/nfs/home/catB/cm270055/Thèse/écrits/manuscrit_remanie/biblio"
+options "plain"
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

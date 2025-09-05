@@ -1,0 +1,175 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%% Packages
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{multicol}
+
+\providecommand{\thesistitre}{Titre}
+\providecommand{\thesistitle}{Traduction du titre de la these (sur plusieurs lignes si necessaire)}
+
+\providecommand{\thesisresume}{Resume}
+\providecommand{\thesisabstract}{Abstract}
+
+\providecommand{\thesismotscles}{3 a 6 mots cles}
+\providecommand{\thesiskeywords}{3 to 6 keywords}
+
+
+
+
+\AtBeginDocument{
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%% Title page 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\makeThesisTitlePage}{
+    \begin{titlepage}
+        
+        %\thispagestyle{empty}
+        
+        \newgeometry{left=6cm,bottom=2cm, top=1cm, right=1cm}
+        
+        \tikz[remember picture,overlay] \node[opacity=1,inner sep=0pt, anchor=north west] at (current page.north west){\includegraphics{Frame-ups.pdf}};
+        
+        %*****************************************************
+        %******** NUMÉRO D'ORDRE DE LA THÈSE À COMPLÉTER *****
+        %******** POUR LE SECOND DÉPOT                   *****
+        %*****************************************************
+        
+        \color{white}
+        
+        \begin{picture}(0,0)
+            \put(-152,-730){\rotatebox{90}{\Large \textsc{THESE DE DOCTORAT}}} \\
+            \put(-120,-730){\rotatebox{90}{NNT : 2020UPASA001}}
+        \end{picture}
+        
+        %*****************************************************
+        %**  LOGO  ÉTABLISSEMENT PARTENAIRE SI COTUTELLE
+        %**  CHANGER L'IMAGE PAR DÉFAUT **
+        %*****************************************************
+        %\vspace{-14mm} % à ajuster en fonction de la hauteur du logo
+        %\flushright \includegraphics[scale=1]{logo2.png}
+        
+        %*****************************************************
+        %******************** TITRE **************************
+        %*****************************************************
+        
+        \flushright
+        \vspace{20mm} % à régler éventuellement
+        \color{Prune}
+        \fontfamily{fvs}\fontseries{m}\selectfont
+        \huge {\thesistitre} \\
+        
+        \normalsize
+        \color{black}
+        \Large {{\textit{\thesistitle}}} \\
+        %*****************************************************
+        
+        \fontfamily{fvs}\fontseries{m}\fontsize{8}{12}\selectfont
+        
+        \vspace{1.5cm}
+        
+        \normalsize
+        \textbf{Thèse de doctorat de l'université Paris-Saclay}% et de l'université XXX (si cotutelle - sinon enlever cette seconde partie)} \\
+        
+        \vspace{6mm}
+        
+        \small \'Ecole doctorale n°579 : sciences mécaniques et énergétiques, matériaux et géosciences (SMEMaG)\\
+        \small Spécialité de doctorat: Mécanique des Fluides\\
+        \small Graduate School : Université Paris-Saclay GS Sciences de l’ingénierie et des systèmes, Référent : voir annexe \\
+        \vspace{6mm}
+        
+        \footnotesize Thèse préparée dans l'unité de recherche CEA/STMF -- Service de Thermohydraulique et de Mécanique des Fluides, sous la direction de Alain CARTALADE, ingénieur-chercheur\\
+        % \footnotesize Th\`ese pr\'epar\'ee dans la (ou les) unit\'e(s) de recherche Nom(s) (voir annexe), sous la direction de Pr\'enom NOM, titre du directeur ou de la directrice de thèse, la co-direction de Prénom NOM, titre du co-directeur ou de la co-directrice de thèse, le co-encadrement de Prénom NOM, titre, du co-encadrant ou de la co-encadrante ou la co-supervision de Prénom NOM, titre, du tuteur ou de la tutrice (en cas de partenariat industriel) \\
+        \vspace{15mm}
+        
+        \textbf{Thèse soutenue à Paris-Saclay, le JJ mois AAAA, par}\\
+        \bigskip
+        \Large {\color{Prune} \textbf{Capucine Méjanès}} % Changer le Prénom et le NOM
+        
+        %************************************
+        \vspace{\fill} % ALIGNER LE TABLEAU EN BAS DE PAGE
+        %************************************
+        
+        \bigskip
+        
+        \flushleft
+        \small \textbf{Composition du jury}\\
+        \vspace{2mm}
+        \scriptsize
+        \begin{tabular}{|p{7cm}l}
+            \arrayrulecolor{Prune}
+            \textbf{Prénom Nom} &   Président ou Présidente\\ 
+            Titre, Affiliation & \\
+            \textbf{Prénom Nom} &  Rapporteur \& Examinateur / trice \\ 
+            Titre, Affiliation   &   \\ 
+            \textbf{Prénom Nom} &  Rapporteur \& Examinateur / trice \\ 
+            Titre, Affiliation  &   \\ 
+            \textbf{Prénom Nom} &  Examinateur ou Examinatrice \\ 
+            Titre, Affiliation   &   \\ 
+            \textbf{Prénom Nom} &  Examinateur ou Examinatrice \\ 
+            Titre, Affiliation   &   \\ 
+            \textbf{Alain Cartalade} &  Directeur de thèse \\ 
+            Ingénieur-chercheur, CEA Saclay (DES/ISAS/DM2S/STMF) \\ 
+            \textbf{Mathis Plapp} &  Co-Directeur de thèse \\ 
+            Chercheur, Institut Polytechnique &   \\ 
+            
+        \end{tabular} 
+        
+    \end{titlepage}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%% Second page with resume
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\thispagestyle{empty}
+\newgeometry{left=2cm,bottom=2cm, top=1cm, right=2cm}
+
+\noindent 
+%*****************************************************
+%***** LOGO DE L'ED À CHANGER IMPÉRATIVEMENT *********
+%*****************************************************
+\includegraphics[height=2.45cm]{logo_usp_SMEMAG}
+\vspace{1cm}
+%*****************************************************
+
+\small
+
+\begin{mdframed}[linecolor=Prune,linewidth=1]
+    
+    \textbf{Titre:} \thesistitre\dotfill{}
+    
+    \noindent \textbf{Mots cl\'es:} \thesismotscles
+    
+    \vspace{-.4cm}
+    \begin{multicols}{2}
+    \begin{otherlanguage}{french}
+        \noindent \textbf{R\'esum\'e:} \thesisresume
+    \end{otherlanguage}%
+    \end{multicols}%
+    
+\end{mdframed}
+
+\vspace{5mm}
+
+\begin{mdframed}[linecolor=Prune,linewidth=1]
+    
+    \textbf{Title:} \thesistitle\dotfill{}
+    
+    \noindent \textbf{Keywords:} \thesiskeywords
+    
+    \vspace{-.4cm}
+    \begin{multicols}{2}
+        \noindent \textbf{Abstract:} \thesisabstract
+        % \noindent \textbf{Abstract:} \thesisresume
+    \end{multicols}
+\end{mdframed}
+
+\loadgeometry{default}
+
+} % new command
+} %at begin doc
+
+
+
+

@@ -1,0 +1,3960 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass elsarticle
+\begin_preamble
+\usepackage{lineno}
+\linenumbers 
+\end_preamble
+\options 3p
+\use_default_options true
+\maintain_unincluded_children false
+\language english
+\language_package default
+\inputencoding auto
+\fontencoding global
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine natbib
+\cite_engine_type authoryear
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_minted 0
+\branch to do
+\selected 0
+\filename_suffix 0
+\color #faf0e6
+\end_branch
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+
+\lang american
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frontmatter}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+title{Lattice Boltzmann method for solidification shrinkage}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+author[CEA]{
+\backslash
+noun{Capucine Méjanès}}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+ead{capucine.mejanes@cea.fr}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+address[CEA]{DES, ISAS, DM2S, STMF, LMSF, CEA, Université de Paris-Saclay,
+ F-91191, Gif-sur-Yvette, France.}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+author[CEA]{
+\end_layout
+
+\end_inset
+
+
+\noun on
+Alain Cartalade
+\noun default
+
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+corref{cor1}}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+ead{alain.cartalade@cea.fr}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cortext[cor1]{Corresponding author.
+ Tel.:+33 (0)1 69 08 40 67}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+author[CEA2]{
+\end_layout
+
+\end_inset
+
+
+\noun on
+Mathis Plapp
+\noun default
+
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+address[CEA2]{PMC -- École Polytechnique, Gif-sur-Yvette, France.}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+ead{mathis.plapp@polytechnique.fr}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{abstract}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+To do
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{abstract}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{keyword}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+Lattice Boltzmann method, Phase-field model, two-phase flows with phase
+ change, solidification, density variations,
+\family typewriter
+ LBM_saclay
+\family default
+, conservative Allen-Cahn model.
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{keyword}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frontmatter}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Section
+
+\lang american
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Introduction"
+
+\end_inset
+
+Introduction
+\end_layout
+
+\begin_layout Section
+Physical Model
+\end_layout
+
+\begin_layout Subsection
+
+\lang american
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Model"
+
+\end_inset
+
+Phase-Field Model 
+\end_layout
+
+\begin_layout Standard
+We consider a phase-field model for a solidification model where the density
+ in the solid and the liquid are constant in the bulk, but not equal.
+ The solidification phenomenon is coupled to fluid flows by introducing
+ the Navier-Stokes equations.
+ The phase-field model can be proven to be equivalent to the sharp-interface
+ model by making an asymptotic development.
+ We can find details of the model and of the link between sharp and diffuse
+ interface models in 
+\lang american
+
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+citep{Echebarria2005}
+\end_layout
+
+\end_inset
+
+
+\lang english
+.
+ In the model, the interface is represented by a phase-field function 
+\begin_inset Formula $\phi$
+\end_inset
+
+.
+ It evolves continuously between the two bulk phases, with 
+\begin_inset Formula $\phi=1$
+\end_inset
+
+ in the solid and 
+\begin_inset Formula $\phi=-1$
+\end_inset
+
+ in the liquid.
+ The model follows from a free energy functionnal : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+F[\phi,c,T]=\int_{dV}Hf_{dw}(\phi)+\frac{\xi}{2}|\nabla\phi|^{2}+f(\phi,c,T)dV
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+With 
+\begin_inset Formula $f_{dw}(\phi)=\frac{(1-\phi^{2})^{2}}{4}$
+\end_inset
+
+ is a double well function allowing the coexistence of two phases, 
+\begin_inset Formula $H$
+\end_inset
+
+ is the height barrier (
+\begin_inset Formula $E.L^{-3}$
+\end_inset
+
+), dimension of an volumic energy, and 
+\begin_inset Formula $\xi$
+\end_inset
+
+ (
+\begin_inset Formula $E.L^{-1}$
+\end_inset
+
+) represent the energy of the gradient.
+ The first term is the energy of the bulk whereas the second one comes from
+ the energy of the interface.
+ The third term is the coupling to the thermodynamic and will be developped
+ later.
+\end_layout
+
+\begin_layout Standard
+The profile of 
+\begin_inset Formula $\phi$
+\end_inset
+
+ at the interface is described by the minimization of the free energy functionna
+l without the coupling to thermodynamic :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\delta F}{\delta\phi}=0
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In 1D, we obtain the partial differential equation :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\phi}{\partial x}=\sqrt{\frac{2H}{\xi}f_{dw}(\phi)}=\sqrt{\frac{2H}{\xi}}(1-\phi^{2})
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The solution of this equation is a hyperbolic tangent profile :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\phi(x)=tanh\Big(\frac{2x}{W}\Big)
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Where we have define the interface width 
+\begin_inset Formula $W=\sqrt{\frac{8\xi}{H}}$
+\end_inset
+
+.
+ The energy of the system define by the free energy functional introduce
+ an implicit surface tension that can be relate to the other energy parameters.
+ Indeed, it is defined as the energy to maintain the interface at equilibrium.
+ For a plane interface of surface 
+\begin_inset Formula $S$
+\end_inset
+
+, we have :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+S\sigma=F[\phi]=S\int_{x}Hf_{dw}(\phi)+\frac{\xi}{2}|\boldsymbol{\nabla}\phi|^{2}dx
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Eventually, we have the following relations : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\sigma=\frac{4}{3}\sqrt{\frac{\xi H}{2}}=\frac{1}{3}WH
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The evolution equation of 
+\begin_inset Formula $\phi$
+\end_inset
+
+ is the minimization of the free energy functional with the thermodynamic
+ couple.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\tau(k,T)\frac{\partial\phi}{\partial t}=-K_{\phi}\frac{\delta F}{\delta\phi}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+With 
+\begin_inset Formula $K_{\phi}$
+\end_inset
+
+ a constant.
+ The function 
+\begin_inset Formula $\tau(k,T)$
+\end_inset
+
+ depends on the case we are investigating but is linked to the direction
+ of solidification.
+ In the next section, we will describe the system of equation for a directional
+ solidification case.
+\end_layout
+
+\begin_layout Subsection
+Directional solidification
+\end_layout
+
+\begin_layout Standard
+In the case of the directional solidification, the temperatue does not follow
+ a partial differential equation but we use the frozen temperature hypothesis
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+citep{Echebarria2005}
+\end_layout
+
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+T(z)=T_{0}+G(z-V_{p}t)
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Where 
+\begin_inset Formula $G$
+\end_inset
+
+ is a temperature gradient (
+\begin_inset Formula $K.m^{-1}$
+\end_inset
+
+) and 
+\begin_inset Formula $V_{p}$
+\end_inset
+
+ is its velocity (
+\begin_inset Formula $m.s^{-1}$
+\end_inset
+
+).
+ This approximation is the origin of the direction of the solidification,
+ here along the 
+\begin_inset Formula $z$
+\end_inset
+
+ axis.
+ We define the function 
+\begin_inset Formula $\tau(k,t)=\tau_{0}[1-(1-k)\chi]$
+\end_inset
+
+ a temperature dependant relaxation time.
+ Eventually, the system is described by the following partial differential
+ equations : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\tau_{0}[1-(1-k)\chi]\frac{\partial\phi}{\partial t}=W^{2}\boldsymbol{\nabla}^{2}\phi-f'_{dw}(\phi)-\lambda(U+\chi)(1-\phi^{2})^{2}\label{eq:phi}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\Bigg(\frac{1-\phi}{1+\beta}+k(1+\phi)\Bigg)\frac{\partial U}{\partial t}+\nabla\cdot\Big(\frac{1-\phi}{1+\beta}\boldsymbol{u}U\Big)=\nabla\cdot\Big(\frac{D_{l}}{1+\beta}q(\phi)\nabla U-\boldsymbol{j}_{at}\Big)+\Bigg[1+\Big(\frac{1}{1+\beta}-k\Big)U\Bigg]\frac{\partial\phi}{\partial t}\label{eq:U}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In equation 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:phi"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+, 
+\begin_inset Formula $\tau_{0}=1/(K_{\phi}H)$
+\end_inset
+
+ has been defined, and 
+\begin_inset Formula $\chi=\frac{z-V_{p}t}{l_{T}}$
+\end_inset
+
+ with 
+\begin_inset Formula $l_{T}$
+\end_inset
+
+ a thermic length.
+ In equation 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:U"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+, we define 
+\begin_inset Formula $q(\phi)=(1-\phi)/2$
+\end_inset
+
+ a function that interpolates the diffusivity between the phases such as
+ the diffusion is null in the solid, but not in the liquid, with the diffusion
+ coefficient 
+\begin_inset Formula $D_{l}$
+\end_inset
+
+, and 
+\begin_inset Formula $\beta=\frac{\rho_{s}-\rho_{l}}{\rho_{l}}$
+\end_inset
+
+ is the coefficient shrinkage, to consider the density in each phases.
+ We also introduce an anti-trapping current in order to counterbalance solute
+ trapping du to the absence of diffusion in the solid 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+citep{Karma2001}
+\end_layout
+
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{j}_{at}(\boldsymbol{x},t)=-\frac{1}{2\sqrt{2}}W\Big[1+(\frac{1}{1+\beta}-k)U\Big]\times\frac{\partial\phi}{\partial t}\boldsymbol{n}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+With 
+\begin_inset Formula $\boldsymbol{n}=\frac{\nabla\phi}{|\nabla\phi|}$
+\end_inset
+
+ the normal vector at the interface.
+ In equation 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:conservation_qdm"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+, 
+\begin_inset Formula $\boldsymbol{u}$
+\end_inset
+
+ is the velocity vector.
+ The second term of the left side of the equation is the advection of the
+ supersaturation because of the coupling to the Navier-Stokes equations
+ that will be described in the following.
+ The solid is considered static, hence the absence of advection in the phase-fie
+ld equation.
+\end_layout
+
+\begin_layout Subsection
+Crystal growth
+\end_layout
+
+\begin_layout Standard
+We can consider a case of an isothermal crystal growth by imposing 
+\begin_inset Formula $\chi=0$
+\end_inset
+
+, and adding a 3D isotropy function :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+a_{s}(\boldsymbol{n})=1-3\varepsilon_{s}+4\varepsilon_{s}\sum_{\alpha=x,y,z}n_{\alpha}^{4}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+which describes a cubic anisotropy of strength 
+\begin_inset Formula $\varepsilon_{s}$
+\end_inset
+
+, and 
+\begin_inset Formula $n_{\alpha}$
+\end_inset
+
+ is the 
+\begin_inset Formula $\alpha$
+\end_inset
+
+-component of the normal vector 
+\begin_inset Formula $\boldsymbol{n}$
+\end_inset
+
+.
+ The phase-field equation becomes : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\tau(\boldsymbol{n})\frac{\partial\phi}{\partial t}=W_{0}^{2}\nabla\cdot\big(a_{s}^{2}(\boldsymbol{n})\nabla\phi\big)+W_{0}^{2}\nabla\cdot\boldsymbol{N}-f'_{dw}(\phi)-\lambda U(1-\phi^{2})^{2}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+With 
+\begin_inset Formula $\tau(\boldsymbol{n})=\tau_{0}a_{s}^{2}(\boldsymbol{n})$
+\end_inset
+
+ and 
+\begin_inset Formula $N=N(\boldsymbol{x},t)$
+\end_inset
+
+ is a vector defined by :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{N}(\boldsymbol{x},t)=|\nabla\phi|^{2}a_{s}(\boldsymbol{n})\Bigg(\frac{\partial a_{s}(\boldsymbol{n})}{\partial(\partial_{x}\phi)},\frac{\partial a_{s}(\boldsymbol{n})}{\partial(\partial_{y}\phi)},\frac{\partial a_{s}(\boldsymbol{n})}{\partial(\partial_{z}\phi)}\Bigg)^{T}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The derivatives 
+\begin_inset Formula $\partial a_{s}(\boldsymbol{n})/\partial(\partial_{\alpha}\phi)$
+\end_inset
+
+ for 
+\begin_inset Formula $\alpha=x,y,z$
+\end_inset
+
+ write :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial a_{s}(\boldsymbol{n})}{\partial(\partial_{\alpha}\phi)}=-\frac{16\varepsilon_{s}}{|\nabla\phi|^{6}}\times(\partial_{\alpha}\phi)\Big[(\partial_{\alpha}\phi)^{4}-(\partial_{\alpha}\phi)^{2}(\partial_{\beta}\phi)^{2}-(\partial_{\alpha}\phi)^{2}(\partial_{\gamma}\phi)^{2}+(\partial_{\gamma}\phi)^{4}\Big]
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The firt component of 
+\begin_inset Formula $\boldsymbol{N}$
+\end_inset
+
+ is obtained for 
+\begin_inset Formula $\alpha\equiv x,\beta\equiv y,\gamma\equiv z$
+\end_inset
+
+, the second for 
+\begin_inset Formula $\alpha\equiv y,\beta\equiv z,\gamma\equiv x$
+\end_inset
+
+ and 
+\begin_inset Formula $\alpha\equiv z,\beta\equiv x,\gamma\equiv y$
+\end_inset
+
+.
+ The supersaturation equation is still the same.
+\end_layout
+
+\begin_layout Subsection
+Coupling to Navier-Stokes
+\end_layout
+
+\begin_layout Standard
+The coupling to the hydrodynamics induced the introduction of the Navier-Stokes
+ equations.
+ Firstly, we have the conservation of the momentum :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\rho\frac{\partial\boldsymbol{u}}{\partial t}+\rho\nabla\cdot(\boldsymbol{uu}^{T})=-\nabla p+\rho\boldsymbol{\nabla}\cdot\Big(\nu(\boldsymbol{\nabla u}+\boldsymbol{\nabla u}^{T})\Big)+\boldsymbol{F}_{g}+\boldsymbol{F}_{\sigma}\label{eq:conservation_qdm}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Where 
+\begin_inset Formula $\rho$
+\end_inset
+
+ is the density, 
+\begin_inset Formula $p$
+\end_inset
+
+ the pressure, 
+\begin_inset Formula $\nu$
+\end_inset
+
+ the cinematic viscosity.
+ Forces vectors are defined : 
+\begin_inset Formula $\boldsymbol{F}_{g}=\frac{1-\phi}{2}\Delta\rho\boldsymbol{g}$
+\end_inset
+
+ the gravity force that applies only in the liquid phase, with a boussinesq
+ approximation, and 
+\begin_inset Formula $\boldsymbol{F}_{\sigma}=\mu_{\phi}\nabla\phi$
+\end_inset
+
+ the surface tension force with 
+\begin_inset Formula $\mu_{\phi}$
+\end_inset
+
+ the chemical potential for binary fluids.
+ Its expression is :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mu_{\phi}=\frac{\delta F}{\delta\phi}=\frac{3\sigma}{W}(f'_{dw}(\phi)-\frac{W^{2}}{8}\Delta\phi)
+\end{equation}
+
+\end_inset
+
+The conservation of the mass has to be investigate in the bulk phases and
+ at the interface.
+ In the first case, we have the incompressible condition since the density
+ is consider constant in each bulk : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\nabla\cdot\boldsymbol{u}=0
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+However, the phase change induce a density variation at the interface.
+ To ensure the mass conservation at the interface, we can write the mass
+ conservation locally in the solid and the liquid :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\tilde{\rho}_{s}}{\partial t}+\nabla\cdot(\tilde{\rho}_{s}\boldsymbol{u}_{s})=\dot{m}^{'''}\label{eq:local_mass_s}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial\tilde{\rho}_{l}}{\partial t}+\nabla\cdot(\tilde{\rho}_{l}\boldsymbol{u}_{l})=\dot{-m}^{'''}\label{eq:local_density_l}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+With 
+\begin_inset Formula $\dot{m}^{'''}$
+\end_inset
+
+ the production rate and 
+\begin_inset Formula $\tilde{\rho}_{s}(\boldsymbol{x},t)=\Big(\frac{1+\phi}{2}\Big)\rho_{s}$
+\end_inset
+
+, 
+\begin_inset Formula $\tilde{\rho}_{l}(\boldsymbol{x},t)=\Big(\frac{1-\phi}{2}\Big)\rho_{l}$
+\end_inset
+
+.
+ We assume that 
+\begin_inset Formula $\boldsymbol{u}_{s}=0$
+\end_inset
+
+, meaning there is no velocity in the solid phase.
+ By replacing the expression of the solid local density in the 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:local_mass_s"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+, we find :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\dot{m}^{'''}=\frac{\rho_{s}}{2}\frac{\partial\phi}{\partial t}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Using this formulation in 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:local_density_l"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ and by summing 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:local_mass_s"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
++
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:local_density_l"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+, we find the modified mass conservation :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\nabla\cdot\Bigg[\Big(\frac{1-\phi}{2}\Big)\boldsymbol{u}\Bigg]=\dot{m}^{'''}\Big(\frac{1}{\rho_{s}}-\frac{1}{\rho_{l}}\Big)
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This relation induce a fluid flow at the interface.
+ We define the shrinkage coefficient 
+\begin_inset Formula $\beta=\frac{\rho_{l}-\rho_{s}}{\rho_{s}}$
+\end_inset
+
+, so that the last equation become : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\nabla\cdot\Bigg[\Big(\frac{1-\phi}{2}\Big)\boldsymbol{u}\Bigg]=\frac{\beta}{2}\frac{\partial\phi}{\partial t}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This result is used in 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+citep{Heinrich2000}
+\end_layout
+
+\end_inset
+
+ to simulate the shrinkage in directional solidification using finite element
+ scheme.
+\end_layout
+
+\begin_layout Section
+Lattice Boltzmann Method
+\end_layout
+
+\begin_layout Subsection
+Basic theory
+\end_layout
+
+\begin_layout Standard
+The lattice boltzmann method is based on the Boltzmann equation, which gives
+ the evolution of a distribution 
+\begin_inset Formula $f(\boldsymbol{x},\boldsymbol{e},t)$
+\end_inset
+
+, giving the probability to find a fluid particle at the time 
+\begin_inset Formula $t$
+\end_inset
+
+, at the position 
+\begin_inset Formula $\boldsymbol{x}$
+\end_inset
+
+, with an impulsion 
+\begin_inset Formula $\boldsymbol{e}$
+\end_inset
+
+.
+ To resolve the Boltzmann equation, we discretize in velocity by defining
+ an ensemble of direction that a particle can acquire, 
+\begin_inset Formula $\boldsymbol{e}_{i}$
+\end_inset
+
+ (unity vectors).
+ Then, we discretize in time and space by defining a time step 
+\begin_inset Formula $\delta t$
+\end_inset
+
+ and a space step 
+\begin_inset Formula $\delta x=\delta y=\delta z$
+\end_inset
+
+.
+ We therefore have a Cartesian lattice.
+ We also define the velocities : 
+\begin_inset Formula $\boldsymbol{c}_{i}=\frac{\delta x}{\delta t}\boldsymbol{e}_{i}$
+\end_inset
+
+, velocity of the particle on the lattice.
+ Thanks to this different discretization, we can write the Lattice Boltzmann
+ Equation (LBE), with a force term 
+\begin_inset Formula $\boldsymbol{F}$
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+f_{i}(\boldsymbol{x}+\boldsymbol{c}_{i}\delta t,t+\delta t)-f_{i}(\boldsymbol{x},t)=\Omega(f_{i})+\boldsymbol{F}_{i}\delta t
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+With 
+\begin_inset Formula $\Omega(f_{i})$
+\end_inset
+
+ a collision operator that we will define later.
+ 
+\end_layout
+
+\begin_layout Subsubsection
+Lattices
+\end_layout
+
+\begin_layout Standard
+In this work, 2D simulations are carried out with the D2Q9 lattice, representing
+ an ensemble of 9 speed directions 
+\begin_inset Formula $\boldsymbol{e}_{i},\ i=0...9$
+\end_inset
+
+ in dimension 2.
+ To each velocity, there is a corresponding weight that ensure anisotropy
+ of the particles.
+ The weights in the case of a D2Q9 lattice are summed up in Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:weights"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ and the velocity vectors are summed up in Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:vectors_D2Q9"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Float table
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="4" columns="6">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Lattice
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $N_{pop}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $e^{2}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $w_{0}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $w_{1,...,4}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $w_{5,...,8}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+D2Q9
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $8$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1/3$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $4/9$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1/9$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1/36$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $N_{pop}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $e^{2}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $w_{0}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $w_{1,...,6}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $w_{7,...,18}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+D3Q19
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $18$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1/3$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1/3$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1/18$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1/36$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Values for D2Q9 and D3Q19 lattices
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:weights"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Float table
+placement H
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="1" columns="26">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Lattice vectors for D2Q9
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="1" columns="5">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{0}=\Big(\begin{array}{c}
+0\\
+0
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{1}=\Big(\begin{array}{c}
+1\\
+0
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{2}=\Big(\begin{array}{c}
+0\\
+1
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{3}=\Big(\begin{array}{c}
+-1\\
+0
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{4}=\Big(\begin{array}{c}
+0\\
+-1
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="1" columns="4">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{5}=\Big(\begin{array}{c}
+1\\
+1
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{6}=\Big(\begin{array}{c}
+-1\\
+1
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{7}=\Big(\begin{array}{c}
+-1\\
+-1
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{8}=\Big(\begin{array}{c}
+1\\
+-1
+\end{array}\Big)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Definition of vectors 
+\begin_inset Formula $\boldsymbol{e}_{i}$
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:vectors_D2Q9"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Float table
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="1" columns="26">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Lattice vectors for D3Q19
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="1" columns="5">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{0}=\Bigg(\begin{array}{c}
+0\\
+0\\
+0
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{1}=\Bigg(\begin{array}{c}
+1\\
+0\\
+0
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{2}=\Bigg(\begin{array}{c}
+0\\
+1\\
+0
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{3}=\Bigg(\begin{array}{c}
+-1\\
+0\\
+0
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{4}=\Bigg(\begin{array}{c}
+0\\
+-1\\
+0
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="1" columns="5">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{5}=\Bigg(\begin{array}{c}
+0\\
+0\\
+1
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{6}=\Bigg(\begin{array}{c}
+0\\
+0\\
+-1
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{7}=\Bigg(\begin{array}{c}
+1\\
+1\\
+0
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{8}=\Bigg(\begin{array}{c}
+-1\\
+1\\
+0
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{9}=\Bigg(\begin{array}{c}
+-1\\
+-1\\
+0
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="1" columns="5">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{10}=\Bigg(\begin{array}{c}
+1\\
+-1\\
+0
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{11}=\Bigg(\begin{array}{c}
+1\\
+0\\
+1
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{12}=\Bigg(\begin{array}{c}
+-1\\
+0\\
+1
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{13}=\Bigg(\begin{array}{c}
+-1\\
+0\\
+-1
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{14}=\Bigg(\begin{array}{c}
+1\\
+0\\
+-1
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="1" columns="4">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{15}=\Bigg(\begin{array}{c}
+0\\
+1\\
+1
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{16}=\Bigg(\begin{array}{c}
+0\\
+-1\\
+1
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{17}=\Bigg(\begin{array}{c}
+0\\
+-1\\
+-1
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\boldsymbol{e}_{18}=\Bigg(\begin{array}{c}
+0\\
+1\\
+-1
+\end{array}\Bigg)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Definition of vectors 
+\begin_inset Formula $\boldsymbol{e}_{i}$
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:vectors_D3Q19"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename images/grille_LBM_2D_3D.pdf
+	scale 65
+	BoundingBox 0bp 60bp 496bp 362bp
+	clip
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+D2Q9 lattice
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+Collision operator
+\end_layout
+
+\begin_layout Standard
+The simplest collision operator is the BGK (Bhatnagar-Gross-Krook) operator.
+ It involves considering that the system relaxes towards an equilibrium
+ state with a collision rate 
+\begin_inset Formula $\tau$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\Omega(f_{i})=-\frac{f_{i}-f_{i}^{eq}}{\tau}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Where 
+\begin_inset Formula $f_{i}^{eq}$
+\end_inset
+
+ is the equilibrum distribution function.
+ The simplicity of the operator makes it quite popular, but it has soome
+ limits.
+ Indeed, the relaxation rate 
+\begin_inset Formula $\tau$
+\end_inset
+
+ is proportionnal to macroscopic values, and therefore can lead to divergence
+ of the operator for smal 
+\begin_inset Formula $\tau$
+\end_inset
+
+.
+ In this study, we use another operator for the Navier-Stokes equations
+ : the MRT (Multiple Relaxation Time).
+ 
+\end_layout
+
+\begin_layout Subsection
+LBM solver for Allen-Cahn equation
+\end_layout
+
+\begin_layout Subsubsection
+Directional solidification
+\end_layout
+
+\begin_layout Standard
+The discretize Allen-Cahn equation for directional solidification is in
+ the following form :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\tau(k,t)f(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=f_{i}(\boldsymbol{x},t)-(1-\tau(k,t))f_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t)-\frac{1}{\tau_{\phi}+1/2}\Big(f_{i}(\boldsymbol{x},t)-f_{i}^{eq}(\boldsymbol{x},t)\Big)+\omega_{i}\delta t\frac{Q_{\phi}}{\tau_{0}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+With the relaxation time towards the equilibirum :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\tau_{\phi}=\frac{1}{e^{2}}\frac{W^{2}}{\tau_{0}}\frac{\delta t}{\delta x^{2}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The expression of the source term is :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+Q_{\phi}=\Big(\phi-\lambda(U+\chi)\Big)(1-\phi^{2})
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+With the equilibrum function :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+f_{i}^{eq}(\boldsymbol{x},t)=\omega_{i}\phi-\frac{1}{2}\delta tQ_{\phi}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Then change of variable is here to remove error terms in the Chapman-Enskog
+ development.
+ The interface can be recovered by the zeroth order moment of this equilibrum
+ function :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+M_{0}=\sum_{i}f_{i}+\frac{\delta t}{2}Q_{\phi}=\phi
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+Crystal growth
+\end_layout
+
+\begin_layout Standard
+In the case of the isothermal crystal growth (
+\begin_inset Formula $T=0$
+\end_inset
+
+), the discretize Allen-Cahn equation is different : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+a_{s}^{2}(\boldsymbol{n})f(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=f_{i}(\boldsymbol{x},t)-(1-a_{s}^{2}(\boldsymbol{n}))f_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t)-\frac{1}{\tau_{\phi}+1/2}\Big(f_{i}(\boldsymbol{x},t)-f_{i}^{eq}(\boldsymbol{x},t)\Big)+\omega_{i}\delta t\frac{Q_{\phi}}{\tau_{0}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The relaxation time is modified in order to take into account the anisotropy
+ vector :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\tau_{\phi}=\frac{1}{e^{2}}a_{s}^{2}(\boldsymbol{n})\frac{W^{2}}{\tau_{0}}\frac{\delta t}{\delta x^{2}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+and the source term is also the same with 
+\begin_inset Formula $\chi=0$
+\end_inset
+
+.
+ The equilibrium function is different to take into account the derivative
+ of the anisotropy vector :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+f_{i}^{eq}(\boldsymbol{x},t)=\omega_{i}\Bigg(\phi-\frac{1}{e^{2}}\boldsymbol{e}_{i}\cdot\boldsymbol{N}(\boldsymbol{x},t)\frac{\delta t}{\delta x}\frac{W_{0}^{2}}{\tau_{0}}\Bigg)-\frac{1}{2}\delta tQ_{\phi}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Supersaturation equation
+\end_layout
+
+\begin_layout Standard
+In both cases, the supersaturation equation discretize is in the following
+ form :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+h(k)g(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=g_{i}(\boldsymbol{x},t)-(1-h(k))g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t)-\frac{1}{\tau_{u}+1/2}\Big(g_{i}(\boldsymbol{x},t)-g_{i}^{eq}(\boldsymbol{x},t)\Big)+\omega_{i}\delta tQ_{U}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+With :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+h(k)=\frac{1+k}{2}-\frac{1-k}{2}\phi
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+And :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\tau_{u}=3D_{l}\frac{\delta t}{\delta x^{2}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The expression of the source term is :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+Q_{U}=\Big[1+(1-k)U\frac{1}{2}\Big(\frac{\partial\phi}{\partial t}\Big)+\Big(q'(\phi)U+\boldsymbol{j}_{at}\cdot\boldsymbol{c}_{i}\Big]
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+With the equilibrum function :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+g_{0}^{eq}(\boldsymbol{x},t)=U-q(\phi)U(1-\omega_{0})
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+g_{i\ne0}^{eq}(\boldsymbol{x},t)=\omega_{i}q(\phi)U+\omega_{i}\frac{(\boldsymbol{c}_{i}\cdot\boldsymbol{u})U}{c_{s}^{2}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The supersaturation can be recovered by the zeroth ordre moment of this
+ equilibrum function :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+M_{0}=\sum_{i}g_{i}=U
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Navier-Stokes equation
+\end_layout
+
+\begin_layout Standard
+The Navier-Stokes equations discretize is in the following form, using the
+ BGK collision operator :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+v_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=v_{i}(\boldsymbol{x},t)-\frac{1}{\tau_{NS}}\Big(\boldsymbol{f}(\boldsymbol{x},t)-\boldsymbol{f}^{eq}(\boldsymbol{x},t)\Big)+\omega_{i}\delta tQ_{NS}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+For bigger density and/or viscosity ratio, the BGK operator does not give
+ good results, in this case we can use another operator :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+v_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=v_{i}(\boldsymbol{x},t)-M^{-1}SM\Big(\boldsymbol{f}(\boldsymbol{x},t)-\boldsymbol{f}^{eq}(\boldsymbol{x},t)\Big)+\omega_{i}\delta tQ_{NS}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This a Multiple Relaxation Time collision operator 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+citep{Lallemand2000}
+\end_layout
+
+\end_inset
+
+ with 
+\begin_inset Formula $M$
+\end_inset
+
+ and 
+\begin_inset Formula $S$
+\end_inset
+
+ two squares matrices of the size of the set of velocity (i.e 9 for D2Q9)
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+S=diag\Big(1,1,1,1,1,1,1,s_{v},s_{v}\Big)
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+With :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+s_{v}=\frac{1}{\tau_{NS}+1/2}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\tau_{NS}=3\nu(\phi)\frac{\delta t}{\delta x^{2}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The expression of the source term is :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+Q_{NS}=\frac{\boldsymbol{c}_{i}\cdot\boldsymbol{F}}{\rho c_{s}^{2}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{F}=(\boldsymbol{F}_{p}+\boldsymbol{F}_{\nu})+(\boldsymbol{F}_{g}+\boldsymbol{F}_{\sigma})
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The first two terms are added to recover the Navier-Stokes equations with
+ the artificial compresibility model.
+ The first one is a pressure force 
+\begin_inset Formula $\boldsymbol{F}_{p}=-\frac{1-\phi}{2}\frac{p}{\rho(\phi)}\boldsymbol{\nabla}\rho-\frac{1}{2}\frac{p}{\rho}\nabla\phi$
+\end_inset
+
+ and the second one is a term linked to the stress tensor 
+\begin_inset Formula $\boldsymbol{F}_{\nu}=\nu[\nabla\boldsymbol{u}+\nabla\boldsymbol{u}^{T}]\cdot\nabla\rho$
+\end_inset
+
+.
+ The second part are the external forces, gravity 
+\begin_inset Formula $\boldsymbol{F}_{g}=\Big(\frac{1-\phi}{2}\Big)\Delta\rho\boldsymbol{g}$
+\end_inset
+
+ and surface tension 
+\begin_inset Formula $\boldsymbol{F}_{\sigma}=\mu_{\phi}\nabla\phi$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+We define the equilibrum function :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+v_{i}^{eq}(\boldsymbol{x},t)=\omega_{i}p^{*}+\omega_{i}\Big(\frac{\boldsymbol{u}\cdot\boldsymbol{c}_{i}}{c_{s}^{2}}+\frac{(\boldsymbol{u}\cdot\boldsymbol{c}_{i})^{2}}{2c_{s}^{4}}-\frac{\boldsymbol{u}^{2}}{2c_{s}^{2}}\Big)-\frac{1}{2}\delta tQ_{NS}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The adimensionned pressure and the velocity can be recovered by the zeroth
+ and first order moment of this equilibrum function :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+M_{0}=\sum_{i}f_{i}=p^{*}=\frac{p}{\rho c_{s}^{2}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+M_{1}=\sum_{i}f_{i}\boldsymbol{c}_{i}+\frac{1}{2}\delta t\boldsymbol{F}=\boldsymbol{u}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Computation of gradient and laplacian
+\end_layout
+
+\begin_layout Standard
+We can use second-order biased differences approximation of the directional
+ derivative of a variable 
+\begin_inset Formula $\phi$
+\end_inset
+
+ along characteristics which is obtained at a lattice site 
+\begin_inset Formula $x$
+\end_inset
+
+ from the values of 
+\begin_inset Formula $\phi$
+\end_inset
+
+ at neighboring lattice sites : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{e}_{i}\cdot\nabla\phi|_{x}=\frac{1}{2\delta x}[-\phi(\boldsymbol{x}+2\boldsymbol{e}_{i}\delta x)+4\phi(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x)-3\phi(\boldsymbol{x})]
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The gradient is then obtained by calculating the first order moment 
+\begin_inset Formula $\nabla\phi|_{x}$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\nabla\phi|_{x}=3\sum_{i=1}^{N_{pop}}\omega_{i}\boldsymbol{e}_{i}(\boldsymbol{e}_{i}\cdot\nabla\phi|_{x})
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Validations
+\end_layout
+
+\begin_layout Subsection
+Navier-Stokes equation validation
+\end_layout
+
+\begin_layout Standard
+The first presented validation is on the Navier-Stokes equation only, meaning
+ that there is no coupling to supersaturation and no phase change, i.e 
+\begin_inset Formula $a_{s}(\boldsymbol{n})=1$
+\end_inset
+
+, 
+\begin_inset Formula $U=0$
+\end_inset
+
+, 
+\begin_inset Formula $\lambda=0$
+\end_inset
+
+.
+ We use the conservative Allen-Cahn equation :
+\end_layout
+
+\begin_layout Standard
+In this validations, there is no solid phase but two fluid phases, meaning
+ that the Navier-Stokes equations are resolved in both phases.
+ The simulations are in 2 dimension, using the D2Q9 lattice.
+\end_layout
+
+\begin_layout Subsubsection
+Laplace Law
+\end_layout
+
+\begin_layout Standard
+The first presented validation is on the pressure, with a verification if
+ the Laplace law.
+ This states that the pressure difference between two liquids is proportionnal
+ to the surface tension and to the curvature 
+\begin_inset Formula $\kappa$
+\end_inset
+
+ of the interface between phases.
+ In the case of a perfectly spherical droplet in two dimensions, the Laplace
+ law writes : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\Delta p=p_{0}-p_{1}=\sigma\kappa=\frac{\sigma}{R}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Where the index 
+\begin_inset Formula $0$
+\end_inset
+
+ represent the droplet and 
+\begin_inset Formula $1$
+\end_inset
+
+ the surrounding fluid.
+ Here, the domain is 
+\begin_inset Formula $L_{x}\times L_{y}=200\times200$
+\end_inset
+
+ with 
+\begin_inset Formula $\delta x=0.5$
+\end_inset
+
+, and 
+\begin_inset Formula $\delta t=0.1$
+\end_inset
+
+.
+ The density of the two phases are considered equal, 
+\begin_inset Formula $\rho_{0}=\rho_{1}$
+\end_inset
+
+, as for the dynamic viscosity 
+\begin_inset Formula $\nu_{0}=\nu_{1}$
+\end_inset
+
+.
+ The droplet is static, hence the gravity is not taken into account.
+ The surface tension chosen is 
+\begin_inset Formula $\sigma=0.01$
+\end_inset
+
+ and the simulation are in MRT for different radius, from 
+\begin_inset Formula $10$
+\end_inset
+
+ lattice units to 
+\begin_inset Formula $40$
+\end_inset
+
+ lattice units.
+ The width of the interface is 
+\begin_inset Formula $W=4$
+\end_inset
+
+ lattice units.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename images/laplace_decore.pdf
+	scale 55
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+Double Poiseuille
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename images/double_poiseuille_BGK_MRT_drho10_dnu100_decore.pdf
+	scale 45
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Supersaturation equation
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset Formula $\beta=0$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Float figure
+wide true
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename images/temp_k1.pdf
+	scale 45
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 0.5cm
+\end_inset
+
+
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename /home/catB/cm270055/These/Reunion_avancement/CSI_2A/images/lambda6_Temp_PF.pdf
+	scale 45
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Float figure
+wide true
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename images/supersat_k015_contour.pdf
+	scale 45
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 0.5cm
+\end_inset
+
+
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename images/lambda3_supersat_PF.pdf
+	scale 45
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset Formula $\beta\neq0$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Appendix
+\end_layout
+
+\begin_layout Subsection
+From a concentration equation to a supersaturation equation
+\end_layout
+
+\begin_layout Standard
+The concentration follows an advection-diffusion equation as follow 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+citep{Echebarria2005}
+\end_layout
+
+\end_inset
+
+: 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial c}{\partial t}+\boldsymbol{u}\cdot\nabla c=\nabla\cdot\Big(Dc\nabla u-\boldsymbol{j}_{at}\Big)\label{eq:composition}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Where we have introduce an intermediary dimesionless variable :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+u=\ln\Bigg(\frac{2c/c_{\infty}}{\frac{1-\phi}{1+\beta}+k(1+\phi)}\Bigg)\label{eq:c_to_U}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Where 
+\begin_inset Formula $c_{\infty}$
+\end_inset
+
+ is the composition far from the interface, and the anti-trapping current
+ taking the following form :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{j}_{at}=-\frac{Wc_{\infty}\big(\frac{1}{1+\beta}-k)}{2\sqrt{2}}\exp(u)\frac{\partial\phi}{\partial t}\frac{\nabla\phi}{|\nabla\phi|}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+We can than write the relation between the latest variable and the supersaturati
+on :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+U=\frac{\exp(u)-1}{\frac{1}{1+\beta}-k}\label{eq:u_to_U}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+By replacing 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:c_to_U"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:u_to_U"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ into 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:composition"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ and in the expression of the anti-trapping current, we find the following
+ equation on the supersaturation 
+\begin_inset Formula $U$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\Bigg(\frac{1-\phi}{1+\beta}+k(1+\phi)\Bigg)\frac{\partial U}{\partial t}+\nabla\cdot\Big(\frac{1-\phi}{1+\beta}\boldsymbol{u}U\Big)=\nabla\cdot\Big(Dq(\phi)\nabla U-\boldsymbol{j}_{at}\Big)+\Bigg[1+\Big(\frac{1}{1+\beta}-k\Big)U\Bigg]\frac{\partial\phi}{\partial t}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset bibtex
+LatexCommand bibtex
+btprint "btPrintCited"
+bibfiles "biblio"
+options "elsarticle/elsarticle-num"
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

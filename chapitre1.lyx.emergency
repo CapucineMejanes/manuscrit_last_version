@@ -1,0 +1,3007 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass template_thesis/mythesis
+\use_default_options true
+\master these.lyx
+\maintain_unincluded_children false
+\language french
+\language_package default
+\inputencoding utf8-plain
+\fontencoding global
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine natbib
+\cite_engine_type authoryear
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_minted 0
+\branch to do
+\selected 0
+\filename_suffix 0
+\color #faf0e6
+\end_branch
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style french
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Part
+Démarche
+\end_layout
+
+\begin_layout Chapter
+Mise en place d'un modèle adapté à des verres simplifiés
+\end_layout
+
+\begin_layout Standard
+L'objectif de cette partie est d'abord de rappeler le modèle existant dans
+ la littérature permettant de représenter des systèmes à trois composants.
+ Ce modèle est un modèle à champ de phase issue de considération thermodynamique
+, et par son développement, adapté aux verres nucléaires.
+ La suite de ce chapitre présente les validations de ce modèle sur différents
+ cas analytiques issues de la littérature, permettant de valider la résolution
+ des différentes équations du système de manière indépendante.
+ La fin de ce chapitre présente la méthode mise en place pour utiliser les
+ données thermodynamiques des verres dans ce modèle en introduisante un
+ paramètre numérique permettant d'améliorer la stabilité de la méthode de
+ Boltzmann sur réseau.
+ Une étude sur l'impact de ce paramètre sur la résolution des équations
+ de composition est menée, permettant d'assurer la validité du modèle complet
+ couplé aux données thermodynamiques réelles.
+\end_layout
+
+\begin_layout Section
+Rappels bibliographique du modèle
+\end_layout
+
+\begin_layout Subsection
+Rappels sur le modèle physique
+\end_layout
+
+\begin_layout Standard
+Pour rappel, on souhaite représenter un verre ternaire, qui est un modèle
+ simplifié d'un verre nucléaire complexe.
+ Les trois composants permettent de considérer un mélange de verre et de
+ déchets nucléaires.
+ Pour la partie verre, on considère l'oxyde de silice et de sodium SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+ et Na
+\begin_inset Formula $_{2}$
+\end_inset
+
+O, qui sont les éléments majoritaires dans le verre de confinement actuellement
+ utilisé.
+ Pour les déchets, on s'intéresse à celui responsable de la séparation de
+ phase liquide-liquide, l'oxyde de molybdène MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+.
+ On fera référence à ces composants respectivement par les indices 
+\begin_inset Formula $A,B$
+\end_inset
+
+ et 
+\begin_inset Formula $C$
+\end_inset
+
+.
+ On reprend le modèle développé par Werner Verdier 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{verdier_2022}
+\end_layout
+
+\end_inset
+
+, 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Verdier_2024}
+\end_layout
+
+\end_inset
+
+, inspiré par le modèle à grand potentiel 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{plapp}
+\end_layout
+
+\end_inset
+
+, que l'on rappel dans cette première partie.
+ On s'intéresse aux concentrations molaires 
+\begin_inset Formula $c_{A}(\boldsymbol{x},t)$
+\end_inset
+
+, 
+\begin_inset Formula $c_{B}(\boldsymbol{x},t)$
+\end_inset
+
+ et 
+\begin_inset Formula $c_{C}(\boldsymbol{x},t)$
+\end_inset
+
+, champs définies en tout point de l'espace au cours du temps.
+ On fait l'hypothèse que le nombre de molécule de chaque espèce reste constant,
+ sans considérer les éventuelles transformations chimiques inter-molécules,
+ ce qui implique la relation suivante entre les trois champs de composition
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+c_{A}+c_{B}+c_{C}=1
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Cette relation nous permet alors de ne considérer plus que la composition
+ des éléments 
+\begin_inset Formula $A$
+\end_inset
+
+ et 
+\begin_inset Formula $B$
+\end_inset
+
+, et donc de réduire le nombre d'équations d'évolution de composition au
+ nombre de 2.
+ On peut alors écrire la densité l'énergie libre de Helmholtz d'un système
+ homogène 
+\begin_inset Formula $f(c_{\text{A}},c_{\text{B}})$
+\end_inset
+
+.
+ On suppose que les volumes molaires 
+\begin_inset Formula $V_{m}$
+\end_inset
+
+de chaque espèce sont constants, il en est alors de même pour le volume
+ atomique 
+\begin_inset Formula $V_{a}=V_{m}/N_{A}$
+\end_inset
+
+, où 
+\begin_inset Formula $N_{A}$
+\end_inset
+
+ est le nombre d'Avogadro.
+ Le volume atomique est alors indépendant de la composition et permet de
+ définir les potentiels de diffusion.
+ Les paraboles d'énergie libre pour chaque phase 
+\begin_inset Formula $f_{\pi}(\boldsymbol{c})$
+\end_inset
+
+, 
+\begin_inset Formula $\pi=0,1$
+\end_inset
+
+ font intervenir le vecteur composition 
+\begin_inset Formula $\boldsymbol{c}=(c_{A},c_{B})^{T}$
+\end_inset
+
+.
+ On introduit la variable conjuguée de la composition qui, par définition,
+ est homogène dans tout le système à l'équilibre et qui vérifie la condition
+ suivante :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\mu_{\alpha,eq}=V_{a}\frac{\partial f_{0}}{\partial c_{\alpha}}|_{c_{0,\alpha}^{eq}}=V_{a}\frac{\partial f_{1}}{\partial c_{\alpha}}|_{c_{1,\alpha}^{eq}} &  & \alpha=A,B\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Cette fois ci, les fonctions 
+\begin_inset Formula $f_{\pi}(\boldsymbol{c})$
+\end_inset
+
+ dépendent des compositions des éléments 
+\begin_inset Formula $A$
+\end_inset
+
+ et 
+\begin_inset Formula $B$
+\end_inset
+
+.
+ Le double puits d’énergie libre en fonction de la composition présenté
+ précédemment dans le cas binaire se généralise, dans un système ternaire,
+ en une surface plus complexe prenant la forme de paraboloïdes définis dans
+ un espace à deux dimensions de composition.
+ C'est ce que l'on peut observer en Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:paysage_thermo"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+, où une coupe de ces paraboloïdes est tracer en fonction des compositions
+ des deux espèces A et B.
+ On remarque des ellipsoïdes montrant la diminution de l'énergie autour
+ des minima locaux correspondant, comme dans le cas binaire, aux compositions
+ d'équilibre des phases à température donnée.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename images/paysage_thermo.png
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Paysage thermodynamique du sytème ternaire SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+-Na
+\begin_inset Formula $_{2}$
+\end_inset
+
+O-MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+.
+ Les paraboloïdes sont représentées sur une coupe d'un plan.
+ On remarque la diminution de l'énergie selon des ellipsoïdes autour des
+ minimas locaux, correspondant aux compositions de coexistence de phase
+ à une température donnée, représentées par les croix.
+ 
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:paysage_thermo"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+L'approximation de la forme des énergies libres, de manière analogue aux
+ paraboles décrites dans le premier chapitre, est plus complexe dans un
+ système ternaire.
+ il est nécessaire de prendre en compte les deux rayons de l'ellipses représenta
+nt une coupe des énergies libres dans chaque phase.
+ Ces paramètres seront transcrits dans une matrice 
+\begin_inset Formula $\boldsymbol{K}_{\pi}\,\pi=0,1$
+\end_inset
+
+ intervenant dans l'expression des paraboloïdes d'énergies : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}f_{\pi}(\boldsymbol{c}_{\pi})=\frac{1}{2}\sum_{\alpha,\beta}K_{\pi,\alpha\beta}\big(c_{\pi,\alpha}-c_{\pi,\alpha}^{eq}\big)\big(c_{\pi,\beta}-c_{\pi,\beta}^{eq}\big) & \alpha,\beta=A,B\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Les paramètres des matrices représentent les dérivées secondes des énergies
+ libres, c'est à dire : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+K_{\pi,\alpha\beta}=\frac{\partial^{2}f_{\pi}}{\partial c_{\alpha}\partial c_{\beta}}\Bigg|_{c_{\pi,\alpha}^{eq},c_{\pi,\beta}^{eq}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Les matrices 
+\begin_inset Formula $\boldsymbol{K}_{\pi}$
+\end_inset
+
+ présentent dans la formulation des énergies libres les matrices hessiennes
+ des potentiels paraboloïdaux.
+ En effet, dans le paysage thermodynamique (Fig.~
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:paysage_thermo"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+), nous devons considérer la forme des énergies proche de l'équilibre pour
+ correctement retranscrire le comportement des grandeurs.
+ Les paraboloïdes elliptiques respectent la forme suivante (on considère
+ ici une seule des paraboloïdes, par exemple de la phase 0, pour se soulager
+ des indices 
+\begin_inset Formula $0,1$
+\end_inset
+
+) :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\Big(\frac{c_{A,min}}{d}\Big)^{2}+\Big(\frac{c_{B,min}}{e}\Big)^{2}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On cherche à translater cette expression pour l'exprimer en fonction des
+ compositions d'équilibres et considérer la rotation (angle 
+\begin_inset Formula $\theta$
+\end_inset
+
+) :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{((c_{A}-c_{A}^{eq})\text{sin}(\theta)+(c_{B}-c_{B}^{eq})\text{cos}(\theta))^{2}}{e^{2}}+\frac{((c_{A}-c_{A}^{eq})\text{cos}(\theta)+(c_{B}-c_{B}^{eq})\text{sin}(\theta))^{2}}{d^{2}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Dans ce cas, les coefficients de la matrice 
+\begin_inset Formula $K$
+\end_inset
+
+ s'écrivent : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+K_{AA}=2\Big(\frac{\text{sin}^{2}(\theta)}{e^{2}}+\frac{\text{cos}^{2}(\theta)}{d^{2}}\Big)
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+K_{AB}=2\text{sin}(\theta)\text{cos}(\theta)\Big(\frac{1}{e^{2}}-\frac{1}{d^{2}}\Big)
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+K_{BB}=2\Big(\frac{\text{cos}^{2}(\theta)}{e^{2}}+\frac{\text{sin}^{2}(\theta)}{d^{2}}\Big)
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Cette formulation est issue des travaux de thèse de Mirantsoa Aimé Rasolofomanan
+a 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{mirantsoa_2023}
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Les compositions d'équilibres sont également obtenues par les bases thermodynami
+ques grâce aux diagrammes ternaires de Gibbs comme représenté en Fig 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:diagramme_ternaire"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ Ce diagramme représente les compositions des 3 composants et l'ensemble
+ des lignes vertes, appellées conodes, représente les compositions où l'on
+ aura coexistence de deux phases, à cette température donnée.
+ Pour lire ce diagramme, on peut représenter un point de composition initiale
+ (point rouge sur la figure).
+ Les compositions d'équilibres de chacune des deux phases résultantes se
+ lisent à l'extrémité de la conode sur laquelle se situe la composition
+ initiale (points noirs sur la figure).
+ Ainsi, pour cette exemple, on aura deux phases résultantes dont une très
+ enrichies en molybdène (environ 50%) et une phase composée principalement
+ de silice (environ 80%).
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename images/diagramme_ternaire_bon.pdf
+	height 7cm
+	BoundingBox 100bp 0bp 600bp 446bp
+	clip
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Diagramme ternaire à 1673K obtenu avec Thermo-Calc.
+ La lacune de miscibilité est représenté par la courbe noire.
+ En dehors de cette zone, une seule phase sera observée à cette température.
+ Pour un mélange homogène de compositon 
+\begin_inset Formula $\boldsymbol{c}_{ini}=(c_{\text{SiO}_{2}},c_{\text{Na}\text{O}_{2}},c_{\text{MoO}_{3}})^{\text{T}}$
+\end_inset
+
+ (ex : point rouge sur le diagramme) qui se positionne sur une conode (ligne
+ verte), le système se sépare en deux phases distinctes de composition 
+\begin_inset Formula $\boldsymbol{c}_{0}^{\text{eq}}$
+\end_inset
+
+ et 
+\begin_inset Formula $\boldsymbol{c}_{1}^{\text{eq}}$
+\end_inset
+
+ situés aux extrémités de la conode (points noirs).
+ Ici, on a alors une phase très enrichie en MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ avec environ 50% du mélange et très faible en SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+ (point d'équilibre à l'extrémité gauche de la conode).
+ Le second point d'équilibre représente une phase très riche en SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+ (environ 75%) et très faible en MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ (point d'équilibre à l'extrémité droite de la conode).
+ On a donc deux phases de composition très différente.
+ 
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:diagramme_ternaire"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Les pentes de chaque conode représente le potentiel chimique d'équilibre,
+ égal dans chaque phase.
+\end_layout
+
+\begin_layout Standard
+On peut définir la fonction grand potentiel qui est la transformée de Legendre
+ de l'énergie libre, c'est à dire : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\omega_{\pi}(\boldsymbol{\mu})=f_{\pi}(\boldsymbol{c}_{\pi})-\boldsymbol{\mu}\cdot\boldsymbol{c}_{\pi}(\boldsymbol{\mu})
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Et on retrouve l'expression de la composition à l'aide de la relation suivante
+ : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{c}_{\pi}(\boldsymbol{\mu})=-\frac{\partial\omega_{\pi}(\boldsymbol{\mu})}{\boldsymbol{\mu}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On peut définir une fonction grand potentiel interpolée entre les phases
+ 
+\begin_inset Formula $0$
+\end_inset
+
+ et 
+\begin_inset Formula $1$
+\end_inset
+
+ à l'aide de l'indicatrice de phase 
+\begin_inset Formula $\phi$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\omega(\phi,\boldsymbol{\mu})=\big(1-p(\phi)\big)\omega_{0}(\boldsymbol{\mu})+p(\phi)\omega_{1}(\boldsymbol{\mu})
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Avec 
+\begin_inset Formula $p(\phi)$
+\end_inset
+
+ est un polynôme d'interpolation qui impose 
+\begin_inset Formula $p(0)=0$
+\end_inset
+
+, 
+\begin_inset Formula $p(1)=1$
+\end_inset
+
+ et 
+\begin_inset Formula $p'(0)=p'(1)=0$
+\end_inset
+
+.
+ On définit ensuite une composition interpolée afin d'assurer la continuité
+ entre les phases :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{c}(\phi,\boldsymbol{\mu})=-\Bigg[\big(1-p(\phi)\big)\frac{\partial\omega_{0}(\boldsymbol{\mu})}{\partial\boldsymbol{\mu}}+p(\phi)\frac{\partial\omega_{1}(\boldsymbol{\mu})}{\partial\boldsymbol{\mu}}\Bigg]
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Le potentiel chimique en ternaire est obtenue grâce au plan tangent entre
+ les paraboloïdes et les matrices de fit 
+\begin_inset Formula $\boldsymbol{K}_{\pi}$
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{\mu}(\phi)=\boldsymbol{K}(\phi)\big(\boldsymbol{c}-\boldsymbol{c}_{eq}(\phi)\big)
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Où 
+\begin_inset Formula $\boldsymbol{K}(\phi)$
+\end_inset
+
+ est une matrice interpolée des deux matrices pour chaque phase.
+ Son expression est la suivante : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{K}(\phi)=\frac{\boldsymbol{K}_{\text{inter}}(\phi)}{\text{det}\boldsymbol{K}_{\text{inter}}(\phi)}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Où l'on a définit la matrice interpolée intermédiaire :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{K}_{\text{inter}}(\phi)=\frac{p(1-\phi)\boldsymbol{K}_{0}}{\text{det}\boldsymbol{K}_{0}}+\frac{p(\phi)\boldsymbol{K}_{1}}{\text{det}\boldsymbol{K}_{1}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Le déterminant de cette matrice s'écrit :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\text{det}\boldsymbol{K}_{\text{inter}}(\phi)=\frac{p^{2}(1-\phi)\text{det}\boldsymbol{K}_{0}}{\text{det}^{2}\boldsymbol{K}_{0}}+\frac{p^{2}(\phi)\text{det}\boldsymbol{K}_{1}}{\text{det}^{2}\boldsymbol{K}_{1}}+\frac{p(1-\phi)p(\phi)}{\text{det}\boldsymbol{K}_{0}\text{det}\boldsymbol{K}_{1}}\big[K_{0}^{AA}K_{1}^{BB}+K_{1}^{AA}K_{1}^{BB}-2K_{0}^{AB}K_{1}^{AB}\big]
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+La matrice 
+\begin_inset Formula $\boldsymbol{K}(\phi)$
+\end_inset
+
+ respectent alors les conditions 
+\begin_inset Formula $\boldsymbol{K}(0)=\boldsymbol{K}_{0}$
+\end_inset
+
+ et 
+\begin_inset Formula $\boldsymbol{K}(1)=\boldsymbol{K}_{1}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Subsection
+Équations de composition
+\end_layout
+
+\begin_layout Standard
+On souhaite désormais écrire les équations qui décrivent le système, à savoir
+ l'équation d'évolution de la composition et de l'interface, ainsi que les
+ équations de Navier-Stokes pour décrire les mouvements hydrodynamiques.
+ Premièrement, l'équation de composition s'écrit comme une équation de diffusion
+ avec la loi d'Onsager : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\partial_{t}\boldsymbol{c}=\nabla\cdot\boldsymbol{M}(\phi)\nabla\boldsymbol{\mu}\label{eq:composition}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Avec 
+\begin_inset Formula $\boldsymbol{M}(\phi)$
+\end_inset
+
+ est la matrice de mobilité interpolée.
+ D'après cette expression, il est assez clair que l'on peut remonter à une
+ matrice de diffusion 
+\begin_inset Formula $\boldsymbol{D}(\phi)=\boldsymbol{M}(\phi)\boldsymbol{K}(\phi)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Subsection
+Équation d'interface
+\end_layout
+
+\begin_layout Standard
+Pour l'équation d'interface, il faut décrire la fonctionelle d'énergie libre
+ comme nous l'avons expliqué en introduction.
+ Ici, nous avons introduit la fonction grand potentiel correspondant à la
+ transformée de Legendre de l'énergie libre.
+ Nous allons ainsi écrire la fonctionnelle grand potentiel : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\Omega(\phi,\boldsymbol{\mu})=\int_{V}H\omega_{\text{dw}}(\phi)+\frac{\xi}{2}|\nabla\phi|^{2}+\omega(\phi,\boldsymbol{\mu})dV
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Ici, on a la même fonction que celle décrite en introduction, avec le terme
+ supplémentaire pour représenter le couplage thermodynamique qui correspond
+ à la fonction grand potentiel interpolée.
+ 
+\end_layout
+
+\begin_layout Standard
+En minimisant la fonctionnelle, on obtient alors l'équation d'interface
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\partial_{t}\phi=-M_{\phi}\frac{\delta\Omega}{\delta\phi}\\
+\partial_{t}\phi=M_{\phi}\nabla^{2}\phi-\frac{M_{\phi}}{W^{2}}\omega_{\text{dw}}^{\prime}(\phi)-\frac{M_{\phi}}{W^{2}}\frac{1}{H}p'(\phi)\Delta\omega(\boldsymbol{\mu})
+\end{aligned}
+\label{eq:interface-1}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+avec 
+\begin_inset Formula $\Delta\omega(\boldsymbol{\mu})=\omega_{0}(\boldsymbol{\mu})-\omega_{1}(\boldsymbol{\mu})$
+\end_inset
+
+ et 
+\begin_inset Formula $\omega_{\text{dw}}(\phi)=f_{\text{dw}}(\phi)$
+\end_inset
+
+.
+ Cette expression vient du fait que 
+\begin_inset Formula $p'(\phi)=-p'(1-\phi)$
+\end_inset
+
+.
+ On peut également définir le paramètre 
+\begin_inset Formula $\lambda=1/H$
+\end_inset
+
+ qui définit le couplage au changement de phase.
+\end_layout
+
+\begin_layout Subsection
+Couplage hydrodynamique
+\end_layout
+
+\begin_layout Standard
+Le couplage aux effets hydrodynamiques se fait via les équations de Navier-Stoke
+s.
+ La première équation correspond à la conservation de la masse dans les
+ fluides que l'on suppose incompressible.
+ La seconde correspond à la conservation de la quantité de mouvement.
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\nabla\cdot\boldsymbol{u}=0\\
+\rho\partial_{t}\boldsymbol{u}+\rho\nabla\cdot(\boldsymbol{uu}^{T})=-\nabla p+\nabla\cdot(\mu(\nabla\boldsymbol{u}+\nabla\boldsymbol{u}^{T}))+\boldsymbol{F}_{\sigma}+\boldsymbol{F}_{g}
+\end{aligned}
+\label{navier-stokes}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Avec 
+\begin_inset Formula $p$
+\end_inset
+
+ la pression en Pascal et 
+\begin_inset Formula $\rho$
+\end_inset
+
+ la densité en kg/m
+\begin_inset Formula $^{3}$
+\end_inset
+
+.
+ La première force extérieure à laquelle est soumise le système est la force
+ de gravité 
+\begin_inset Formula $\boldsymbol{F}_{g}=\phi\Delta\rho\boldsymbol{g}$
+\end_inset
+
+, avec 
+\begin_inset Formula $\Delta\rho=\rho_{1}-\rho_{0}$
+\end_inset
+
+ et 
+\begin_inset Formula $\boldsymbol{g}$
+\end_inset
+
+ est le vecteur de gravité.
+ Cette force est appliquée seulement sur la phase des gouttes pour voir
+ l'impact de la sédimentation.
+ La seconde force est la force de tension de surface 
+\begin_inset Formula $\boldsymbol{F}_{\sigma}=\mu_{\phi}\nabla\phi$
+\end_inset
+
+ avec :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mu_{\phi}=\frac{\delta\Omega}{\delta\phi}=\frac{3\sigma}{2W}\big(\omega_{\text{dw}}^{\prime}(\phi)-W^{2}\nabla^{2}\phi\big)
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Où l'on ne considère pas le couplage à la thermodynamique dans la fonctionnelle.
+ Cette force peut être réecrite sous la forme suivante : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{F}_{\sigma}=-\sigma\boldsymbol{\kappa}(\phi)\delta(\phi)\boldsymbol{n}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Cette force est proportionnelle à la courbure de l'interface 
+\begin_inset Formula $\boldsymbol{\kappa}(\phi)$
+\end_inset
+
+ ainsi qu'au coefficient de tension de surface 
+\begin_inset Formula $\sigma$
+\end_inset
+
+.
+ La fonction 
+\begin_inset Formula $\delta(\phi)$
+\end_inset
+
+ représente un dirac étalé sur l'épaisseur de l'interface 
+\begin_inset Formula $W$
+\end_inset
+
+.
+ Il est également nécessaire d'ajouter des termes d'advection aux équations
+ de transport afin d'advecter les grandeurs 
+\begin_inset Formula $\boldsymbol{c}$
+\end_inset
+
+ et 
+\begin_inset Formula $\phi$
+\end_inset
+
+ avec la vitesse 
+\begin_inset Formula $\boldsymbol{u}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+En résumé, le système d'équation résolu numériquement est composé de l'équation
+ d'interface (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:interface-1"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) ainsi que des deux équations de compositions (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:composition"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) et des deux équations de Navier-Stokes (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "navier-stokes"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) résumé dans le système suivant :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\partial_{t}\phi+\nabla\boldsymbol{u}\phi=M_{\phi}\nabla^{2}\phi-\frac{M_{\phi}}{W^{2}}\omega_{\text{dw}}^{\prime}(\phi)-\frac{M_{\phi}}{W^{2}}\frac{1}{H}p'(\phi)\Delta\omega(\boldsymbol{\mu})\\
+\partial_{t}\boldsymbol{c}+\nabla\cdot\boldsymbol{u}c=\nabla\cdot\boldsymbol{M}(\phi)\nabla\boldsymbol{\mu}\\
+\nabla\cdot\boldsymbol{u}=0\\
+\rho\partial_{t}\boldsymbol{u}+\rho\nabla\cdot(\boldsymbol{uu}^{T})=-\nabla p+\nabla\cdot(\mu(\nabla\boldsymbol{u}+\nabla\boldsymbol{u}^{T}))+\boldsymbol{F}_{\sigma}+\boldsymbol{F}_{g}
+\end{aligned}
+\label{eq:systeme_equation}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Ce système est résolu avec la méthode de Boltzmann sur réseau dont l'algorithme
+ est décrit dans la partie suivante.
+\end_layout
+
+\begin_layout Subsection
+Rappels sur la discrétisation LBM
+\end_layout
+
+\begin_layout Subsubsection
+Champ de phase
+\end_layout
+
+\begin_layout Standard
+La fonction d'équilibre pour l'équation du champ de phase s'écrit :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+f_{i}^{eq}=\omega_{i}\phi\big(1+\frac{\boldsymbol{c}_{i}\cdot\boldsymbol{u}}{c_{s}^{2}}\big)-\frac{\delta t}{2}S_{\phi}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+La fonction d'équilibre pour l'équation du champ de phase s'écrit : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+f_{i}^{eq}=\omega_{i}\phi\big(1+\frac{\boldsymbol{c}_{i}\cdot\boldsymbol{u}}{c_{s}^{2}}\big)-\frac{\delta t}{2}S_{\phi}
+\end{equation}
+
+\end_inset
+
+Avec 
+\begin_inset Formula $\omega_{i}$
+\end_inset
+
+ un ensemble de poids assurant l'anisotropie des particules et dont la somme
+ vaut 1.
+ Le terme source de changement de phase s'écrit : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+S_{i}=S_{\phi,i}=\omega_{i}\frac{\lambda M_{\phi}}{W^{2}}p'(\phi)\Delta\omega(\boldsymbol{\mu})
+\end{equation}
+
+\end_inset
+
+Le taux de collision utilisé dans les opérateurs de collision est : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\tau_{\phi}=\frac{M_{\phi}}{\delta tc_{s}^{2}}+\frac{1}{2}
+\end{equation}
+
+\end_inset
+
+On peut remonter à l'indicatrice de phase à partir du moment d'ordre 0 :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\phi=\sum f_{i}+\frac{\delta t}{2}S_{\phi,i}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+Composition
+\end_layout
+
+\begin_layout Standard
+La fonction d'équilibre pour l'équation de composition du composant A s'écrit
+ : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+a_{i}^{eq}=\begin{cases}
+c_{A}-(1-\omega_{0})\mu_{A} & i=0\\
+\omega_{i}\big(\mu_{A}+c_{A}\frac{\boldsymbol{c}_{i}\cdot\boldsymbol{u}}{c_{s}^{2}}\big) & i\ne0
+\end{cases}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+La première ligne correspond au moment d'ordre 0 qui permet de remonter
+ à la composition :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+c_{A}=\sum_{i}a_{i}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+La seconde ligne correspond au moment d'ordre 2 qui est lié au potentiel
+ chimique :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\sum_{i}c_{i\alpha}c_{i\beta}a_{i}=c_{s}^{2}\mu_{A}\delta_{\alpha\beta}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Ainsi qu'au moment d'ordre 1 (second terme) : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\sum_{i}\boldsymbol{c}_{i}a_{i}=\frac{1}{3}\boldsymbol{u}c_{A}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Le taux de collision utilisé dans les opérateurs de collision est : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\tau_{A}=\frac{M_{A}}{\delta tc_{s}^{2}}+\frac{1}{2}
+\end{equation}
+
+\end_inset
+
+Avec 
+\begin_inset Formula $M_{A}=M_{0,AA}(1-\phi)+M_{1,AA}\phi$
+\end_inset
+
+ l'interpolation des mobilités de chaque phase pour le composant A.
+ 
+\end_layout
+
+\begin_layout Standard
+Nous pouvons écrire les mêmes équations pour le composant B.
+\end_layout
+
+\begin_layout Subsubsection
+Navier-Stokes
+\end_layout
+
+\begin_layout Standard
+On souhaite à présent décrire la fonction d'équilibre 
+\begin_inset Formula $v_{i}^{eq}$
+\end_inset
+
+ pour les équations de Navier-Stokes.
+ Cette fonction est liée à la distribution de Maxwell pour les particules
+ qui décrit notamment la distribution des vitesses de particule à une températur
+e 
+\begin_inset Formula $T$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+v^{eq}=\frac{\rho}{(2\pi RT)^{D/2}}e^{-\frac{||\boldsymbol{c}-\boldsymbol{u}||^{2}}{2RT}}
+\end{equation}
+
+\end_inset
+
+Où 
+\begin_inset Formula $D$
+\end_inset
+
+ est la dimension, 
+\begin_inset Formula $R$
+\end_inset
+
+ la constante des gaz parfaits.
+ L'équivalent discret de cette expression s'écrit 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{kruger_2016}
+\end_layout
+
+\end_inset
+
+ : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+v_{i}^{eq}=\rho\gamma_{i}(\boldsymbol{u})
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Avec
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\gamma_{i}(\boldsymbol{u})=\omega_{i}\Big(1+\frac{\boldsymbol{u}\cdot\boldsymbol{c}_{i}}{c_{s}^{2}}+\frac{(\boldsymbol{u}\cdot\boldsymbol{c}_{i})^{2}}{2c_{s}^{4}}-\frac{\boldsymbol{u}^{2}}{2c_{s}^{2}}\Big)
+\end{equation}
+
+\end_inset
+
+Avec 
+\begin_inset Formula $c_{s}^{2}=\frac{\delta x^{2}}{3\delta t^{2}}$
+\end_inset
+
+ le carré de la vitesse caractéristique du réseau et 
+\begin_inset Formula $\omega_{i}$
+\end_inset
+
+ un ensemble de poids.
+\end_layout
+
+\begin_layout Standard
+Cette fonction d'équilibre sans terme source permet de reconstruire l'équation
+ de Naviers-Stokes compressible avec 
+\begin_inset Formula $\rho=\sum_{i}v_{i}$
+\end_inset
+
+, 
+\begin_inset Formula $p=\rho c_{s}^{2}$
+\end_inset
+
+, 
+\begin_inset Formula $\rho\boldsymbol{u}=\sum_{i}v_{i}\boldsymbol{c}_{i}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Pour les fluides incompressibles avec terme source, on s'inspire de ??????.
+ La fonction d'équilibre s'écrit alors : COMPLETER EN EXPLIQUANT LA FORMULATION
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+v_{i}^{eq}=\omega_{i}p+\big(\gamma_{i}-\omega_{i}\big)\rho c_{s}^{2}-\frac{\delta t}{2}S_{v,i}
+\end{equation}
+
+\end_inset
+
+Le terme source s'écrit : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+S_{i}=S_{v,i}=\gamma_{i}(\boldsymbol{c}_{i}-\boldsymbol{u})\cdot\boldsymbol{F}(\phi)
+\end{equation}
+
+\end_inset
+
+Ici, 
+\begin_inset Formula $\boldsymbol{F}(\phi)$
+\end_inset
+
+ est l'ensemble des forces extérieures du système.
+ Ce terme est la somme des termes forces que nous avons décrit en partie
+ 2.3.4.
+ La fonction fait également intervenir 
+\begin_inset Formula $\gamma_{i}$
+\end_inset
+
+.
+ Le taux de collision utilisé dans les opérateurs de collision fait intervenir
+ une interpolation de la viscosité 
+\begin_inset Formula $\nu(\phi)$
+\end_inset
+
+ dont nous avons discuté précédemment : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\tau_{\phi}=\frac{\nu(\phi)}{\delta tc_{s}^{2}}+\frac{1}{2}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On peut remonter à la pression à partir du moment d'ordre 0 et à la vitesse
+ à partir du moment d'ordre 1 :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+p=\sum v_{i}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{u}=\frac{1}{\rho c_{s}^{2}}\Big(\sum\boldsymbol{c}_{i}v_{i}+\frac{\delta t}{2}c_{s}^{2}\boldsymbol{F}(\phi)\Big)
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Validation du modèle
+\end_layout
+
+\begin_layout Subsection
+Validation de l'équation de composition
+\end_layout
+
+\begin_layout Standard
+On réalise une simulation d'un cas simple, pour lequel la solution est connue
+ analytiquement.
+ On utilise un problème de Stefan avec la solution analytique qui donne
+ l'évolution de la position de l'interface au cours du temps par la formule
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{maugis_1997,heulens_2011}
+\end_layout
+
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+x_{I}^{anal}(t)=\xi\sqrt{t}\label{eq:sol_anal_stefan}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Avec 
+\begin_inset Formula $\xi$
+\end_inset
+
+ la solution de l'équation transcendentale suivante : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\frac{1}{2}\xi\Big((\Delta c_{eq,A})^{2}(u_{0,B}(-\xi)+u_{1,B}(\xi)+(\Delta c_{eq,B})^{2}\big(u_{0,A}(-\xi)+u_{1,A}(\xi)\big)\Big)\\
+=\Delta c_{eq,A}z\big(u_{0,B}(-\xi)+u_{1,B}(\xi)\big)\big(\mu_{-\infty,A}u_{0,A}(-\xi)+\mu_{+\infty,A}u_{1}(\xi)\big)\\
++\Delta c_{eq,B}\big(u_{0,A}(-\xi)+u_{1,A}(\xi)\big)\big(\mu_{-\infty,B}u_{0,B}(-\xi)+\mu_{+\infty,B}u_{1,B}(\xi)\big)\\
+\text{avec }u_{\pi,\alpha}(\pm\xi)=\sqrt{\frac{M_{\pi,\alpha\alpha}}{\pi}}\frac{\text{exp}(-\xi^{2}M_{\pi,\alpha\alpha}/4)}{\text{erfc}(\pm\xi\sqrt{M_{\pi,\alpha\alpha}}/2)}
+\end{aligned}
+\end{equation}
+
+\end_inset
+
+ On a également la relation entre 
+\begin_inset Formula $\mu_{\pm,\alpha}$
+\end_inset
+
+ and 
+\begin_inset Formula $\xi$
+\end_inset
+
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+-\frac{1}{2}\xi\Delta c_{eq,\alpha}=(\mu_{\pm,\alpha}-\mu_{-\infty,\alpha})u_{0,\alpha}(-\xi)+(\mu_{\pm,\alpha}-\mu_{+\infty,\alpha})u_{1,\alpha}(\xi)
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Avec les conditions suivantes pour le couple de diffusion :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\begin{aligned}\mu_{\alpha,anal}(t,x)= & \begin{cases}
+\mu_{-\infty,\alpha}+(\mu_{\pm,\alpha}-\mu_{-\infty,\alpha})\frac{\text{erfc}\big(-x\sqrt{M_{0,\alpha\alpha}t}/2\big)}{\text{erfc}\big(-\xi\sqrt{M_{0,\alpha\alpha}t}/2\big)} & -\infty<x<x_{I}(t)\\
+\\
+\mu_{+\infty,\alpha}+(\mu_{\pm,\alpha}-\mu_{+\infty,\alpha})\frac{\text{erfc}\big(x\sqrt{M_{1,\alpha\alpha}t}/2\big)}{\text{erfc}\big(\xi\sqrt{M_{0,\alpha\alpha}t}/2\big)} & x_{I}(t)<x<+\infty
+\end{cases}\end{aligned}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Les paramètres de simulations sont visibles en Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:Param_stefan"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ et sont identiques à ceux utilisé par Verdier 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{verdier_2022}
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement h
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="2" columns="7">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $W$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\xi$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $c_{\pi}^{eq}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $K_{\pi}^{eq}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $M_{\pi}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\mu_{-\infty}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\mu_{+\infty}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.01
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-0.269824
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $(0.3,0.4)^{T}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $I_{2}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\text{diag}(1.0,0.8)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $(-0.1,0.125)^{T}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $(-0.1,0.2)^{T}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Paramètres de simulation pour le problème de Stefan en ternaire.
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:Param_stefan"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Avec un domaine 
+\begin_inset Formula $L_{x}\times L_{y}=2\times0.005$
+\end_inset
+
+, 
+\begin_inset Formula $\delta x=0.002$
+\end_inset
+
+ et 
+\begin_inset Formula $\delta t=5e^{-5}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+On peut également tracer les compositions de chaque éléments (A et B) à
+ l'interface en comparant au profil analytique à partir du potentiel chimique
+ et de la relation de fermeture :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mu_{\alpha,anal}=c_{\alpha,anal}-c_{\alpha}^{eq}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On définit également une solution analytique interpolée par la variable
+ de champ de phase 
+\begin_inset Formula $\phi$
+\end_inset
+
+ 
+\begin_inset CommandInset citation
+LatexCommand citet
+key "boutin_2022"
+literal "false"
+
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{c}_{anal}(\phi)=(1-\phi)\boldsymbol{c}_{0,anal}+\phi\boldsymbol{c}_{1,anal}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On observe en Fig 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Position-de-l'interface-1"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ les résultats de simulation pour la position de l'interface au cours du
+ temps en comparaison à la solution analytique (Eq 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:sol_anal_stefan"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename images/front_diffusion_gamma1.pdf
+	height 7cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Position de l'interface 
+\begin_inset Formula $x_{I}$
+\end_inset
+
+ au cours du temps comparée à la solution analytique 
+\begin_inset Formula $x_{I}^{anal}(t)=\xi\sqrt{t}$
+\end_inset
+
+.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Position-de-l'interface-1"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On retrouve en Fig 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Profil-de-composition"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ le profil de composition à l'interface entre les deux phases et pour chaque
+ composant A et B en comparaison avec la solution analytique interpolée.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename images/compo_interface_gamma1.pdf
+	height 7cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Profil de composition à l'interface pour un cas de diffusion ternaire en
+ comparaison avec le profil analytique interpolée.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Profil-de-composition"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Les résultats de simulation se superposent avec les solutions analytiques,
+ ce qui confirment la bonne représentation des phénomènes physiques.
+\end_layout
+
+\begin_layout Subsection
+Validation des équations de Navier-Stokes
+\end_layout
+
+\begin_layout Subsubsection
+Étude d'un écoulement double poiseuille
+\end_layout
+
+\begin_layout Standard
+On se penche maintenant sur le cas du Double Poiseuille, où deux fluides
+ de viscosité et/ou de densité différentes s'écoulent dans un conduit sous
+ l'influence d'une force telle que la gravité ou un gradient de pression.
+ On peut voir un schéma de ce cas en Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:double_poiseuille-2"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename /home/catB/cm270055/These/écrits/Note_Technique/images/double_poiseuille_schema.pdf
+	height 5cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Schéma du Double Poiseuille étudié et du profil de vitesse induit.
+ 
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:double_poiseuille-2"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+On peut montrer que dans ce cas, les composantes 
+\begin_inset Formula $x$
+\end_inset
+
+ et 
+\begin_inset Formula $y$
+\end_inset
+
+ de l'équation de conservation de la quantité de mouvement nous permettent
+ de remonter au profil de vitesse suivant 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{zu_2013}
+\end_layout
+
+\end_inset
+
+ : 
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Formula $u_{x}(y)=\begin{cases}
+\frac{(\nu_{0}+\nu_{1})u_{c}}{2\nu_{0}}\Bigg(-\frac{y²}{h²}+\frac{y}{h}\frac{\nu_{0}-\nu_{1}}{\nu_{0}+\nu_{1}}+\frac{2\nu_{0}}{\nu_{0}+\nu_{1}}\Bigg) & 0<y<h\\
+\frac{(\nu_{0}+\nu_{1})u_{c}}{2\nu_{1}}\Bigg(-\frac{y²}{h²}+\frac{y}{h}\frac{\nu_{0}-\nu_{1}}{\nu_{0}+\nu_{1}}+\frac{2\nu_{1}}{\nu_{0}+\nu_{1}}\Bigg) & -h<y<0
+\end{cases}$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Pour obtenir ce profil, on a imposé comme conditions limites un non glissement
+ à la paroi et la continuité de la vitesse et du tenseur de cisaillement
+ à l'interface.
+ Ici, 
+\begin_inset Formula $u_{c}$
+\end_inset
+
+ représente la vitesse critique atteinte à l'interface.
+ L'écoulement a lieu sous l'influence de la force 
+\begin_inset Formula $\boldsymbol{F}=\frac{\rho u_{c}(\nu_{0}+\nu_{1})}{h^{2}}\boldsymbol{e}_{x}$
+\end_inset
+
+.
+ On retrouve les paramètres de simulation en Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:double_poiseuille-1"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ On définit également un nombre sans dimension qui permet de définir l'écoulemen
+t et notamment le rapport entre les forces inertielles et la viscosité,
+ c'est le nombre de Reynolds : 
+\begin_inset Formula $Re_{\pi}=\frac{u_{c}h}{\nu_{\pi}}$
+\end_inset
+
+.
+ Les résultats de la simulation sont observables en Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:double_poiseuille-1-1"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ En abscisse on retrouve la vitesse de l'écoulement et en ordonnée la section
+ de passage.
+ Deux résultats sont comparés, l'un en utilisant l'opérateur de collision
+ BGK pour toutes les équations et l'autre l'opérateur MRT sur Navier-Stokes.
+ On peut remarquer la superposition des résultats entre la solution analytique
+ et les résultats obtenus en MRT, tandis que les résultats en BGK présentent
+ une erreur plus importante.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement h
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="10" columns="2">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Domaine 
+\begin_inset Formula $L_{x}\times L_{y}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $[0,30]\times[-50,50]$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Maillage 
+\begin_inset Formula $N_{x}\times N_{y}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $30\times100$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $h$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $50$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\delta t$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.1$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $W$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $4\delta x$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\rho_{1}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\rho_{0}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\nu_{1}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\nu_{0}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.1$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $u_{c}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Paramètres utilisés pour la simulation du Double Poiseuille
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:double_poiseuille-1"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename images/nu100_linear_harmonic_color.pdf
+	height 7cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Profil de vitesse à travers la section, comparaison entre les opérateurs
+ BGK et MRT 
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:double_poiseuille-1-1"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+Étude de la loi de Laplace
+\end_layout
+
+\begin_layout Standard
+On connaît la loi de Laplace qui donne la relation entre la tension de surface,
+ le rayon de courbure et la différence de pression entre une goutte dans
+ un fluide.
+ Cette relation, en 2D et pour une goutte sphérique, s'écrit : 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\Delta p=p_{in}-p_{out}=\frac{\sigma}{R}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Les paramètres sont résumés en Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:Param_laplace"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement h
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="2">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Domaine 
+\begin_inset Formula $L_{x}\times L_{y}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $200\times200$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Maillage 
+\begin_inset Formula $N_{x}\times N_{y}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $200\times200$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\delta t$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0.1$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $W$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $6\delta x$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\sigma$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $[1,10]$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $R$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $[10,13,20,30,60]$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Paramètres de simulation pour la loi de Laplace.
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:Param_laplace"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Les résultats de simulation sont visibles en Fig 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:laplace"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename images/laplace_sigma1_sigma10.pdf
+	height 7cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Simulation de la loi de Laplace pour deux valeurs de 
+\begin_inset Formula $\sigma$
+\end_inset
+
+ différentes.
+ En noir sont tracées les droites théoriques 
+\begin_inset Formula $\Delta p=\frac{\sigma}{R}$
+\end_inset
+
+.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:laplace"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Adaptation des schémas numériques LBM
+\end_layout
+
+\begin_layout Standard
+Après validation des équations développées, l’attention se porte désormais
+ sur les instabilités observées dans le couplage au paysage thermodynamique,
+ telles que rapportées dans la thèse de Verdier 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{verdier_2022}
+\end_layout
+
+\end_inset
+
+, en particulier celles associées à la matrice hessienne des potentiels
+ paraboloïdaux.
+ 
+\begin_inset Formula $K(\phi)$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsubsection
+Introduction d'un paramètre numérique 
+\begin_inset Formula $\gamma$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Subsubsection
+Estimation de l'erreur créé par les
+\end_layout
+
+\begin_layout Standard
+On fait varier le coefficient 
+\begin_inset Formula $\gamma$
+\end_inset
+
+ entre 1 et 15 et on compare les résultats des simulations.
+ On observe en Fig
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Position-de-l'interface-2"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ l'évolution de la position de l'interface 
+\begin_inset Formula $x_{I}$
+\end_inset
+
+au cours du temps en fonction du coefficient 
+\begin_inset Formula $\gamma$
+\end_inset
+
+ en comparaison avec la solution analytique de référence (équation 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:sol_anal_stefan"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) .
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename /home/catB/cm270055/These/écrits/manuscrit_remanie/images/front_diffusion_gamma.pdf
+	scale 50
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Position de l'interface au cours du temps pour différents 
+\begin_inset Formula $\gamma$
+\end_inset
+
+ en comparaison à la solution analytique.
+ 
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Position-de-l'interface-2"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename /home/catB/cm270055/These/écrits/manuscrit_remanie/images/composition_gamma1_gamma10.pdf
+	height 7cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Composition des différents éléments à l'interface pour deux valeurs de 
+\begin_inset Formula $\gamma$
+\end_inset
+
+ en comparaison à la solution analytique.
+ 
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Composition-interface_gamma-1"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

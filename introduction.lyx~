@@ -1,0 +1,248 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass template_thesis/mythesis
+\use_default_options true
+\master these.lyx
+\maintain_unincluded_children false
+\language french
+\language_package default
+\inputencoding utf8-plain
+\fontencoding global
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine natbib
+\cite_engine_type authoryear
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_minted 0
+\branch to do
+\selected 0
+\filename_suffix 0
+\color #faf0e6
+\end_branch
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\bottommargin 3cm
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style french
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+addcontentsline{toc}{chapter}{Introduction générale}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Chapter*
+
+\series bold
+Introduction générale
+\end_layout
+
+\begin_layout Standard
+Le Commissariat à l’Énergie Atomique et aux Énergies Alternatives (CEA)
+ mène des recherches dans le domaine du traitement des déchets nucléaires
+ depuis les années 1950, notamment par le développement des premières maquettes
+ de vitrification, qui ont permis par la suite l’industrialisation du procédé.
+ Les travaux actuels visent à optimiser la capacité de confinement du verre
+ afin de réduire le volume final de colis à entreposer.
+ Toutefois, l’augmentation de la teneur en déchets peut, sous certaines
+ conditions, induire une séparation de phase liquide-liquide, modifiant
+ ainsi la microstructure finale du verre.
+ Ceci a pour conséquence de créer des amas liquides riches en déchets nucléaires
+ entraînant une phase cristalline résiduelle, et donc une microstructure
+ du verre final hétérogène et une répartition des phases molybdiques inconnue.
+ De plus, le transfert de masse dans le système peut entraîner une variation
+ de masse volumique au cours du temps au sein des différentes phases, menant
+ à des écoulements induits et une modification de la microstructure du verre.
+\end_layout
+
+\begin_layout Standard
+Ce travail de thèse s'inscrit dans le projet SIVIT du CEA.
+ Ce projet de recherche se situe à l’interface de plusieurs disciplines
+ : physique, chimie, science des matériaux et modélisation numérique.
+ Il réunit expérimentateurs, chimistes, thermodynamiciens et numériciens,
+ qui collaborent à l’élaboration de cette nouvelle formulation de verre.
+ Cette thèse se concentre principalement sur les aspects liés à la modélisation
+ et à la simulation numérique pour l'amélioration de la formulation des
+ verres nucléaires.
+\end_layout
+
+\begin_layout Standard
+Verdier et al.
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{verdier_2022,Verdier_2024}
+\end_layout
+
+\end_inset
+
+ ont réalisé une étude sur un système simplifié en considérant la séparation
+ de phase d'un verre à trois composants.
+ Ils ont développé et validé un modèle à champ de phase basé sur une méthode
+ de grand potentiel couplant à la fois la thermodynamique et l'hydrodynamique.
+ Ils ont utilisé une méthode de Boltzmann sur réseau pour résoudre le système
+ d'équation défini par ce modèle.
+ Ceci leur a permis de simuler numériquement le mûrissement d'Ostwald induit
+ par la thermodynamique dans un système à trois composants en retrouvant
+ la loi d'Ostwald classique à ce phénomène.
+ Toutefois, ils n'ont travaillé que sur des paramètres arbitraires, ne permettan
+t pas de représenter le comportement thermodynamique et hydrodynamique réel
+ des verres.
+\end_layout
+
+\begin_layout Standard
+C'est ce qui justifie cette étude.
+ Elle consiste à adapter les modèles existants à un système réel de verre
+ de vitrification nucléaire afin d'en étudier le comportement à haute températur
+e lors de séparation de phase.
+ 
+\end_layout
+
+\begin_layout Standard
+L'objectif du Chapitre 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:État-de-l'art"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ a été d'introduire les éléments bibliographiques du cadre de la thèse.
+ Premièrement, le contexte des verres de vitrification nucléaire est posé.
+ Par la suite, les méthodes utilisés sont introduites : la méthode à champ
+ de phase pour la modélisation du système, et la méthode de Boltzmann sur
+ réseau pour la résolution du système d'équation.
+\end_layout
+
+\begin_layout Standard
+L'objectif du Chapitre 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:chapitre1"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ a été de rappeler le modèle mathématique développé dans la littérature
+ et de l'adapter à la prise en compte des paramètres thermodynamiques et
+ hydrodynamiques cohérents avec le système verrier.
+\end_layout
+
+\begin_layout Standard
+L'objectif du Chapitre 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:chapitre2"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ a été de réaliser des simulations numériques montrant l'impact des phénomènes
+ thermodynamiques et hydrodynamiques, notamment en fonction de la quantité
+ de déchets insérée.
+\end_layout
+
+\begin_layout Standard
+L'objectif du Chapitre 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:chapitre3"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ a été de réaliser un travail d'ouverture sur la prise en compte de la variation
+ de masse volumique au sein du système.
+ Pour des questions de simplification, cette première étape a consisté étudier
+ à un système liquide/solide de croissance cristalline.
+\end_layout
+
+\begin_layout Standard
+Enfin, les conclusions de ce travail sont exposées, accompagnées de perspectives
+ permettant d’envisager de nouvelles pistes de recherche.
+\end_layout
+
+\end_body
+\end_document
