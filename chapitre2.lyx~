@@ -4645,7 +4645,7 @@ s, en montrant également que plus la quantité de molybdène est importante,
 placement H
 wide false
 sideways false
-status collapsed
+status open
 
 \begin_layout Plain Layout
 \align center
@@ -4762,7 +4762,7 @@ name "fig:diagramme_ternaire_resultats_3"
 placement H
 wide false
 sideways false
-status collapsed
+status open
 
 \begin_layout Plain Layout
 \align center
@@ -4861,7 +4861,7 @@ name "fig:diagramme_ternaire_resultats_2"
 placement H
 wide false
 sideways false
-status collapsed
+status open
 
 \begin_layout Plain Layout
 \align center
@@ -4994,7 +4994,7 @@ noprefix "false"
 placement H
 wide false
 sideways false
-status open
+status collapsed
 
 \begin_layout Plain Layout
 \align center
@@ -8684,7 +8684,10 @@ Les deux régimes présentés correspondent à des cas extrêmes.
  Des solutions existent pour palier à ces problèmes, notamment l'utilisation
  d'autres opérateurs de collision, comme l'opérateur MRT, ou bien d'autres
  opérateurs existant dans la littérature.
- 
+\end_layout
+
+\begin_layout Standard
+
 \end_layout
 
 \end_body

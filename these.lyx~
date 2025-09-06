@@ -217,6 +217,7 @@ filename "conclusion.lyx"
 \end_layout
 
 \begin_layout Standard
+\start_of_appendix
 \begin_inset CommandInset include
 LatexCommand input
 filename "annexe.lyx"
@@ -231,7 +232,7 @@ filename "annexe.lyx"
 LatexCommand bibtex
 btprint "btPrintCited"
 bibfiles "/nfs/home/catB/cm270055/Thèse/écrits/manuscrit_remanie/biblio"
-options "plain"
+options "seuthesis"
 
 \end_inset
 

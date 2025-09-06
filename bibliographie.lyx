@@ -1623,7 +1623,7 @@ status open
 
 
 \backslash
-cite{LANDAU1936}
+cite{LANDAU1936,landau_1935}
 \end_layout
 
 \end_inset
@@ -5707,6 +5707,10 @@ Dans le chapitre suivant, l'accent portera sur la définition du modèle pour
  On montrera également des validations de ce modèle pour les différentes
  équations, ainsi qu'une proposition d'amélioration permettant de coupler
  le modèle aux données thermodynamiques réelles.
+\end_layout
+
+\begin_layout Standard
+
 \end_layout
 
 \end_body

@@ -1566,6 +1566,7 @@ où l'on a défini
 
  est donc proportionnel au rapport entre l'épaisseur d'interface et la longueur
  capillaire, dont la valeur est fixée par le problème physique considéré.
+ 
 \end_layout
 
 \begin_layout Standard
@@ -6298,6 +6299,14 @@ Enfin, un schéma numérique modifié a été proposé afin de rendre possible
 \end_layout
 
 \begin_layout Standard
+\begin_inset CommandInset bibtex
+LatexCommand bibtex
+btprint "btPrintCited"
+bibfiles "/nfs/home/catB/cm270055/Thèse/écrits/manuscrit_remanie/biblio"
+options "plain"
+
+\end_inset
+
 
 \end_layout
 

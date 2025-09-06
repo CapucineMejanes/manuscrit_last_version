@@ -97,51 +97,6 @@ name "chap:État-de-l'art"
 
 \end_layout
 
-\begin_layout Standard
-Le Commissariat à l’Énergie Atomique et aux Énergies Alternatives (CEA)
- mène des recherches dans ce domaine depuis les années 1950, notamment par
- le développement des premières maquettes de vitrification, qui ont permis
- par la suite l’industrialisation du procédé.
- Les travaux actuels visent à optimiser la capacité de confinement du verre
- afin de réduire le volume final de colis à entreposer.
- Toutefois, l’augmentation de la teneur en déchets peut, dans certaines
- conditions, induire une séparation de phase liquide-liquide, modifiant
- ainsi la microstructure finale du verre.
-\end_layout
-
-\begin_layout Standard
-Ce projet de recherche se situe à l’interface de plusieurs disciplines :
- physique, chimie, science des matériaux et modélisation numérique.
- Il réunit expérimentateurs, chimistes, thermodynamiciens et numériciens,
- qui collaborent à l’élaboration de cette nouvelle formulation de verre.
-\end_layout
-
-\begin_layout Standard
-Cette thèse se concentre principalement sur les aspects liés à la modélisation
- et à la simulation numérique pour l'amélioration de la formulation des
- verres nucléaires.
- Afin de garantir une compréhension claire du travail qui suit, ce chapitre
- introduit les principes fondamentaux de la vitrification des déchets nucléaires
-, ainsi que les bases des méthodes numériques et de modélisation employées
- dans cette thèse.
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-newpage
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
 \begin_layout Section
 Bibliographie sur la vitrification des déchets nucléaires
 \end_layout
@@ -5752,6 +5707,10 @@ Dans le chapitre suivant, l'accent portera sur la définition du modèle pour
  On montrera également des validations de ce modèle pour les différentes
  équations, ainsi qu'une proposition d'amélioration permettant de coupler
  le modèle aux données thermodynamiques réelles.
+\end_layout
+
+\begin_layout Standard
+
 \end_layout
 
 \end_body

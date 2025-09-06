@@ -600,8 +600,8 @@ On peut à présent écrire l'équation de conservation de la quantité de mouve
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\begin{aligned}\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha})+\partial_{\beta}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}) & =\partial_{\beta}\big(\tau-\frac{1}{2}\big)\Bigg[\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta})+\partial_{\gamma}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}\xi_{i\gamma})\Bigg],\\
-\partial_{t}\Big(\frac{1-\phi}{2}\Big)u_{\alpha}+\partial_{\beta}\Big(\frac{1-\phi}{2}\Big)\Big[p^{\star}c_{s}^{2}\delta_{\alpha\beta}+\Big(\frac{1-\phi}{2}\Big)u_{\alpha}u_{\beta}\delta_{\alpha\beta}\Big] & =\partial_{\beta}c_{s}^{2}\partial_{\beta}\big(\tau-\frac{1}{2}\big)\Big[\partial_{\beta}\Big(\frac{1-\phi}{2}\Big)u_{\alpha}+\partial_{\alpha}\Big(\frac{1-\phi}{2}\Big)u_{\beta}\Big].
+\begin{aligned}\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha})+\partial_{\beta}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta})=\partial_{\beta}\big(\tau-\frac{1}{2}\big)\Bigg[\partial_{t}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta})+\partial_{\gamma}(\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}\xi_{i\gamma})\Bigg],\\
+\partial_{t}\Big(\frac{1-\phi}{2}\Big)u_{\alpha}+\partial_{\beta}\Big(\frac{1-\phi}{2}\Big)\Big[p^{\star}c_{s}^{2}\delta_{\alpha\beta}+\Big(\frac{1-\phi}{2}\Big)u_{\alpha}u_{\beta}\delta_{\alpha\beta}\Big]=\partial_{\beta}c_{s}^{2}\partial_{\beta}\big(\tau-\frac{1}{2}\big)\Big[\partial_{\beta}\Big(\frac{1-\phi}{2}\Big)u_{\alpha}+\partial_{\alpha}\Big(\frac{1-\phi}{2}\Big)u_{\beta}\Big].
 \end{aligned}
 \end{equation}
 
