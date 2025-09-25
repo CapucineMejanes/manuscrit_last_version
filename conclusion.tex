@@ -1,0 +1,252 @@
+%% LyX 2.3.4.2 created this file.  For more info, see http://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[french,12pt,a4paper,noindentafter,openright,twoside]{report}
+\usepackage[T1]{fontenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage[authoryear]{natbib}
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+
+\usepackage{csquotes}
+
+
+
+\usepackage{calc}
+\usepackage{xfp}
+\newlength{\myTextHeight}
+\setlength{\myTextHeight}{\paperheight*\real{0.7}}
+
+\newlength{\myTextWidth}
+\setlength{\myTextWidth}{\myTextHeight*\ratio{\paperwidth}{\paperheight}}
+
+\newlength{\myVmargin}
+
+\setlength{\myVmargin}{\paperheight-\myTextHeight}
+
+\newlength{\myHmargin}
+
+\setlength{\myHmargin}{\paperwidth-\myTextWidth}
+
+
+
+\newlength{\myTopmargin}
+\newlength{\myBotmargin}
+\setlength{\myTopmargin}{\myVmargin*\real{0.5}}
+\setlength{\myBotmargin}{\myVmargin*\real{0.5}}
+
+\newlength{\myOuterMargin}
+\newlength{\myInnerMargin}
+
+\setlength{\myOuterMargin}{\myHmargin*\real{0.4}}
+\setlength{\myInnerMargin}{\myHmargin*\real{0.6}}
+
+\usepackage[]{geometry}
+\geometry{verbose,top=\myTopmargin,bottom=\myBotmargin,outer=2.2cm,inner=2.8cm, marginparsep=0.1cm, marginparwidth=1.9cm, headheight=28pt}
+\savegeometry{default}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%% calc char count per line
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\edef\charcount{\fpeval{\myTextWidth/1ex}} % line length divided by char length for total chars
+\edef\spaces{\fpeval{(\charcount+1)/(4.8+1)}} % calc spaces between words using average word length (4.8 in french)
+\edef\wordchars{\fpeval{\charcount-\spaces}} % average letters per line. should not be higher than 80
+
+
+\newenvironment{dummyenv}[0]{}{}
+\newcommand{\dummycmd}[1]{} 
+\input{UPSthesis_preamble.tex}
+
+
+
+
+\AfterPackage{refstyle}{%
+\IfPackageLoadedTF{refstyle}{%
+\newref{sec}{name = \RSsectxt}%
+}{}
+}
+
+\AfterPackage{babel}{%
+\usepackage{listings}
+\lstset{frameround=fttt,language=C++,numbers=left,breaklines=true}
+\usepackage[font=small]{caption}
+
+\captionsetup{width=.9\textwidth}
+}
+
+\usepackage{changepage}
+\newlength{\offsetpage}
+\setlength{\offsetpage}{1.25in}
+\newenvironment{widepage}{%
+\begin{adjustwidth}{-\offsetpage}{-\offsetpage}%
+\addtolength{\textwidth}{2\offsetpage}%
+\begin{center}%
+}%
+{%
+\end{center}%
+\end{adjustwidth}%
+}
+
+\makeatother
+
+\usepackage{babel}
+\makeatletter
+\addto\extrasfrench{%
+   \providecommand{\og}{\leavevmode\flqq~}%
+   \providecommand{\fg}{\ifdim\lastskip>\z@\unskip\fi~\frqq}%
+}
+
+\makeatother
+\begin{document}
+\addcontentsline{toc}{chapter}{Conclusions et perspectives}
+
+\chapter*{Conclusion et perspectives\label{chap:Conclusion-et-perspectives}}
+
+Cette thèse a porté sur l'étude des verres de vitrification nucléaire,
+plus particulièrement sur la simulation numérique de ces derniers
+dans un cadre de verres hétérogènes. Cette étude s'inscrit dans le
+cadre du projet SIVIT rassemblant le CEA, EDF et ORANO, dont l'objectif
+est la formulation d'un nouveau type de verre permettant d'augmenter
+la charge en déchets nucléaires. Cette augmentation créant de la séparation
+de phase liquide/liquide (une phase goutte enrichie en déchets et
+une phase matrice), il est nécessaire d'être en capacité de prédire
+la microstructure finale du verre. En effet, cette dernière peut modifier
+les propriétés physico-chimiques du verre. Dans ce cadre, sont menées
+des expériences sur le verre à haute température, mais également des
+recherches portant sur la thermodynamique des systèmes considérés.
+Les simulations numériques présentées dans ce manuscrit sont à la
+rencontre entre ces différentes études. En effet, les données thermodynamiques
+récoltées permettent de réaliser des simulations qui seront comparées
+aux expériences, menées dans des conditions similaires. Par la suite,
+ces simulations permettront de réaliser des corrélations qui pourront
+être utilisées dans des simulations à plus grande échelle (notamment
+l'échelle du procédé), également menées dans le cadre du projet SIVIT.
+Le point de départ de cette thèse correspond aux travaux de Verdier
+\cite{verdier_2022}. Ces travaux ont permis de développer un modèle
+pour un système ternaire liquide/liquide. Ce modèle, couplant les
+phénomènes thermodynamiques et hydrodynamiques est une porte d'entrée
+vers une représentation d'un système verrier à haute température.
+
+Dans le Chapitre \ref{chap:chapitre1}, nous avons rappelé le modèle
+à champ de phase utilisé par Verdier. Ce modèle est basé sur la minimisation
+d'une fonctionnelle de grand-potentiel, qui a pour but de représenter
+les forces thermodynamiques liées à un écart à l'équilibre chimique,
+mais également le couplage à l'hydrodynamique. Pour représenter le
+verre, un système simplifié est présenté, composé des quatre éléments
+Si, O, Na et Mo, regroupés en trois molécules SiO$_{2}$, Na$_{2}$O,
+et MoO$_{3}$. Nous avons également introduit les bases de la thermodynamique
+d'un tel système et la manière de coupler les données issues des bases
+CALPHAD au système d'équations utilisé. Ce système est résolu par
+la méthode de Boltzmann sur réseau. Nous avons présenté différents
+cas de validation permettant d'assurer la bonne résolution des différentes
+équations. Enfin, dans ce chapitre, il a été proposé une méthode de
+stabilisation de la résolution numérique permettant de prendre en
+compte les données thermodynamiques représentatives du système verrier.
+L'erreur engendrée par cette méthode a également été discutée. Ce
+chapitre a donc permis de s'assurer de la validité des simulations
+qui ont été réalisées dans chapitre suivant.
+
+Dans le Chapitre \ref{chap:chapitre2}, nous avons discuté des deux
+principaux phénomènes physiques ayant lieu au sein du système liquide/liquide
+: le mûrissement d'Ostwald, et la sédimentation. Ces deux régimes
+ont été étudiés séparément en étudiant le nombre de Peclet, indicateur
+de la domination d'un phénomène sur l'autre, proportionnel au rayon
+des gouttes au cube. Pour des gouttes de l'ordre de la dizaine de
+nanomètres, la diffusion domine le système. Dans ce cas, le modèle
+reproduit correctement le régime de croissance typique du mûrissement
+d'Ostwald. Plus la concentration initiale en MoO$_{3}$ est importante,
+plus la quantité de gouttes créées lors de la séparation de phase
+est importante. L’augmentation de la concentration met également en
+évidence un ralentissement de l’établissement de l’équilibre thermodynamique.
+Les résultats observés sur les diagrammes ternaires permettent de
+valider l'approche thermodynamique utilisée, notamment les formes
+des énergies libres utilisées. Le second régime correspond à des gouttes
+de l'ordre du millimètre. Dans ce cas, la diffusion est négligée et
+le système est supposé à l'équilibre thermodynamique. En revanche,
+l'hydrodynamique agit sur le système. Pour un système visqueux comme
+le verre fondu, les simulations montrent une sédimentation très lente.
+Une méthode pour accélérer les calculs a été proposée, basée sur une
+étude des nombres sans dimensions du système. Enfin, l'extension du
+modèle à un système quaternaire, ou plus, a été présentée. Ce modèle
+est opérationnel, mais le manque de données thermodynamiques pour
+un système quaternaire ou plus n'est pour l'instant pas disponible.
+
+Le Chapitre \ref{chap:chapitre3} a consisté à réaliser une ouverture
+sur une méthode permettant de déterminer l'impact de la variation
+de masse volumique sur la dynamique d'un mélange. Cette variation
+entraîne un changement de volume menant à des écoulements supplémentaires
+dans le système. Dans le cadre d'un verre nucléaire, les changements
+de volumes peuvent modifier la microstructure finale du verre. Pour
+entamer les recherches sur cet aspect, un cas simplifié et bien connu
+de la littérature est considéré : la croissance cristalline. Un système
+d'équations est proposé permettant de résoudre la croissance du cristal
+mais également les équations de Navier-Stokes dans la partie liquide,
+en assurant la conservation de la masse à l'interface. Les résultats
+de simulation montrent un changement de volume cohérent avec ce qui
+est attendu, avec une contraction ou une expansion du cristal en fonction
+des conditions de masse volumique entre la phase liquide et solide.
+Une étude sur le critère de stabilité a également été menée, montrant
+des résultats cohérents avec la littérature.
+
+À partir de tous ces résultats, plusieurs perspectives peuvent être
+exprimées. 
+
+Premièrement, au sein du creuset froid, la température est gardée
+constante, ce qui correspond au cas que nous avons étudié ici. En
+revanche, au sein du colis vitrifié, la température décroît au cours
+du temps. La sédimentation étant un phénomène lent, elle sera impactée
+par les variations de température du système. En effet, la viscosité
+dépend de la température et sera donc modifiée au cours du temps,
+modifiant également la dynamique de sédimentation. Afin de connaître
+plus précisément le comportement des gouttes micrométriques, il serait
+donc avantageux de coupler ce système à la température. Pour commencer,
+une simple relation entre la viscosité et la température, ainsi qu'un
+profil de température imposé au cours du temps (par décroissance linéaire
+par exemple), pourrait suffire à modifier la viscosité dans le temps
+et donc estimer l'impact sur la dynamique de sédimentation. Par la
+suite, l'ajout de l'équation de température dans le système permettrait
+une étude plus précise et réelle. Les expériences qui seront menées
+prendront en compte la variation de température, que notre système
+n'est pour le moment pas capable de traiter.
+
+De plus, les deux régimes étudiés dans le deuxième chapitre correspondent
+aux cas extrêmes. Étudier le passage entre les gouttes nanométriques
+(régime diffusif) et millimétriques (régime hydrodynamique) nécessite
+des ressources de calculs trop importantes. En revanche, il serait
+intéressant d'étudier des gouttes de rayons intermédiaires, menant
+au couplage des phénomènes diffusifs et hydrodynamiques sur une même
+simulation. Ce cas n'a pas été étudié dans ce manuscrit, mais une
+adaptation du schéma de collision pallierait la différence d'ordre
+de grandeur entre la viscosité et le coefficient de diffusion, permettant
+d'étudier un cas intermédiaire.
+
+Quelques modifications du modèle permettraient également de réaliser
+des simulations plus proches des expériences. Par exemple, une meilleure
+connaissance des grandeurs physiques du système, comme la tension
+de surface ou les coefficients de diffusions de chaque élément permettrait
+une représentation plus précise du système verrier. La tension de
+surface permettrait également d'obtenir une valeur plus précise du
+coefficient de couplage $\lambda$, dépendant également de l'épaisseur
+d'interface, et de l'échelle d'énergie $k$. Modifier la valeur de
+$\lambda$ revient simplement à changer l'échelle de temps des simulations.
+De même, l'hypothèse concernant le transfert de masse moléculaire
+du système ternaire, impliquant donc une absence d'interaction entre
+les molécules pourrait mener à des écarts aux expériences. Enfin,
+la mise en place d'une base de données quaternaire permettrait de
+se rapprocher d'un verre complexe.
+
+Finalement, la mise en place d'un modèle de variation de densité a
+laissé quelques questions en suspens. En effet, les hypothèses valables
+pour un système à une variable d'état ne sont plus nécessairement
+valables lorsque l'on en rajoute une seconde, correspondant ici à
+la masse volumique. Ainsi, il est nécessaire de repartir des premiers
+principes de base de la thermodynamique et d'un système à trois équations
+(une sur la composition, une sur le champ de phase et une sur la masse
+volumique), pour déterminer les hypothèses correctes permettant d'obtenir
+un système cohérent à deux équations couplant les deux variables d'état.
+Ces considérations pourraient permettre d'expliquer les pics de pression
+obtenus dans les simulations.
+\end{document}

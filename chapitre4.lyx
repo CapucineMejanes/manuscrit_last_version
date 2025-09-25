@@ -104,15 +104,15 @@ Dans les chapitres précédents, nous avons présenté un modèle permettant
  Cette augmentation, notamment d'oxyde de molybdène, est responsable de
  la séparation de phase liquide-liquide, menant à une phase goutte molybdique
  et une phase matrice silicatée.
- Deux phénomènes principaux ont été étudié, le mûrissement d'Ostwald et
+ Deux phénomènes principaux ont été étudiés, le mûrissement d'Ostwald et
  la sédimentation.
  Toutefois, outre les hypothèses discutées dans les chapitres précédents,
  ces simulations ont été réalisées à masse volumique constante au sein des
  phases.
- C'est à dire que l'évolution de la composition dans chaque phase n'entraîne
+ C'est-à-dire que l'évolution de la composition dans chaque phase n'entraîne
  pas de modification de la masse volumique au sein de chaque phase.
  Or, les transferts de compositions dans le temps entraînent nécessairement
- un changement de densité impactant le régime hydrodynamique.
+ un changement de masse volumique impactant le régime hydrodynamique.
  Afin d'avoir un modèle complet, il est intéressant de considérer cette
  variation de densité, induisant de nouveaux types d'écoulements dans le
  système.
@@ -128,9 +128,10 @@ r un système plus simple, mais également de comparer à la littérature exista
  L'extension de ce modèle aux verres nucléaires nécessite des étapes supplémenta
 ires qui ne sont pas présentées dans ce travail.
  Pour commencer, nous justifions les hypothèses de simplifications considérées.
- Par la suitesun_2009, le modèle à champ de phase ainsi que la résolution
- numérique sont présentés.
- Enfin, des premières simulations sont montrées.
+ Par la suite, une modification originale du modèle à champ de phase ainsi
+ que de la résolution numérique sont présentées.
+ Enfin, des premières simulations montrant l'impact de la différence de
+ densité entre les phases sont montrées.
 \end_layout
 
 \begin_layout Section
@@ -145,8 +146,9 @@ Le modèle des verres nucléaires présentés dans les chapitres précédents
  solide (la phase 1).
  Cette simplification permet de ne considérer les écoulements que dans une
  seule phase.
- De plus, de nombreuses études existent sur un tel système, considérant
- la croissance cristalline de la phase solide 
+ De plus, de nombreuses études existent sur un tel système.
+ Ces dernières se penchent notamment sur la croissance cristalline de la
+ phase solide 
 \begin_inset ERT
 status open
 
@@ -162,7 +164,7 @@ z_2004}
 
 .
  Certaines études se penchent sur l'impact d'un écoulement extérieur sur
- la croissante cristalline 
+ la croissance cristalline 
 \begin_inset ERT
 status open
 
@@ -176,7 +178,7 @@ cite{karma_2002,beckermann_1999,Qiu2024, chen_2009}
 \end_inset
 
 , tandis que d'autres s'intéressent à l'impact de la variation de densité
- sur la croissance 
+ sur ce même système 
 \begin_inset ERT
 status open
 
@@ -189,7 +191,21 @@ cite{sun_2009,ma_2024,ma_2022,xing_2020}
 
 \end_inset
 
-, offrant une base comparative importante pour une première étude.
+.
+ Ces différentes études offrent une base comparative importante pour une
+ première étude.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Contexte dans la littérature
+\end_layout
+
+\begin_layout Standard
+Nous présentons ici le contexte dans lequel s'inscrit cette étude et son
+ originalité face à la littérature existante.
  Ces études portent sur des systèmes binaires, ce qui sera également le
  cas ici, afin de simplifier les équations.
  Les travaux de 
@@ -223,14 +239,14 @@ cite{ma_2024,ma_2022,xing_2020}
 
  s'intéressent à la résolution par la méthode de Boltzmann sur réseau d'un
  système d'équations composé d'une équation d'interface, d'une équation
- de température prenant en compte la variation de densité, ainsi les équations
+ de température prenant en compte la variation de densité et des équations
  de Navier-Stokes.
- La variation de densité dans les équations de la mécanique des fluides
- est décrite par une force extérieure.
- L'objectif de ce chapitre est de s'affranchir de ces hypothèses, c'est
- à dire ne pas considérer la variation de densité comme une force extérieure
- mais comme une conséquence de la conservation de la masse à l'interface
- entre le solide et le liquide.
+ Dans ces études, la variation de densité dans les équations de la mécanique
+ des fluides est décrite par une force extérieure.
+ L'objectif de ce chapitre est de s'affranchir de cette hypothèse, c'est-à-dire
+ ne pas considérer la variation de densité comme une force extérieure, mais
+ comme une conséquence de la conservation de la masse à l'interface entre
+ le solide et le liquide.
 \end_layout
 
 \begin_layout Standard
@@ -250,6 +266,10 @@ noprefix "false"
 
 .
  Cette approximation peut donc se rapprocher de ce phénomène.
+ L'apparition de phases cristallisées peut entraîner une modification de
+ la microstructure du verre ainsi que des variations de propriétés physiques
+ (conductivité thermique, viscosité, etc.), de manière analogue à l'apparition
+ d'une phase liquide.
  À ce sujet, une thèse a été réalisée en 2015 dans le cadre du projet SIVIT
  
 \begin_inset ERT
@@ -264,27 +284,10 @@ cite{Younsi2015}
 
 \end_inset
 
-.
- L'apparition de phases cristallisées peut entraîner une modification de
- la microstructure du verre ainsi que des variations de propriétés physiques
- (conductivité thermique, viscosité, etc.), de manière analogue à l'apparition
- d'une phase liquide.
- Les travaux de thèse de Younsi 
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-cite{Younsi2015}
-\end_layout
-
-\end_inset
-
- ont abordé la prise en compte de la variation de densité ainsi que la sédimenta
-tion des cristaux, mettant en évidence la difficulté de modéliser un solide
- en croissance et en déplacement sous l’effet de l’écoulement.
+ dont les travaux ont permis d'aborder la prise en compte de la variation
+ de densité ainsi que la sédimentation des cristaux, mettant en évidence
+ la difficulté de modéliser un solide en croissance et en déplacement sous
+ l’effet de l’écoulement.
  Pour cette raison, nous considérons ici un solide immobile.
 \end_layout
 
@@ -298,7 +301,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename images/MEB-Cristaux.png
-	height 9cm
+	height 7cm
 
 \end_inset
 
@@ -386,8 +389,8 @@ cite{echebarria_2005}
  Ce modèle est utilisé dans les études précédemment citées pour étudier
  la croissance d'un cristal, mais également l'influence d'un champ de vitesse
  sur la croissance.
- Il est composé d'une équation de composition, généralement reformuler en
- équation de supersaturation (pouvant être assimilé sous certaines conditions
+ Il est composé d'une équation de composition, généralement reformulée en
+ équation de supersaturation (pouvant être assimilée sous certaines conditions
  à une équation de température), ainsi qu'une équation d'interface.
 \end_layout
 
@@ -402,10 +405,15 @@ La croissance du cristal peut être considérée d'origine chimique à l'aide
  d'une équation de composition, ou bien thermique à l'aide d'une équation
  de température.
  Premièrement, considérons une équation classique de diffusion d'espèce
- chimique pour un système binaire :
-\end_layout
+ chimique pour un système binaire (avec 
+\begin_inset Formula $D$
+\end_inset
 
-\begin_layout Standard
+ le coefficient de diffusion en m
+\begin_inset Formula $^{2}$
+\end_inset
+
+/s) :
 \begin_inset Formula 
 \begin{equation}
 \frac{\partial c}{\partial t}=\nabla\cdot D\nabla c.
@@ -413,10 +421,6 @@ La croissance du cristal peut être considérée d'origine chimique à l'aide
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 La composition 
 \begin_inset Formula $c$
 \end_inset
@@ -444,9 +448,6 @@ La composition
 
  dans la phase liquide.
  Sous ces conditions, la composition s'écrit :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 c=c_{s}\Big(\frac{1+\phi}{2}\Big)+c_{l}\Big(\frac{1-\phi}{2}\Big).
@@ -454,51 +455,33 @@ c=c_{s}\Big(\frac{1+\phi}{2}\Big)+c_{l}\Big(\frac{1-\phi}{2}\Big).
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
-En considérant l'hypothèse d'un modèle dilué, c'est à dire où la concentration
+En considérant l'hypothèse d'un modèle dilué, c'est-à-dire où la concentration
  de liquide par rapport à celle solide est obtenue grâce à la pente du liquidus
  : 
 \begin_inset Formula $k=c_{s}/c_{l}$
 \end_inset
 
 , la composition s'écrit :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-c=\Big(k(1+\phi)+(1-\phi)\Big)c_{l}.\label{eq:c_liquide}
+c=\Big(k\frac{(1+\phi)}{2}+\frac{(1-\phi)}{2}\Big)c_{l}.\label{eq:c_liquide}
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 Cette relation permet d'exprimer l'équation de diffusion en fonction de
  la composition dans la phase liquide 
 \begin_inset Formula $c_{l}$
 \end_inset
 
  :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\frac{\partial}{\partial t}\Bigg[\Big(k(1+\phi)+(1-\phi)\Big)c_{l}\Bigg]=\nabla\cdot\Bigg[D_{s}k(1+\phi)+D_{l}(1-\phi)\nabla c_{l}\Bigg],
+\frac{\partial}{\partial t}\Big[\Big(k(1+\phi)+(1-\phi)\Big)c_{l}\Big]=\nabla\cdot\Big[\big(D_{s}k(1+\phi)+D_{l}(1-\phi)\big)\nabla c_{l}\Big],
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 où 
 \begin_inset Formula $D_{s}$
 \end_inset
@@ -517,30 +500,24 @@ où
 \end_inset
 
  dont l'expression est la suivante :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-U=\frac{1}{1-k}\Big(\frac{c_{l}}{c_{l}^{0}}-1\Big),
+U=\frac{1}{1-k}\Big(\frac{c_{l}}{c_{l}^{\text{eq}}}-1\Big),
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 où 
-\begin_inset Formula $c_{l}^{0}$
+\begin_inset Formula $c_{l}^{\text{eq}}$
 \end_inset
 
  représente la composition d'équilibre.
- Il est important de noter qu'à l'équilibre, cette variable est nulle.
- Finalement, l'équation résultante prend la forme suivante :
-\end_layout
+ Il est important de noter qu'à l'équilibre, cette variable 
+\begin_inset Formula $U$
+\end_inset
 
-\begin_layout Standard
+ est nulle.
+ Finalement, l'équation résultante prend la forme suivante :
 \begin_inset Formula 
 \begin{equation}
 \Big(k(1+\phi)+(1-\phi)\Big)\frac{\partial U}{\partial t}=\nabla\cdot D(\phi)\nabla U+\Big((1-k)U+1\Big)\frac{\partial\phi}{\partial t},\label{eq:U}
@@ -548,10 +525,6 @@ où
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 
 \family roman
 \series medium
@@ -565,7 +538,7 @@ où
 \uwave off
 \noun off
 \color none
-où l'on a définit la diffusion interpolée 
+où l'on a défini la diffusion interpolée 
 \family default
 \series default
 \shape default
@@ -600,8 +573,8 @@ cite{plapp}
 .
  En effet, la supersaturation représente en réalité un potentiel chimique,
  nul à l'équilibre.
- Il est également possible d'écrire cette cette équation en imposant une
- diffusion nulle dans la partie solide 
+ Il est également possible d'écrire cette équation en imposant une diffusion
+ nulle dans la partie solide 
 \begin_inset Formula $D_{s}=0$
 \end_inset
 
@@ -615,9 +588,6 @@ anti-trapping
 \end_inset
 
 , permettant de contrer le blocage du soluté au niveau de l'interface :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \boldsymbol{j}_{at}(\boldsymbol{x},t)=-\frac{1}{2\sqrt{2}}W\Big[1+(1-k)U\Big]\times\frac{\partial\phi}{\partial t}\boldsymbol{n}.
@@ -625,14 +595,11 @@ anti-trapping
 
 \end_inset
 
+Finalement, l'équation résultante s'écrit, dans le cas 
+\begin_inset Formula $D_{s}=0$
+\end_inset
 
-\end_layout
-
-\begin_layout Standard
-Finalement, l'équation résultante est : 
-\end_layout
-
-\begin_layout Standard
+ : 
 \begin_inset Formula 
 \begin{equation}
 \Big(1-\phi+k(1+\phi)\Big)\frac{\partial U}{\partial t}=\nabla\cdot\Big(D_{l}q(\phi)\nabla U-\boldsymbol{j}_{at}\Big)+\Bigg[1+\Big(1-k\Big)U\Bigg]\frac{\partial\phi}{\partial t},\label{eq:supersat}
@@ -640,10 +607,6 @@ Finalement, l'équation résultante est :
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 avec 
 \begin_inset Formula $q(\phi)=1-\phi$
 \end_inset
@@ -652,13 +615,13 @@ avec
 \begin_inset Formula $\phi=1$
 \end_inset
 
-, c'est à dire dans la partie solide.
+, c'est-à-dire dans la partie solide.
  Il est important de noter qu'en annulant le courant 
 \begin_inset Formula $\boldsymbol{j}_{\text{at}}=\boldsymbol{0}$
 \end_inset
 
-, en imposant un même coefficient de diffusion dans les deux phases, c'est
- à dire 
+, en imposant un même coefficient de diffusion dans les deux phases, c'est-à-dir
+e 
 \begin_inset Formula $q(\phi)=1$
 \end_inset
 
@@ -667,9 +630,6 @@ avec
 \end_inset
 
 , l'équation résultante est analogue à une équation de température :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \frac{\partial\theta}{\partial t}=\kappa\boldsymbol{\nabla}^{2}\theta+\frac{1}{2}\frac{\partial\phi}{\partial t},\label{eq:temp}
@@ -677,10 +637,6 @@ avec
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 où 
 \begin_inset Formula $\kappa$
 \end_inset
@@ -693,11 +649,7 @@ où
 \begin_inset Formula $\theta$
 \end_inset
 
- est une température adimensionnée par rapport à la température de saturation
- :
-\end_layout
-
-\begin_layout Standard
+ est une température adimensionnée :
 \begin_inset Formula 
 \begin{equation}
 \theta=\frac{C_{p}}{L}(T-T_{m}),
@@ -705,10 +657,6 @@ où
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 où 
 \begin_inset Formula $C_{p}$
 \end_inset
@@ -756,32 +704,23 @@ noprefix "false"
 \end_layout
 
 \begin_layout Standard
-L'équation d'interface provient d'une fonctionnelle d'énergie libre :
-\end_layout
-
-\begin_layout Standard
+L'équation d'interface est obtenue par la minimisation d'une fonctionnelle
+ d'énergie libre :
 \begin_inset Formula 
 \begin{equation}
-\mathcal{F}[\phi,c,T]=\int_{dV}Hf_{\text{dw}}(\phi)+\frac{\xi}{2}|\nabla\phi|^{2}+f(\phi,c,T)dV
+\mathcal{F}[\phi,c]=\int_{dV}Hf_{\text{dw}}(\phi)+\frac{\xi}{2}|\nabla\phi|^{2}+f(\phi,c)dV
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 Cette fonctionnelle est de la même forme que celle utilisée précédemment,
- avec un double puits légèrement différent en raison de la différence des
- valeurs de 
+ avec une fonction double puits légèrement différente en raison de la différence
+ des valeurs de 
 \begin_inset Formula $\phi$
 \end_inset
 
  dans chacune des phases.
- Ce dernier est défini par la relation suivante :
-\end_layout
-
-\begin_layout Standard
+ Cette fonction est définie par la relation suivante :
 \begin_inset Formula 
 \begin{equation}
 f_{\text{dw}}(\phi)=\frac{(1-\phi^{2})^{2}}{4},
@@ -789,11 +728,7 @@ f_{\text{dw}}(\phi)=\frac{(1-\phi^{2})^{2}}{4},
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
-permettant d'avoir 
+respectant les conditions 
 \begin_inset Formula $f_{\text{dw}}(-1)=f_{\text{dw}}(1)=0$
 \end_inset
 
@@ -822,32 +757,21 @@ Le dernier terme de la fonctionnelle représente le couplage à la thermodynamiq
 
  est obtenue par minimisation de la fonctionnelle d'énergie.
  Cependant, afin de prendre en compte l'anisotropie de la croissance d'un
- cristal, c'est à dire les branches de ce dernier, une fonction d'anisotropie
+ cristal, c'est-à-dire les branches de ce dernier, une fonction d'anisotropie
  est ajoutée devant la dérivée temporelle : 
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\tau(\boldsymbol{n})\frac{\partial\phi}{\partial t}=-W^{2}\frac{\delta F}{\delta\phi},
+\tau(\boldsymbol{n})\frac{\partial\phi}{\partial t}=-\frac{W^{2}}{\zeta}\frac{\delta F}{\delta\phi},
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 où 
 \begin_inset Formula $\tau(\boldsymbol{n})$
 \end_inset
 
- est la fonction d'anisotropie permettant la croissance selon des directions
- privilégiées.
- Cette fonction d'anisotropie s'écrit :
-\end_layout
-
-\begin_layout Standard
+ est un temps caractéristique qui contient une fonction d'anisotropie responsabl
+e de la croissance dendritique des cristaux :
 \begin_inset Formula 
 \begin{equation}
 \tau(\boldsymbol{n})=\tau_{0}a_{s}(\boldsymbol{n}),
@@ -855,10 +779,6 @@ où
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 où 
 \begin_inset Formula $\tau_{0}$
 \end_inset
@@ -882,9 +802,6 @@ où
 \end_inset
 
  en 3D), la forme suivante est utilisée : 
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 a_{s}(\boldsymbol{n})=1-3\varepsilon_{s}+4\varepsilon_{s}\sum_{\alpha=x,y,z}n_{\alpha}^{4},
@@ -892,15 +809,19 @@ a_{s}(\boldsymbol{n})=1-3\varepsilon_{s}+4\varepsilon_{s}\sum_{\alpha=x,y,z}n_{\
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 où 
 \begin_inset Formula $\varepsilon_{s}$
 \end_inset
 
- représente le forçage de l'anisotropie.
+ est un paramètre scalaire qui contrôle le 
+\begin_inset Quotes fld
+\end_inset
+
+forçage
+\begin_inset Quotes frd
+\end_inset
+
+ de l'anisotropie.
  Dans cette expression, 
 \begin_inset Formula $n_{\alpha}$
 \end_inset
@@ -913,10 +834,7 @@ où
 \begin_inset Formula $\boldsymbol{n}$
 \end_inset
 
-, dont on rappelle la forme :
-\end_layout
-
-\begin_layout Standard
+ :
 \begin_inset Formula 
 \begin{equation}
 \boldsymbol{n}(\boldsymbol{x},t)=-\frac{\nabla\phi}{|\nabla\phi|}.
@@ -924,14 +842,7 @@ où
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 En prenant en compte l'anisotropie, l'équation du champ de phase est : 
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \tau(\boldsymbol{n})\frac{\partial\phi}{\partial t}=W^{2}\nabla\cdot\big(a_{s}^{2}(\boldsymbol{n})\nabla\phi\big)+W^{2}\nabla\cdot\boldsymbol{\mathcal{N}}-f'_{dw}(\phi)-\lambda U(1-\phi^{2})^{2},\label{eq:phi}
@@ -939,15 +850,11 @@ En prenant en compte l'anisotropie, l'équation du champ de phase est :
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 où 
 \begin_inset Formula $\lambda$
 \end_inset
 
- le paramètre de couplage au changement de phase.
+ représente le paramètre de couplage au changement de phase.
  Il est important de noter que cette équation est valable pour 
 \begin_inset Formula $U$
 \end_inset
@@ -958,9 +865,6 @@ où
 \end_inset
 
  :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \boldsymbol{\mathcal{N}}(\boldsymbol{x},t)=|\nabla\phi|^{2}a_{s}(\boldsymbol{n})\Bigg(\frac{\partial a_{s}(\boldsymbol{n})}{\partial(\partial_{x}\phi)},\frac{\partial a_{s}(\boldsymbol{n})}{\partial(\partial_{y}\phi)},\frac{\partial a_{s}(\boldsymbol{n})}{\partial(\partial_{z}\phi)}\Bigg)^{T}.
@@ -968,10 +872,6 @@ où
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 La dérivée 
 \begin_inset Formula $\partial a_{s}(\boldsymbol{n})/\partial(\partial_{\alpha}\phi)$
 \end_inset
@@ -981,20 +881,13 @@ La dérivée
 \end_inset
 
  s'écrit :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\frac{\partial a_{s}(\boldsymbol{n})}{\partial(\partial_{\alpha}\phi)}=-\frac{16\varepsilon_{s}}{|\nabla\phi|^{6}}\times(\partial_{\alpha}\phi)\Big[(\partial_{\alpha}\phi)^{4}-(\partial_{\alpha}\phi)^{2}(\partial_{\beta}\phi)^{2}-(\partial_{\alpha}\phi)^{2}(\partial_{\gamma}\phi)^{2}+(\partial_{\gamma}\phi)^{4}\Big].
+\frac{\partial a_{s}(\boldsymbol{n})}{\partial(\partial_{\alpha}\phi)}=-\frac{16\varepsilon_{s}}{|\nabla\phi|^{6}}\times(\partial_{\alpha}\phi)\Big[(\partial_{\beta}\phi)^{4}-(\partial_{\alpha}\phi)^{2}(\partial_{\beta}\phi)^{2}-(\partial_{\alpha}\phi)^{2}(\partial_{\gamma}\phi)^{2}+(\partial_{\gamma}\phi)^{4}\Big].
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 Les paramètres 
 \begin_inset Formula $W$
 \end_inset
@@ -1013,7 +906,7 @@ Les paramètres
 \end_inset
 
  et le coefficient cinétique de l'interface 
-\begin_inset Formula $\beta$
+\begin_inset Formula $\beta_{\text{cin}}$
 \end_inset
 
  à travers les relations suivantes 
@@ -1030,9 +923,6 @@ cite{karma_1998}
 \end_inset
 
 : 
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \begin{aligned}d_{0} & =a_{1}\frac{W}{\lambda},\\
@@ -1042,10 +932,6 @@ cite{karma_1998}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 où les coefficients 
 \begin_inset Formula $a_{1}$
 \end_inset
@@ -1082,7 +968,7 @@ noprefix "false"
 
 \end_inset
 
-) ne sont pas détaillés mais peuvent être retrouvés en 
+) ne sont pas détaillés, mais peuvent être retrouvés en 
 \begin_inset ERT
 status open
 
@@ -1137,7 +1023,7 @@ status open
 
 
 \backslash
-cite{cartalade_2016}
+cite{cartalade_2016,Younsi2015}
 \end_layout
 
 \end_inset
@@ -1154,21 +1040,15 @@ cite{cartalade_2016}
 \begin_layout Standard
 En raison de la présence du terme d'anisotropie devant la dérivée temporelle,
  le schéma classique présenté précédemment doit être modifié.
- Le schéma pour une équation de ce type, avec l'opérateur BGK, s'écrit :
-\end_layout
-
-\begin_layout Standard
+ En utilisant le schéma de collision BGK, le schéma pour une équation de
+ ce type s'écrit :
 \begin_inset Formula 
 \begin{equation}
-\tau(\boldsymbol{n})f(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=f_{i}(\boldsymbol{x},t)-(1-\tau(\boldsymbol{n}))f_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t)-\frac{1}{\tau_{\phi}}\Big(f_{i}(\boldsymbol{x},t)-f_{i}^{eq}(\boldsymbol{x},t)\Big)+\omega_{i}\delta tQ_{\phi},
+\tau(\boldsymbol{n})f(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=f_{i}(\boldsymbol{x},t)-(1-\tau(\boldsymbol{n}))f_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t)-\frac{1}{\tau_{\phi}}\Big(f_{i}(\boldsymbol{x},t)-f_{i}^{\text{eq}}(\boldsymbol{x},t)\Big)+\omega_{i}\delta tQ_{\phi},
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 où l'on retrouve le terme 
 \begin_inset Formula $\tau(\boldsymbol{n})$
 \end_inset
@@ -1177,9 +1057,6 @@ où l'on retrouve le terme
  Ce schéma prend en compte les états voisins, permettant d'adapter l'évolution
  des fonctions de distributions à l'anisotropie.
  Le taux de relaxation s'écrit : 
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \tau_{\phi}=\frac{W^{2}}{\tau_{0}}\frac{a_{s}^{2}(\boldsymbol{n})}{\delta tc_{s}^{2}}+\frac{1}{2}.
@@ -1190,19 +1067,16 @@ où l'on retrouve le terme
 Le terme source s'écrit : 
 \begin_inset Formula 
 \begin{equation}
-Q_{\phi}=\frac{1}{\tau_{0}}\Big[\phi-\lambda U(1-\phi^{2})\Big](1-\phi^{2}).
+Q_{\phi}=-\frac{1}{\tau_{0}}\Big[f_{\text{dw}}^{\prime}(\phi)+\lambda U(1-\phi^{2})^{2}\Big].
 \end{equation}
 
 \end_inset
 
 La fonction d'équilibre 
-\begin_inset Formula $f_{i}^{eq}$
+\begin_inset Formula $f_{i}^{\text{eq}}$
 \end_inset
 
  s'écrit :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 f_{i}^{eq}(\boldsymbol{x},t)=w_{i}\Bigg(\phi-\frac{\boldsymbol{\xi}_{i}}{c_{s}^{2}}\cdot\mathcal{\boldsymbol{N}}(\boldsymbol{x},t)\frac{W^{2}}{\tau_{0}}\Bigg)-\frac{1}{2}\delta tQ_{\phi}.
@@ -1210,19 +1084,12 @@ f_{i}^{eq}(\boldsymbol{x},t)=w_{i}\Bigg(\phi-\frac{\boldsymbol{\xi}_{i}}{c_{s}^{
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 Cette expression permet de respecter les contraintes sur les moments de
  la fonction de distribution.
 \end_layout
 
 \begin_layout Itemize
 Le moment d'ordre 0 donne la variable à champ de phase :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 M_{0}=\sum_{i}f_{i}^{\text{eq}}=\phi-\frac{\delta t}{2}Q_{\phi}.
@@ -1234,7 +1101,7 @@ M_{0}=\sum_{i}f_{i}^{\text{eq}}=\phi-\frac{\delta t}{2}Q_{\phi}.
 \end_layout
 
 \begin_layout Itemize
-Le moment d'ordre 1 donne est lié à la fonction d'anisotropie :
+Le moment d'ordre 1 est lié à la fonction d'anisotropie :
 \begin_inset Formula 
 \begin{equation}
 M_{1\alpha}=\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}=-\mathcal{N}_{\alpha}\frac{W^{2}}{\tau_{0}}.
@@ -1269,29 +1136,21 @@ L'équation de supersaturation comporte également un terme devant la dérivée
 \begin_inset Formula $k\neq1$
 \end_inset
 
-), l'équation de Boltzmann discrétisée en BGK s'écrit alors :
-\end_layout
-
-\begin_layout Standard
+).
+ Dans ce cas, l'équation de Boltzmann discrétisée, en considérant l'opérateur
+ de collisions BGK, s'écrit alors :
 \begin_inset Formula 
 \begin{equation}
-\psi(\phi)g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=g_{i}(\boldsymbol{x},t)-(1-\psi(\phi))g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t)-\frac{1}{\tau_{u}}\Big(g_{i}(\boldsymbol{x},t)-g_{i}^{eq}(\boldsymbol{x},t)\Big)+\omega_{i}\delta tQ_{U},
+\psi(\phi)g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=g_{i}(\boldsymbol{x},t)-(1-\psi(\phi))g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t)-\frac{1}{\tau_{U}}\Big(g_{i}(\boldsymbol{x},t)-g_{i}^{eq}(\boldsymbol{x},t)\Big)+\omega_{i}\delta tQ_{U},
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 où 
 \begin_inset Formula $\psi(\phi)$
 \end_inset
 
- est la fonction devant la dérivée temporelle : 
-\end_layout
-
-\begin_layout Standard
+ est la fonction présente devant la dérivée temporelle : 
 \begin_inset Formula 
 \begin{equation}
 \psi(\phi)=\frac{1+k}{2}-\frac{1-k}{2}\phi.
@@ -1299,10 +1158,6 @@ où
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 Le schéma numérique prenant en compte le facteur devant la dérivée partielle
  de l'équation de supersaturation présente parfois des instabilités.
  Ainsi, l'équation est exprimée différemment afin d'utiliser un schéma classique
@@ -1320,9 +1175,6 @@ cite{Younsi2015}
 \end_inset
 
  :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \frac{\partial U}{\partial t}=\nabla\cdot\Big[D_{l}\nabla\Big(\frac{q(\phi)}{\psi(\phi)}U\Big)\Big]-\nabla\cdot\boldsymbol{J}_{\text{tot}}(\boldsymbol{x},t)+S(\boldsymbol{x},t)+\frac{Q_{U}(\boldsymbol{x},t)}{\psi(\phi)},\label{eq:U_reecrite}
@@ -1330,29 +1182,19 @@ cite{Younsi2015}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
-où l'on a définit les fonctions suivantes :
-\end_layout
-
-\begin_layout Standard
+où l'on a défini les fonctions suivantes :
 \begin_inset Formula 
 \begin{equation}
-\begin{aligned}\boldsymbol{J}_{\text{tot}}(\boldsymbol{x},t) & =D_{l}\Bigg[\nabla\Big(\frac{q(\phi)}{\psi(\phi)}\Big)+q(\phi)\nabla\frac{1}{\psi(\phi)}\Bigg]U+\frac{\boldsymbol{j}_{\text{at}}}{\psi(\phi)},\\
-S(\boldsymbol{x},t) & =U\nabla\cdot\Big(D_{l}q(\phi)\nabla\frac{1}{\psi(\phi)}\Big)+\boldsymbol{j}_{\text{at}}\cdot\nabla\frac{1}{\psi(\phi)},\\
-Q_{U}(\boldsymbol{x},t) & =\Big[1+(1-k)U\Big]\frac{1}{2}\frac{\partial\phi}{\partial t}.
+\begin{aligned}\boldsymbol{J}_{\text{tot}}(\boldsymbol{x},t) & =D_{l}\Big[\nabla\Big(\frac{q(\phi)}{\psi(\phi)}\Big)+q(\phi)\nabla\frac{1}{\psi(\phi)}\Big]U+\frac{\boldsymbol{j}_{\text{at}}}{\psi(\phi)},\\
+S(\boldsymbol{x},t) & =U\nabla\cdot\big(D_{l}q(\phi)\nabla\frac{1}{\psi(\phi)}\big)+\boldsymbol{j}_{\text{at}}\cdot\nabla\frac{1}{\psi(\phi)},\\
+Q_{U}(\boldsymbol{x},t) & =\big[1+(1-k)U\big]\frac{1}{2}\frac{\partial\phi}{\partial t}.
 \end{aligned}
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
-En effet, en remplaçant les termes par leur expression dans l'équation 
+En effet, en remplaçant les différents termes par leur expression dans l'équatio
+n (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "eq:U_reecrite"
@@ -1362,53 +1204,17 @@ noprefix "false"
 
 \end_inset
 
-, les étapes de calculs suivantes permettent de remonter à l'équation désirée
- :
-\end_layout
-
-\begin_layout Standard
+), on obtient l'équation désirée :
 \begin_inset Formula 
 \begin{equation}
-\begin{aligned}\frac{\partial U}{\partial t} & =\nabla\cdot\Big[D_{l}\nabla\Big(\frac{q(\phi)}{\psi(\phi)}U\Big)\Big]-\nabla\cdot\boldsymbol{J}_{\text{tot}}+S+\frac{Q_{U}}{\psi(\phi)},\\
- & =\nabla\cdot\Big[D_{l}\nabla\Big(\frac{q(\phi)}{\psi(\phi)}U\Big)\Big]-\nabla\cdot D_{l}\Bigg[\nabla\Big(\frac{q(\phi)}{\psi(\phi)}\Big)+q(\phi)\nabla\frac{1}{\psi(\phi)}\Bigg]U+S+\frac{Q_{U}}{\psi(\phi)},\\
- & =\nabla\cdot\Big[D_{l}\Big((q(\phi)\nabla\frac{1}{\psi(\phi)}+\frac{\nabla q(\phi)}{\psi(\phi)})U+\frac{q(\phi)}{\psi(\psi)}\nabla U\Big)\Big]\\
- & \hfill-\nabla\cdot D_{l}(\phi)\Bigg[q(\phi)\nabla\frac{1}{\psi(\phi)}+\frac{\nabla q(\phi)}{\psi(\phi)}+q(\phi)\nabla\frac{1}{\psi(\phi)}\Bigg]U\\
- & \hfill+U\nabla\cdot\Big(D_{l}(\phi)q(\phi)\nabla\frac{1}{\psi(\phi)}\Big)+\frac{Q_{U}}{\psi(\phi)},\\
- & =\nabla\cdot\Big[D_{l}\Big((q(\phi)\nabla\frac{1}{\psi(\phi)}+\frac{\nabla q(\phi)}{\psi(\phi)})U+\frac{q(\phi)}{\psi(\psi)}\nabla U\Big)\Big]\\
- & \hfill-\nabla\cdot D_{l}(\phi)\Bigg[2q(\phi)\nabla\frac{1}{\psi(\phi)}+\frac{\nabla q(\phi)}{\psi(\phi)}\Bigg]U\\
- & \hfill+U\nabla\cdot\Big(D_{l}q(\phi)\nabla\frac{1}{\psi(\phi)}\Big)+\frac{Q_{U}}{\psi(\phi)},\\
- & =\nabla\cdot\Big[D_{l}\Big(\nabla\frac{1}{\psi(\phi)}U+\frac{1}{\psi(\psi)}\nabla U\Big)\Big]-\nabla\cdot D_{l}(\phi)\Bigg[2\nabla\frac{1}{\psi(\phi)}\Bigg]U\\
- & \hfill+U\nabla\cdot\Big(D_{l}\nabla\frac{1}{\psi(\phi)}\Big)+\frac{Q_{U}}{\psi(\phi)},\\
- & =D_{l}\nabla^{2}\frac{1}{\psi(\phi)}U+D_{l}\nabla\frac{1}{\psi(\phi)}\nabla U+D_{l}\frac{1}{\psi(\phi)}\nabla^{2}U-D_{l}\nabla\frac{1}{\psi(\phi)}\nabla U\\
- & \hfill-2D_{l}\nabla^{2}\frac{1}{\psi(\phi)}U+UD_{l}\nabla^{2}\frac{1}{\psi(\phi)}+\frac{Q_{U}}{\psi(\phi)},\\
- & =D_{l}\frac{1}{\psi(\phi)}\nabla^{2}U+\frac{Q_{U}}{\psi(\phi)},
-\end{aligned}
+\psi(\phi)\frac{\partial U}{\partial t}=\nabla\cdot\big(D_{l}q(\phi)\nabla U\big)+Q_{U}.\label{eq:supersat-1}
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
-ce qui donne effectivement l'équation suivante :
-\end_layout
-
-\begin_layout Standard
-\begin_inset Formula 
-\begin{equation}
-\psi(\phi)\frac{\partial U}{\partial t}=\nabla\cdot\Big(D_{l}q(\phi)\nabla U\Big)+Q_{U}.\label{eq:supersat-1}
-\end{equation}
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
 Cette méthode permet d'intégrer le terme devant la dérivée temporelle dans
  chaque terme de droite de l'équation.
- Le schéma classique en BGK est alors utilisé pour l'équation (
+ Le schéma suivant est alors utilisé pour l'équation (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "eq:U_reecrite"
@@ -1419,9 +1225,6 @@ noprefix "false"
 \end_inset
 
 ) :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=g_{i}(\boldsymbol{x},t)-\frac{1}{\tau_{U}}\Big[g_{i}(\boldsymbol{x},t)-g_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+w_{i}\delta t\Big[S+\frac{Q_{U}}{\psi(\phi)}\Big],
@@ -1429,15 +1232,8 @@ g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=g_{i}(\boldsymbol{x}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 qui correspond à un schéma classique de résolution LBM.
  Le taux de collision s'écrit :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \tau_{u}=\frac{D_{l}}{\delta tc_{s}^{2}}.
@@ -1445,14 +1241,7 @@ qui correspond à un schéma classique de résolution LBM.
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 La fonction d'équilibre est définie par l'expression suivante :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \begin{aligned}g_{i}^{\text{eq}}=\begin{cases}
@@ -1463,10 +1252,6 @@ w_{i}q(\phi)\frac{U}{\psi(\phi)}+\frac{J_{\alpha,\text{tot}}\xi_{i\alpha}}{c_{s}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 Cette fonction d'équilibre est séparée en fonction de la valeur de 
 \begin_inset Formula $i$
 \end_inset
@@ -1498,9 +1283,6 @@ M_{0}=\sum_{i}g_{i}^{\text{eq}}=U.
 
 \begin_layout Itemize
 Le moment d'ordre 1 est lié au courant anti-trapping :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 M_{1\alpha}=\sum_{i}g_{i}^{\text{eq}}\xi_{i\alpha}=J_{\text{tot},\alpha}.
@@ -1514,9 +1296,6 @@ M_{1\alpha}=\sum_{i}g_{i}^{\text{eq}}\xi_{i\alpha}=J_{\text{tot},\alpha}.
 \begin_layout Itemize
 Le moment d'ordre 2 restitue la supersaturation multipliée par la fonction
  d'interpolation :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 M_{2}^{\alpha\beta}=\sum_{i}g_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}=U\frac{q(\phi)}{\psi(\phi)}c_{s}^{2}\delta_{\alpha\beta}
@@ -1525,6 +1304,25 @@ M_{2}^{\alpha\beta}=\sum_{i}g_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}=U\frac{q(
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+Les développements de Chapman-Enskog permettant de montrer la validité de
+ ce schéma LBM pour retrouver les équations continues peuvent être retrouvés
+ en 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Younsi2015}
+\end_layout
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -1542,6 +1340,34 @@ Les conditions aux bords sont différentes pour chaque équation résolue.
 
  sur les bords, qui correspond à la supersaturation initiale dans tout le
  domaine.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Implémentation du modèle dans LBM_Saclay
+\end_layout
+
+\begin_layout Standard
+Durant la thèse, ce schéma LBM a été programmé dans le code LBM_Saclay.
+ En effet, les travaux de thèse de Younsi 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Younsi2015}
+\end_layout
+
+\end_inset
+
+ avait permis d'implémenter ce modèle dans une version ancienne du code
+ LBM_Saclay, en Fortran.
+ Le passage à la nouvelle version du code a nécessité un certain nombre
+ de validations que nous présentons par la suite.
+ 
 \end_layout
 
 \begin_layout Subsection
@@ -1591,48 +1417,36 @@ noprefix "false"
 \end_inset
 
  correspond à une surfusion dans le cas de l'équation de température :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\Delta=\frac{T_{m}-T_{0}}{\Delta T},
+\Delta=-\theta_{0},
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 avec 
-\begin_inset Formula $T_{0}$
+\begin_inset Formula $\theta_{0}$
 \end_inset
 
- la température initiale, ou à une sursaturation dans le cas de l'équation
- en 
+ la température initiale adimensionnée, ou à une sursaturation dans le cas
+ de l'équation en 
 \begin_inset Formula $U$
 \end_inset
 
 :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\Delta=\frac{c_{0}-c_{l}^{0}}{\Delta c}.
+\Delta=-U_{0},
 \end{equation}
 
 \end_inset
 
+avec 
+\begin_inset Formula $U_{0}$
+\end_inset
 
-\end_layout
-
-\begin_layout Standard
-La validation de l'équation de température couplée à l'équation de champ
- de phase est réalisée en comparant les résultats de nos simulations avec
- la vitesse terminale de la pointe de la dendrite pour les paramètres visibles
- dans la première colonne de la Table 
+ la supersaturation initiale.
+ Les paramètres des simulations sont visibles en Table 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "tab:param_crystal_growth"
@@ -1640,6 +1454,38 @@ plural "false"
 caps "false"
 noprefix "false"
 
+\end_inset
+
+.
+ La première colonne correspond aux paramètres utilisés pour résoudre l'équation
+ de température (Eq 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:temp"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+), où le coefficient de diffusion thermique est 
+\begin_inset Formula $\kappa$
+\end_inset
+
+.
+ La seconde colonne correspond aux paramètres utilisés pour résoudre l'équation
+ de supersaturation (Eq 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:supersat"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+), où le coefficient de diffusion chimique dans la phase liquide est 
+\begin_inset Formula $D_{l}$
 \end_inset
 
 .
@@ -1655,7 +1501,7 @@ noprefix "false"
 \begin_inset Formula $D_{l}$
 \end_inset
 
- pour la seconde colonne) sont choisis de sorte à imposer 
+ pour la seconde colonne) sont choisies de sorte à imposer 
 \begin_inset Formula $\beta_{\text{cin}}=0$
 \end_inset
 
@@ -2134,7 +1980,9 @@ name "tab:param_crystal_growth"
 \end_layout
 
 \begin_layout Standard
-Ces paramètres sont utilisés dans la littérature 
+La validation de l'équation de température couplée à l'équation de champ
+ de phase est réalisée en comparant la vitesse terminale obtenue dans nos
+ simulations et dans la littérature 
 \begin_inset ERT
 status open
 
@@ -2147,13 +1995,23 @@ cite{cartalade_2016, ma_2022}
 
 \end_inset
 
- permettant de comparer la vitesse terminale obtenue dans les simulations.
+ pour les paramètres visibles dans la première colonne de la Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:param_crystal_growth"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
  La vitesse de la pointe de la dendrite est obtenue à l'aide de la position
- de la pointe, récupérée à l'aide du profil 
+ de la pointe, récupérée à l'aide des isovaleurs 
 \begin_inset Formula $\phi=0$
 \end_inset
 
- au cours du temps, visible en Fig.
+ au cours du temps, visibles en Fig.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -2165,9 +2023,12 @@ noprefix "false"
 \end_inset
 
 .
- Sur cette figure est visible le grain initial, ainsi que la croissance
- particulièrement importante selon les directions privilégiées, provenant
- de l'expression de la fonction d'anisotropie.
+ Sur cette figure est visible le grain initial de rayon 
+\begin_inset Formula $r_{ini}$
+\end_inset
+
+, ainsi que la croissance particulièrement importante selon les directions
+ privilégiées, provenant de l'expression de la fonction d'anisotropie.
  Pour ces paramètres, la vitesse terminale est 
 \begin_inset Formula $V_{p}=0.017$
 \end_inset
@@ -2186,7 +2047,7 @@ cite{karma_2001_2}
 \end_inset
 
 .
- Ici, la vitesse terminale est 
+ Ici, la vitesse terminale obtenue est 
 \begin_inset Formula $V_{p}^{LBM}=0.01645$
 \end_inset
 
@@ -2222,16 +2083,16 @@ cite{cartalade_2016, ma_2022}
 
 \begin_layout Standard
 \begin_inset Float figure
-placement h
+placement H
 wide false
 sideways false
-status open
+status collapsed
 
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
 	filename images/temp_k1.pdf
-	height 9cm
+	height 7cm
 
 \end_inset
 
@@ -2246,7 +2107,7 @@ status open
 status open
 
 \begin_layout Plain Layout
-Profil de l'interface au cours du temps pour 
+Isovaleurs de l'interface au cours du temps pour 
 \begin_inset Formula $k=1$
 \end_inset
 
@@ -2255,7 +2116,11 @@ Profil de l'interface au cours du temps pour
 
 \end_inset
 
-Profil de l'interface 
+Isovaleurs 
+\begin_inset Formula $\phi=0$
+\end_inset
+
+ de l'interface 
 \begin_inset Formula $\phi=0$
 \end_inset
 
@@ -2287,16 +2152,16 @@ name "fig:crystal_growth_temp"
 
 \begin_layout Standard
 \begin_inset Float figure
-placement h
+placement H
 wide false
 sideways false
-status open
+status collapsed
 
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
 	filename images/tip_velocity_temp.pdf
-	height 9cm
+	height 7cm
 
 \end_inset
 
@@ -2324,7 +2189,7 @@ Vitesse de la pointe au cours du temps pour
 \begin_inset Formula $k=1$
 \end_inset
 
- en comparaison à la littérature.
+ en comparaison à la littérature 
 \begin_inset ERT
 status open
 
@@ -2337,7 +2202,7 @@ cite{karma_2001_2}
 
 \end_inset
 
-
+.
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:vitesse_pointe_temp"
@@ -2350,6 +2215,22 @@ name "fig:vitesse_pointe_temp"
 \end_inset
 
 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+newpage
 \end_layout
 
 \end_inset
@@ -2401,11 +2282,11 @@ cite{cartalade_2016,karma_2001_2}
 \end_inset
 
 .
- À nouveau, le profil de l'interface 
+ À nouveau, les isovaleurs 
 \begin_inset Formula $\phi=0$
 \end_inset
 
- au cours du temps est observable en Fig.
+ au cours du temps sont observables en Fig.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -2453,7 +2334,7 @@ cite{cartalade_2016,karma_2001_2}
 
 \begin_layout Standard
 \begin_inset Float figure
-placement h
+placement H
 wide false
 sideways false
 status open
@@ -2462,7 +2343,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename images/supersat_k015_contour.pdf
-	height 9cm
+	height 7cm
 
 \end_inset
 
@@ -2477,7 +2358,7 @@ status open
 status open
 
 \begin_layout Plain Layout
-Profil de l'interface au cours du temps pour 
+Isovaleurs de l'interface au cours du temps pour 
 \begin_inset Formula $k=0.15$
 \end_inset
 
@@ -2486,7 +2367,11 @@ Profil de l'interface au cours du temps pour
 
 \end_inset
 
-Profil de l'interface 
+Isovaleurs 
+\begin_inset Formula $\phi=0$
+\end_inset
+
+ de l'interface 
 \begin_inset Formula $\phi=0$
 \end_inset
 
@@ -2519,17 +2404,33 @@ name "fig:crystal_growth_supersat"
 \end_layout
 
 \begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+newpage
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 \begin_inset Float figure
-placement h
+placement H
 wide false
 sideways false
-status collapsed
+status open
 
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
 	filename images/tip_velocity_supersat.pdf
-	height 9cm
+	height 7cm
 
 \end_inset
 
@@ -2557,7 +2458,7 @@ Vitesse de la pointe au cours du temps pour
 \begin_inset Formula $k=0.15$
 \end_inset
 
- en comparaison à la littérature.
+ en comparaison à la littérature 
 \begin_inset ERT
 status open
 
@@ -2565,25 +2466,13 @@ status open
 
 
 \backslash
-cite{karma_2001_2}
+cite{karma_2001_2,cartalade_2016}
 \end_layout
 
 \end_inset
 
+.
  
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-cite{cartalade_2016}
-\end_layout
-
-\end_inset
-
-
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:vitesse_pointe_supersat"
@@ -2667,7 +2556,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename images/var_densite_schema.pdf
-	height 9cm
+	height 6.5cm
 	BoundingBox 0bp 50bp 496bp 300bp
 	clip
 
@@ -2772,9 +2661,6 @@ cite{xing_2020, ma_2022, ma_2024}
 
  le terme de production de la phase solide, les équations de la conservation
  de la masse dans chaque phase s'écrivent :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \begin{aligned}\frac{\partial\tilde{\rho}_{s}}{\partial t}+\nabla\cdot(\tilde{\rho}_{s}\boldsymbol{u}_{s}) & =\dot{m}^{\prime\prime\prime},\\
@@ -2784,10 +2670,6 @@ cite{xing_2020, ma_2022, ma_2024}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 avec 
 \begin_inset Formula $\boldsymbol{u}_{l}$
 \end_inset
@@ -2831,16 +2713,13 @@ avec
 \end_inset
 
 .
- En supposant que la vitesse est nulle dans le solide, c'est à dire 
+ En supposant que la vitesse est nulle dans le solide, c'est-à-dire 
 \begin_inset Formula $\boldsymbol{u}_{s}=\boldsymbol{0}$
 \end_inset
 
  et en remplaçant l'expression de la densité locale dans l'équation de conservat
 ion de la masse dans la phase solide, on obtient l'expression suivante pour
  le terme de production :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \dot{m}^{\prime\prime\prime}=\frac{\rho_{s}}{2}\frac{\partial\phi}{\partial t},
@@ -2848,36 +2727,22 @@ ion de la masse dans la phase solide, on obtient l'expression suivante pour
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 où l'on a supposé que les densités sont constantes à l'intérieur des phases.
  De plus, en sommant les deux équations de conservations de la masse dans
  chaque phase, on obtient l'équation suivante pour la conservation de la
  masse globale :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\nabla\cdot\Bigg[\Big(\frac{1-\phi}{2}\Big)\boldsymbol{u}_{l}\Bigg]=\dot{m}^{'''}\Big(\frac{1}{\rho_{s}}-\frac{1}{\rho_{l}}\Big),
+\nabla\cdot\Big[\big(\frac{1-\phi}{2}\big)\boldsymbol{u}_{l}\Big]=\dot{m}^{'''}\Big(\frac{1}{\rho_{s}}-\frac{1}{\rho_{l}}\Big),
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 et en remplaçant l'expression du terme de production, l'équation devient
  :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\nabla\cdot\Bigg[\Big(\frac{1-\phi}{2}\Big)\boldsymbol{u}_{l}\Bigg]=-\frac{\beta}{2}\frac{\partial\phi}{\partial t},\label{eq:conservation_masse}
+\nabla\cdot\Bigg[\Big(\frac{1-\phi}{2}\Big)\boldsymbol{u}_{l}\Bigg]=-\frac{\beta}{2}\frac{\partial\phi}{\partial t}.\label{eq:conservation_masse}
 \end{equation}
 
 \end_inset
@@ -2886,11 +2751,15 @@ et en remplaçant l'expression du terme de production, l'équation devient
 \end_layout
 
 \begin_layout Standard
-où l'on a définit le coefficient de contraction 
-\begin_inset Formula $\beta=\frac{\rho_{s}-\rho_{l}}{\rho_{l}}$
+Le coefficient 
+\begin_inset Formula $\beta$
 \end_inset
 
-, bien connu de la littérature.
+ est un coefficient de contraction (si positif) ou de dilatation (si négatif).
+ Il est défini dans ce travail par 
+\begin_inset Formula $\beta=\frac{\rho_{s}-\rho_{l}}{\rho_{l}}.$
+\end_inset
+
  Cette expression de la conservation de la masse est utilisée dans la littératur
 e pour observer le phénomène de contraction des solides par résolution en
  élément fini 
@@ -2920,7 +2789,7 @@ cite{sun_2009}
 \end_inset
 
 .
- Comme nous l'avons mentionné précedemment, d'autres méthodes existent dans
+ Comme nous l'avons mentionné précédemment, d'autres méthodes existent dans
  la littérature, en considérant que le phénomène de variation de densité
  provient d'une force extérieure 
 \begin_inset ERT
@@ -2976,9 +2845,6 @@ Le coefficient
 \end_inset
 
  dans l'équation d'advection-diffusion :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \frac{\partial\rho c}{\partial t}+\nabla\cdot\rho c\boldsymbol{u}=\nabla\cdot\rho D\nabla c.
@@ -3017,10 +2883,11 @@ cite{xing_2020}
 
 \end_inset
 
- :
-\end_layout
+, où le coefficient 
+\begin_inset Formula $\beta$
+\end_inset
 
-\begin_layout Standard
+ apparaît au dénominateur des trois premiers termes de l'équation :
 \begin_inset Formula 
 \begin{equation}
 \Bigg[\frac{1+\phi}{2}+\frac{1-\phi}{2}\frac{1}{1+\beta}\Bigg]\frac{\partial U}{\partial t}+\nabla\cdot\frac{1-\phi}{1+\beta}\boldsymbol{u}_{l}U=\frac{D_{l}}{1+\beta}\nabla^{2}U+\frac{1}{2}\frac{\partial\phi}{\partial t}.\label{eq:supersat_beta}
@@ -3049,7 +2916,7 @@ Cette équation considère
 \begin_inset Formula $k=1$
 \end_inset
 
-, le terme devant la dérivée temporelle n'est plus égal à 1 car il dépend
+, le terme devant la dérivée temporelle n'est plus égal à 1, car il dépend
  désormais de 
 \begin_inset Formula $\beta$
 \end_inset
@@ -3060,16 +2927,39 @@ Cette équation considère
 
 \begin_layout Subsection
 Adaptation du schéma numérique
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Adaptation-du-schéma"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
-Le schéma numérique doit être modifié en raison de l'apparition du coefficient
+Le schéma numérique doit être modifié afin de prendre en compte le coefficient
  
 \begin_inset Formula $\beta$
 \end_inset
 
  dans l'équation de supersaturation, mais également le terme d'advection,
  ainsi que le couplage aux équations de Navier-Stokes.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+newpage
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -3124,14 +3014,11 @@ noprefix "false"
 \end_inset
 
 .
- En raison de l'apparition du terme 
+ En raison de sa dépendance au coefficient 
 \begin_inset Formula $\beta$
 \end_inset
 
 , la fonction devant la dérivée temporelle s'écrit :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \psi(\phi)=\frac{1+\phi}{2}+\frac{1-\phi}{2}\frac{1}{1+\beta}.
@@ -3139,30 +3026,16 @@ noprefix "false"
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 Dans ce cas, il est également nécessaire de modifier l'équation afin d'utiliser
  un schéma classique LBM : 
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-f_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=f_{i}(\boldsymbol{x},t)-\frac{1}{\tau_{U}}\Big[f_{i}(\boldsymbol{x},t)-f_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+w_{i}\delta t\Big[S(\boldsymbol{x},t)+\frac{Q_{U}(\boldsymbol{x},t)}{\psi(\phi)}\Big].
+g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=g_{i}(\boldsymbol{x},t)-\frac{1}{\tau_{U}+1/2}\Big[g_{i}(\boldsymbol{x},t)-g_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+w_{i}\delta t\Big[S(\boldsymbol{x},t)+\frac{Q_{U}(\boldsymbol{x},t)}{\psi(\phi)}\Big].
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
-où le taux de collision est similaire à celui définit précédemment :
-\end_layout
-
-\begin_layout Standard
+où le taux de collision est similaire à celui défini précédemment :
 \begin_inset Formula 
 \begin{equation}
 \tau_{U}=\frac{D_{l}}{\delta tc_{s}^{2}}.
@@ -3170,7 +3043,7 @@ où le taux de collision est similaire à celui définit précédemment :
 
 \end_inset
 
-Afin de respecter l'équation 
+Afin de respecter l'équation (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "eq:supersat_beta"
@@ -3180,7 +3053,7 @@ noprefix "false"
 
 \end_inset
 
-, les grandeurs 
+), les grandeurs 
 \begin_inset Formula $\boldsymbol{J}_{\text{tot}}$
 \end_inset
 
@@ -3195,8 +3068,8 @@ noprefix "false"
  s'écrivent :
 \begin_inset Formula 
 \begin{equation}
-\begin{aligned}\boldsymbol{J}_{\text{tot}}(\boldsymbol{x},t) & =D_{l}\Bigg[2\nabla\Big(\frac{1}{\psi(\phi)}\Big)\Bigg]U,\\
-S(\boldsymbol{x},t) & =U\nabla\cdot\Big(D_{l}\nabla\frac{1}{\psi(\phi)}\Big)-\Big(\frac{1-\phi}{1+\beta}\Big)\boldsymbol{u}_{l}\cdot\nabla\frac{1}{\psi(\phi)},\\
+\begin{aligned}\boldsymbol{J}_{\text{tot}}(\boldsymbol{x},t) & =D_{l}\Big[2\nabla\Big(\frac{1}{\psi(\phi)}\Big)\Big]U,\\
+S(\boldsymbol{x},t) & =U\nabla\cdot\big(D_{l}\nabla\frac{1}{\psi(\phi)}\big)-\Big(\frac{1-\phi}{1+\beta}\Big)\boldsymbol{u}_{l}U\cdot\nabla\frac{1}{\psi(\phi)},\\
 Q_{U}(\boldsymbol{x},t) & =\frac{1}{2}\frac{\partial\phi}{\partial t}.
 \end{aligned}
 \end{equation}
@@ -3230,23 +3103,16 @@ Ces termes sont similaires à ceux précédemment définis en posant
  aux équations de Navier-Stokes.
  En effet, la fonction d'équilibre est définie par l'expression suivante
  :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \begin{aligned}g_{i}^{\text{eq}}=\begin{cases}
 U-\frac{U}{\psi(\phi)}(1-w_{0}) & i=0,\\
-w_{i}\Bigg[\frac{U}{\psi(\phi)}+\frac{\boldsymbol{\xi}_{i}\cdot\boldsymbol{J}_{\text{tot}}}{c_{s}^{2}}+\frac{(1-\phi)}{(1+\beta)\psi(\phi)}\frac{\boldsymbol{\xi}_{i}\cdot\boldsymbol{u}_{l}}{c_{s}^{2}}U & i\neq0.
+w_{i}\Big[\frac{U}{\psi(\phi)}+\frac{\boldsymbol{\xi}_{i}\cdot\boldsymbol{J}_{\text{tot}}}{c_{s}^{2}}+\frac{(1-\phi)}{(1+\beta)\psi(\phi)}\frac{\boldsymbol{\xi}_{i}\cdot\boldsymbol{u}_{l}}{c_{s}^{2}}U\Big] & i\neq0.
 \end{cases}\end{aligned}
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 Cette expression permet de satisfaire les contraintes suivantes sur les
  moments :
 \end_layout
@@ -3266,12 +3132,9 @@ M_{0}=\sum_{i}g_{i}^{\text{eq}}=U.
 \begin_layout Itemize
 Le moment d'ordre 1 est lié au courant anti-trapping et au terme d'advection
  :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-M_{1\alpha}=\sum_{i}g_{i}^{\text{eq}}\xi_{i\alpha}=J_{\text{tot},\alpha}+\frac{1-\phi}{1+\beta}\frac{u_{\alpha}}{\psi(\phi)}U.
+M_{1\alpha}=\sum_{i}g_{i}^{\text{eq}}\xi_{i\alpha}=J_{\text{tot},\alpha}+\frac{1-\phi}{1+\beta}\frac{u_{l,\alpha}}{\psi(\phi)}U.
 \end{equation}
 
 \end_inset
@@ -3286,9 +3149,6 @@ Le moment d'ordre 2 restitue la supersaturation divisée par la fonction
 \end_inset
 
  :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 M_{2}^{\alpha\beta}=\sum_{i}g_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}=\frac{U}{\psi(\phi)}c_{s}^{2}\delta_{\alpha\beta}.
@@ -3300,37 +3160,25 @@ M_{2}^{\alpha\beta}=\sum_{i}g_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}=\frac{U}{
 \end_layout
 
 \begin_layout Standard
-Le moment d'ordre 1 se trouve à l'intérieur du gradient une fois l'équation
+Le moment d'ordre 1 se trouve à l'intérieur de la divergence une fois l'équation
  continue récupérée.
- Dans ce cas, le terme de gradient est :
-\end_layout
-
-\begin_layout Standard
+ Après développement, ce terme s'écrit :
 \begin_inset Formula 
 \begin{equation}
-\begin{aligned}\nabla\cdot\frac{1}{\psi(\phi)}\frac{1-\phi}{1+\beta}\boldsymbol{u}_{l}U & =\frac{1}{\psi(\phi)}\nabla\cdot\frac{1-\phi}{1+\beta}\boldsymbol{u}_{l}U+\Big(\frac{1-\phi}{1+\beta}\Big)\boldsymbol{u}_{l}\cdot\nabla\frac{1}{\psi(\phi)}.\end{aligned}
+\begin{aligned}\nabla\cdot\Big[\frac{1}{\psi(\phi)}\frac{1-\phi}{1+\beta}\boldsymbol{u}_{l}U\Big] & =\frac{1}{\psi(\phi)}\nabla\cdot\Big[\frac{1-\phi}{1+\beta}\boldsymbol{u}_{l}U\Big]+\Big(\frac{1-\phi}{1+\beta}\Big)\boldsymbol{u}_{l}U\cdot\nabla\frac{1}{\psi(\phi)}.\end{aligned}
 \label{eq:moment1}
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 Or, le terme souhaité pour respecter l'équation de supersaturation est :
- 
 \begin_inset Formula 
 \begin{equation}
-\frac{1}{\psi(\phi)}\nabla\cdot\frac{1-\phi}{1+\beta}\boldsymbol{u}_{l}U.\label{eq:terme_advection}
+\frac{1}{\psi(\phi)}\nabla\cdot\Big[\frac{1-\phi}{1+\beta}\boldsymbol{u}_{l}U\Big].\label{eq:terme_advection}
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 Le second terme de l'équation 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -3355,7 +3203,7 @@ noprefix "false"
 
 \end_inset
 
-)dans l'équation continue.
+) dans l'équation continue.
 \end_layout
 
 \begin_layout Standard
@@ -3367,7 +3215,7 @@ noprefix "false"
 \begin_layout Standard
 Le schéma numérique utilisé pour les équations de Navier-Stokes est inspiré
  de la littérature, notamment par les schémas en pression adimensionnée
- 
+ et vitesse 
 \begin_inset ERT
 status open
 
@@ -3382,37 +3230,32 @@ cite{zu_2013,fakhari_2017}
 
 .
  L'opérateur MRT est utilisé pour résoudre les équations de Navier-Stokes.
- Plus de détails sur ce modèle adapté à l'opérateur MRT sont disponibles
- dans la littérature 
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-cite{MRT,kruger_2015}
-\end_layout
-
-\end_inset
-
-.
  Le schéma est le suivant :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-h_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=h_{i}(\boldsymbol{x},t)-\boldsymbol{M}^{-1}\boldsymbol{SM}\Big[h_{i}(\boldsymbol{x},t)-h_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+S_{i},
+\boldsymbol{h}_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=\boldsymbol{h}_{i}(\boldsymbol{x},t)-\boldsymbol{M}^{-1}\boldsymbol{SM}\Big[\boldsymbol{h}_{i}(\boldsymbol{x},t)-\boldsymbol{h}_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+\delta t\boldsymbol{\mathcal{H}}_{i},
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 où 
+\begin_inset Formula $\boldsymbol{h}_{i}$
+\end_inset
+
+ est le vecteur des fonctions de distributions dans l'espace des 
+\begin_inset Formula $i$
+\end_inset
+
+, 
+\begin_inset Formula $\boldsymbol{\mathcal{H}}_{i}$
+\end_inset
+
+ est le vecteur du terme source (dont chaque composante est égale et se
+ note 
+\begin_inset Formula $\mathcal{H}_{i}$
+\end_inset
+
+), 
 \begin_inset Formula $\boldsymbol{M}$
 \end_inset
 
@@ -3431,28 +3274,18 @@ où
 
 .
  Cette matrice est de la forme suivante en D2Q9:
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\boldsymbol{S}=\text{diag}(1,1,1,1,1,1,1,\frac{1}{\tau_{\text{NS}}},\frac{1}{\tau_{\text{NS}}}),
+\boldsymbol{S}=\text{diag}(1,1,1,1,1,1,1,\frac{1}{\tau_{\text{NS}}+1/2},\frac{1}{\tau_{\text{NS}}+1/2}),
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 Le taux de collision 
 \begin_inset Formula $\tau_{\text{NS}}$
 \end_inset
 
  est le taux classique utilisé dans l'opérateur BGK : 
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \tau_{\text{NS}}=\frac{\nu(\phi)}{\delta tc_{s}^{2}}.
@@ -3464,27 +3297,21 @@ avec l'interpolation
 \begin_inset Formula $\nu(\phi)$
 \end_inset
 
- choisi harmonique, assurant une transition continue entre les viscosités
- des différentes phases.
+ harmonique, assurant une transition continue entre les viscosités des différent
+es phases.
  
 \end_layout
 
 \begin_layout Standard
-Dans ce cadre, la fonction d'équilibre est de la forme suivante :
-\end_layout
-
-\begin_layout Standard
+Dans ce cadre, nous proposons une nouvelle formulation de la fonction d'équilibr
+e :
 \begin_inset Formula 
 \begin{equation}
-h_{i}^{\text{eq}}=w_{i}\Bigg[\Big(\frac{1-\phi}{2}\Big)p^{\star}+\Gamma_{i}\Bigg]-\frac{1}{2}\delta tS_{i,\text{NS}},
+h_{i}^{\text{eq}}=w_{i}\Big[\Big(\frac{1-\phi}{2}\Big)p^{\star}+\Gamma_{i}\Big]-\frac{1}{2}\delta t\mathcal{H}_{i},\label{eq:feq_NS}
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 où 
 \begin_inset Formula $p^{\star}=\frac{p}{\rho c_{s}^{2}}$
 \end_inset
@@ -3494,59 +3321,40 @@ où
 \end_inset
 
  est la fonction suivante :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\Gamma_{i}=\Bigg[\Big(\frac{1-\phi}{2}\Big)\frac{u_{\alpha}\xi_{i\alpha}}{c_{s}^{2}}+\Big(\frac{1-\phi}{2}\Big)^{2}\frac{u_{\alpha}u_{\beta}\xi_{i\alpha}\xi_{i\beta}}{2c_{s}^{4}}-\Big(\frac{1-\phi}{2}\Big)^{2}\frac{u_{\alpha}u_{\alpha}}{2c_{s}^{2}}\Bigg].
+\Gamma_{i}=\Big[\Big(\frac{1-\phi}{2}\Big)\frac{u_{\alpha}\xi_{i\alpha}}{c_{s}^{2}}+\Big(\frac{1-\phi}{2}\Big)^{2}\frac{u_{\alpha}u_{\beta}\xi_{i\alpha}\xi_{i\beta}}{2c_{s}^{4}}-\Big(\frac{1-\phi}{2}\Big)^{2}\frac{u_{\alpha}u_{\alpha}}{2c_{s}^{2}}\Big].
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 Les facteurs 
-\begin_inset Formula $\Big(\frac{1-\phi}{2}\Big)$
+\begin_inset Formula $\big(\frac{1-\phi}{2}\big)$
 \end_inset
 
  permettent d'annuler la vitesse ainsi que la pression au sein de la phase
  solide.
  Cela revient à définir une vitesse 
-\begin_inset Formula $\boldsymbol{u}^{\prime}=\Big(\frac{1-\phi}{2}\Big)\boldsymbol{u}$
+\begin_inset Formula $\boldsymbol{u}^{\prime}=\big(\frac{1-\phi}{2}\big)\boldsymbol{u}$
 \end_inset
 
  et une pression 
-\begin_inset Formula $p^{\prime\star}=\Big(\frac{1-\phi}{2}\Big)p^{\star}$
+\begin_inset Formula $p^{\prime\star}=\big(\frac{1-\phi}{2}\big)p^{\star}$
 \end_inset
 
 .
  Ce schéma est un schéma d'ordre 2 en raison du terme source dans la fonction
  d'équilibre.
  Ce terme source est de la forme suivante :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\begin{aligned}S_{0,\text{NS}} & =\frac{1}{2}\delta tQ_{m},\\
-S_{i,\text{NS}} & =w_{i}\frac{1}{\rho c_{s}^{2}}\xi_{i\alpha}F_{\alpha}.
-\end{aligned}
+\mathcal{H}_{i}=w_{i}\Big(\frac{1}{\rho c_{s}^{2}}\xi_{i\alpha}F_{\alpha}+Q_{m}\Big).
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
-Ce dernier est séparé en deux afin d'assurer l'apparition du terme source
- dans l'équation de conservation de la masse et les forces extérieures dans
- l'équation de conservation de la quantité de mouvement.
- Le terme source 
-\begin_inset Formula $Q_{m}=-\beta\frac{\partial\phi}{\partial t}$
+Le terme source 
+\begin_inset Formula $Q_{m}=-\frac{\beta}{2}\frac{\partial\phi}{\partial t}$
 \end_inset
 
  correspond au terme de variation de densité à l'interface.
@@ -3559,20 +3367,13 @@ Ce dernier est séparé en deux afin d'assurer l'apparition du terme source
 \end_inset
 
  de la somme des forces suivantes :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\boldsymbol{F}=\Big(\frac{1-\phi}{2}\Big)\Bigg[\boldsymbol{F}_{p}+\boldsymbol{F}_{\sigma}\Bigg]+\boldsymbol{F}_{v}.
+\boldsymbol{F}=\Big(\frac{1-\phi}{2}\Big)\Big[\boldsymbol{F}_{p}+\boldsymbol{F}_{\sigma}\Big]+\boldsymbol{F}_{v}.
 \end{equation}
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 La force 
 \begin_inset Formula $\boldsymbol{F}_{\sigma}=\mu_{\phi}\nabla\phi$
 \end_inset
@@ -3587,7 +3388,7 @@ La force
 \end_inset
 
  sont multipliées par 
-\begin_inset Formula $\Big(\frac{1-\phi}{2}\Big)$
+\begin_inset Formula $\big(\frac{1-\phi}{2}\big)$
 \end_inset
 
  afin d'annuler leur valeur dans la phase solide.
@@ -3601,15 +3402,15 @@ La force
 \end_inset
 
 , avec 
-\begin_inset Formula $\boldsymbol{u}^{\prime}=\Big(\frac{1-\phi}{2}\Big)\boldsymbol{u}$
+\begin_inset Formula $\boldsymbol{u}^{\prime}=\big(\frac{1-\phi}{2}\big)\boldsymbol{u}$
 \end_inset
 
- est présente afin intégrer la masse volumique 
+ est présente afin d'intégrer la masse volumique 
 \begin_inset Formula $\rho$
 \end_inset
 
  à l'intérieur du gradient du tenseur des contraintes.
- Les détails pour comprendre l'origine de ces deux forces 
+ Les détails permettant de comprendre l'origine de ces deux forces 
 \begin_inset Formula $\boldsymbol{F}_{p}$
 \end_inset
 
@@ -3617,12 +3418,49 @@ La force
 \begin_inset Formula $\boldsymbol{F}_{v}$
 \end_inset
 
- sont explicités en annexe.
+ sont explicités en annexe 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Développement-de-Chapman-Enskog"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ Le calcul de la force 
+\begin_inset Formula $\boldsymbol{F}_{v}$
+\end_inset
+
+ est explicité en 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{fakhari_2017}
+\end_layout
+
+\end_inset
+
+.
+ Le calcul de la force de pression utilise les différences centrées finies
+ pour le calcul du gradient de masse volumique 
+\begin_inset Formula $\nabla\rho$
+\end_inset
+
+, dépendant du gradient du champ de phase 
+\begin_inset Formula $\nabla\phi$
+\end_inset
+
+.
  Il est important de noter que la gravité n'est pas prise en compte dans
  ce modèle.
- En effet, le solide ne possède pas de vitesse, mais observer sa sédimentation
- mène à une déformation du solide, ce qui n'est pas cohérent avec la réalité
- 
+ En effet, la sédimentation du cristal mène à une déformation du solide,
+ ce qui n'est pas cohérent avec la réalité 
 \begin_inset ERT
 status open
 
@@ -3636,22 +3474,48 @@ cite{Younsi2015}
 \end_inset
 
 .
+ Il est cependant possible de contrer ce phénomène en adaptant la position
+ du cristal et sa vitesse à partir du principe fondamentale de la dynamique
  
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Sakane_2019}
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+La fonction d'équilibre définie en (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:feq_NS"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) permet de respecter les contraintes suivantes sur les moments.
 \end_layout
 
 \begin_layout Itemize
-Le moment d'ordre 0 donne directement la pression corrigé par le terme source
- 
+Le moment d'ordre 0 donne directement la pression corrigée par le terme
+ source 
 \begin_inset Formula $Q_{m}$
 \end_inset
 
  du schéma d'ordre 2 :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\sum_{i}f_{i}^{\text{eq}}=\Big(\frac{1-\phi}{2}\Big)p^{\star}-\rho c_{s}^{2}\frac{1-\phi}{2}\frac{\delta t}{2}Q_{m}.
+\sum_{i}h_{i}^{\text{eq}}=\Big(\frac{1-\phi}{2}\Big)\rho c_{s}^{2}\Big(p^{\star}-\frac{\delta t}{2}Q_{m}\Big).
 \end{equation}
 
 \end_inset
@@ -3662,12 +3526,9 @@ Le moment d'ordre 0 donne directement la pression corrigé par le terme source
 \begin_layout Itemize
 Le moment d'ordre 1 est lié à la vitesse, corrigée par les forces extérieures
  :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\sum_{i}\xi_{i\alpha}f_{i}^{\text{eq}}=\Big(\frac{1-\phi}{2}\Big)u_{\alpha}-\frac{\delta t}{2}\frac{F_{\alpha}}{\rho}.
+\sum_{i}\xi_{i\alpha}h_{i}^{\text{eq}}=\Big(\frac{1-\phi}{2}\Big)u_{\alpha}-\frac{\delta t}{2}\frac{F_{\alpha}}{\rho}.
 \end{equation}
 
 \end_inset
@@ -3678,17 +3539,9 @@ Le moment d'ordre 1 est lié à la vitesse, corrigée par les forces extérieure
 \begin_layout Itemize
 Le moment d'ordre 2 restitue le terme de pression ainsi que le terme non
  linéaire en vitesse :
-\end_layout
-
-\begin_layout Standard
-où sont tracés les profils de l'interface 
-\begin_inset Formula $\phi=0$
-\end_inset
-
- au cours du temps
 \begin_inset Formula 
 \begin{equation}
-\sum_{i}\xi_{i\alpha}\xi_{i\beta}f_{i}^{\text{eq}}=\Big(\frac{1-\phi}{2}\Big)\Big[p^{\star}c_{s}^{2}\delta_{\alpha\beta}+\Big(\frac{1-\phi}{2}\Big)u_{\alpha}u_{\beta}\delta_{\alpha\beta}\Big].
+\sum_{i}\xi_{i\alpha}\xi_{i\beta}h_{i}^{\text{eq}}=\Big(\frac{1-\phi}{2}\Big)\Big[p^{\star}c_{s}^{2}\delta_{\alpha\beta}+\Big(\frac{1-\phi}{2}\Big)u_{\alpha}u_{\beta}\Big].
 \end{equation}
 
 \end_inset
@@ -3743,7 +3596,7 @@ noprefix "false"
 \end_inset
 
 .
- Les simulations sont également réalisées pour deux valeurs de la force
+ Les simulations sont également réalisées pour deux valeurs du coefficient
  d'anisotropie, 
 \begin_inset Formula $\varepsilon_{s}=0.05$
 \end_inset
@@ -3788,7 +3641,7 @@ noprefix "false"
 \begin_inset Formula $\boldsymbol{u}$
 \end_inset
 
-, égale à 0 dans le solide, plus importante au niveau des pointes de la
+, égale à 0 dans le solide et plus importante au niveau des pointes de la
  dendrite.
  Finalement, en bas à droite est représentée la pression, également nulle
  à l'intérieur du solide.
@@ -3952,14 +3805,28 @@ Champs pour différentes valeurs de
 .
  La vitesse est bien nulle au sein de la phase solide, de même pour la pression.
  La vitesse est dirigée vers le solide lorsque 
-\begin_inset Formula $\beta<0$
-\end_inset
-
- et vers le liquide lorsque 
 \begin_inset Formula $\beta>0$
 \end_inset
 
+ et vers le liquide lorsque 
+\begin_inset Formula $\beta<0$
+\end_inset
+
 .
+ Les valeurs 
+\series bold
+
+\begin_inset Formula $\beta>0$
+\end_inset
+
+ 
+\series default
+montrent une contraction du solide, tandis que les valeurs 
+\begin_inset Formula $\beta<0$
+\end_inset
+
+ montrent une dilatation.
+ 
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:champs_diff_beta"
@@ -4013,7 +3880,7 @@ noprefix "false"
 \begin_inset Formula $\varepsilon_{s}$
 \end_inset
 
-, les mêmes comportement sont observables.
+, les mêmes comportements sont observables.
  Les valeurs de 
 \begin_inset Formula $\beta>0$
 \end_inset
@@ -4028,7 +3895,7 @@ noprefix "false"
 \begin_inset Formula $\varepsilon_{s}=0.03$
 \end_inset
 
- montre une croissance plus lente, et une anisotropie moins marquées selon
+ montre une croissance plus lente, et une anisotropie moins marquée selon
  les directions 
 \begin_inset Formula $x$
 \end_inset
@@ -4076,7 +3943,7 @@ status open
 status open
 
 \begin_layout Plain Layout
-Variable d'interface 
+Champ 
 \begin_inset Formula $\phi$
 \end_inset
 
@@ -4093,7 +3960,7 @@ Variable d'interface
 
 \end_inset
 
-Variable d'interface 
+Champ 
 \begin_inset Formula $\phi$
 \end_inset
 
@@ -4122,17 +3989,6 @@ es pour des valeurs plus faible de
 \end_inset
 
 .
- Les champs de vitesse sont représentés par les vecteurs.
- Pour des valeurs positives de 
-\begin_inset Formula $\beta$
-\end_inset
-
-, l'écoulement induit est vers le solide qui se contracte.
- Pour des valeurs négatives de 
-\begin_inset Formula $\beta$
-\end_inset
-
-, l'écoulement est vers l'extérieur du solide qui s'étend.
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:ecoulement_beta"
@@ -4145,6 +4001,22 @@ name "fig:ecoulement_beta"
 \end_inset
 
 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+newpage
 \end_layout
 
 \end_inset
@@ -4184,9 +4056,6 @@ Afin de comparer plus quantitativement la forme des dendrites créées, il
 \end_inset
 
  :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \sigma^{\star}=\frac{2d_{0}D_{l}}{r_{\text{tip}}^{2}V_{p}}=\frac{d_{0}}{r_{\text{tip}}\text{Pe}},
@@ -4194,14 +4063,7 @@ Afin de comparer plus quantitativement la forme des dendrites créées, il
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
-où l'on a définit le nombre de Peclet pour la croissance cristalline :
-\end_layout
-
-\begin_layout Standard
+où l'on a défini le nombre de Peclet pour la croissance cristalline :
 \begin_inset Formula 
 \begin{equation}
 \text{Pe}=\frac{V_{p}r_{\text{tip}}}{2D_{l}}.
@@ -4228,9 +4090,6 @@ cite{Emmerich2003}
 \end_inset
 
 :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \sigma^{\star}(\beta)=\frac{\sigma^{\star}}{1+\beta}.
@@ -4243,7 +4102,7 @@ cite{Emmerich2003}
 
 \begin_layout Standard
 La modification du critère de stabilité permet d'observer une faible dépendance
- de ce critère à la variation de densité, c'est à dire 
+ de ce critère à la variation de densité, c'est-à-dire 
 \begin_inset Formula $\sigma^{\star}(\beta)$
 \end_inset
 
@@ -4345,14 +4204,14 @@ status open
 \align center
 \begin_inset Graphics
 	filename images/velocity_tip_005.pdf
-	height 8cm
+	height 7cm
 
 \end_inset
 
 
 \begin_inset Graphics
 	filename images/velocity_tip_003.pdf
-	height 8cm
+	height 7cm
 
 \end_inset
 
@@ -4523,7 +4382,7 @@ noprefix "false"
 
 .
  En raison de difficulté d'approximer le rayon de la pointe, ce dernier
- dépendant grandement de la discrétisation mais également de l'interpolation
+ dépendant grandement de la discrétisation, mais également de l'interpolation
  entre les points, cette étude utilise les valeurs de la littérature, à
  savoir 
 \begin_inset Formula $r_{\text{tip}}=0.94$
@@ -4545,7 +4404,7 @@ noprefix "false"
 \begin_inset Formula $\beta$
 \end_inset
 
-), obtenu pour les mêmes paramètres 
+), obtenu pour des paramètres identiques 
 \begin_inset ERT
 status open
 
@@ -4572,14 +4431,14 @@ status open
 \align center
 \begin_inset Graphics
 	filename images/profil_phi_diff_beta.pdf
-	height 8cm
+	height 7cm
 
 \end_inset
 
 
 \begin_inset Graphics
 	filename images/zoom_beta_diff.pdf
-	height 8cm
+	height 7cm
 
 \end_inset
 
@@ -4594,7 +4453,7 @@ status open
 status open
 
 \begin_layout Plain Layout
-Profil d'interface 
+Isovaleurs 
 \begin_inset Formula $\phi=0$
 \end_inset
 
@@ -4607,7 +4466,7 @@ Profil d'interface
 
 \end_inset
 
-Profil d'interface 
+Isovaleurs 
 \begin_inset Formula $\phi=0$
 \end_inset
 
@@ -4647,7 +4506,7 @@ name "fig:profil_005"
 \end_layout
 
 \begin_layout Standard
-Finalement, les valeurs des critères de stabilités classique 
+Finalement, les valeurs du critère de stabilité classique 
 \begin_inset Formula $\sigma^{\star}$
 \end_inset
 
@@ -4688,16 +4547,13 @@ noprefix "false"
 \begin_inset Formula $\beta=0$
 \end_inset
 
-, c'est à dire 
+, c'est-à-dire 
 \begin_inset Formula $\sigma_{0}^{\star}$
 \end_inset
 
 .
  Afin de quantifier les écarts entre ces valeurs, les erreurs relatives
  suivantes sont définies :
-\end_layout
-
-\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 \begin{aligned}\Delta\sigma^{\star} & =\frac{|\sigma^{\star}-\sigma_{0}^{\star}|}{\sigma_{0}^{\star}},\\
@@ -4720,14 +4576,14 @@ status open
 \align center
 \begin_inset Graphics
 	filename images/sigma_005.pdf
-	height 8cm
+	height 7cm
 
 \end_inset
 
 
 \begin_inset Graphics
 	filename images/sigma_003.pdf
-	height 8cm
+	height 7cm
 
 \end_inset
 
@@ -4829,7 +4685,7 @@ noprefix "false"
 .
  La modification du critère de stabilité permettant de prendre en compte
  la variation de densité tend à faire diminuer l'écart assez considérablement,
- passant de plus de 20
+ ce dernier passant de plus de 20
 \begin_inset Formula $\%$
 \end_inset
 
@@ -4838,7 +4694,7 @@ noprefix "false"
 \end_inset
 
  d'écart.
- Ces écarts ne permettent pas de conclure sur la non dépendance du critère
+ Ces écarts ne permettent pas de conclure sur l'indépendance du critère
  de stabilité 
 \begin_inset Formula $\sigma^{\star}(\beta)$
 \end_inset
@@ -5352,8 +5208,9 @@ noprefix "false"
  de la simulation.
  Les deux pics observés correspondent chacun au passage entre la phase solide
  et liquide de chaque côté du cristal.
- Au milieu, la pression est nulle, correspondant à la phase solide.
- En noir est tracé la valeur de la variable à champ de phase 
+ Entre ces pics, la pression est nulle, ce qui correspond à la phase solide
+ où la pression est annulée par le polynôme d'interpolation.
+ En noir est tracée la valeur de la variable à champ de phase 
 \begin_inset Formula $\phi$
 \end_inset
 
@@ -5371,7 +5228,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename images/pressure_phi_eps003_moins02.pdf
-	height 8cm
+	height 7cm
 
 \end_inset
 
@@ -5478,7 +5335,7 @@ noprefix "false"
 
 .
  L'intensité de la variation de pression augmente avec la variation de densité,
- c'est à dire que sa magnitude est d'autant plus important lorsque 
+ c'est-à-dire que sa magnitude est d'autant plus important lorsque 
 \begin_inset Formula $\beta$
 \end_inset
 
@@ -5501,14 +5358,14 @@ status open
 \align center
 \begin_inset Graphics
 	filename images/pressure_005.pdf
-	height 8cm
+	height 7cm
 
 \end_inset
 
 
 \begin_inset Graphics
 	filename images/pressure_003.pdf
-	height 8cm
+	height 7cm
 
 \end_inset
 
@@ -5605,13 +5462,13 @@ Le pic de pression est une question en cours.
  dans le schéma numérique.
  Un développement de Chapman-Enskog permettrait d'étudier d'éventuels termes
  d'erreurs qui pourraient apparaître dans les équations continues.
- Une seconde hypothèse est lié au comportement de l'interface.
+ Une autre hypothèse est liée au comportement de l'interface.
  En effet, pour des valeurs positives de 
 \begin_inset Formula $\beta$
 \end_inset
 
-, c'est à dire une densité plus importante dans le solide que dans le liquide,
- le solide se contracte, entraînant un expansion de l'interface, et donc
+, c'est-à-dire une densité plus importante dans le solide que dans le liquide,
+ le solide se contracte, entraînant une expansion de l'interface, et donc
  un creux de pression.
  À l'inverse, des valeurs négatives de 
 \begin_inset Formula $\beta$
@@ -5620,6 +5477,32 @@ Le pic de pression est une question en cours.
  entraînent une expansion du solide, qui pousse sur le liquide, entraînant
  localement une contraction au niveau de l'interface, et donc un pic de
  pression.
+ Enfin, la dernière hypothèse que nous formulons est liée aux équations
+ du système, notamment l'équation de supersaturation prenant en compte le
+ coefficient 
+\begin_inset Formula $\beta$
+\end_inset
+
+ (Eq 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:supersat_beta"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+ Cette équation est obtenue en utilisant les mêmes hypothèses que dans le
+ système à une seule variable d'état, notamment l'hypothèse 
+\begin_inset Formula $k=c_{s}/c_{l}$
+\end_inset
+
+.
+ Lors de l'ajout d'une seconde variable d'état, à savoir la densité, ces
+ hypothèses ne sont plus nécessairement valables et une équation supplémentaire
+ doit être considérée pour la seconde variable d'état.
  Ces différentes hypothèses sont cependant à étudier, afin de déterminer
  l'origine de ces variations de pression et en déterminer la validité.
 \end_layout
@@ -5642,11 +5525,11 @@ Pour conclure, ce chapitre a permis de mettre en place une méthode permettant
  extérieure.
  Pour d'autres, l'écoulement est imposé comme un écoulement potentiel.
  Ici, le modèle est relativement complet, car la variation de densité découle
- des équations de conservation de la masse, et l'écoulement est obtenu à
+ des équations de conservation de la masse et l'écoulement est obtenu à
  travers la résolution des équations de Navier-Stokes.
- Le comportement observé correspond à ce qui est attendu physiquement, c'est
- à dire une contraction ou une expansion du solide en fonction de la phase
- la plus dense, et des écoulements vers l'intérieur ou l'extérieur du solide.
+ Le comportement observé correspond à ce qui est attendu physiquement, c'est-à-d
+ire une contraction ou une expansion du solide en fonction de la phase la
+ plus dense, et des écoulements vers l'intérieur ou l'extérieur du solide.
  
 \end_layout
 
@@ -5657,7 +5540,9 @@ En revanche, les pics de pression observés restent une question en cours.
  de densité de la conservation de la masse pourrait permettre de mettre
  en évidence des termes d'erreurs pouvant expliquer des instabilités numériques
  à l'interface.
- 
+ La vérification de la validité des équations lors de la prise en compte
+ de la densité pourrait également permettre de déterminer les hypothèses
+ de validité du système étudié.
 \end_layout
 
 \begin_layout Standard
@@ -5665,135 +5550,35 @@ De plus, la gravité n'est pour l'instant pas prise en compte dans le modèle.
  En effet, observer la sédimentation d'un solide défini uniquement par une
  vitesse nulle comme c'est le cas ici entraîne une déformation du cristal,
  ce qui n'est pas cohérent avec la réalité.
- Une autre manière de définir un solide est d'imposer une viscosité infini,
+ Une autre manière de définir un solide est d'imposer une viscosité infinie,
  cependant cette méthode entraîne de grandes difficultés numériques.
- Afin de contrer cette déformation, une piste serait d'appliquer une vitesse
+ Afin de contrer cette déformation, il est possible d'appliquer une vitesse
  constante dans tous les points de la phase solide, déterminée par le principe
- fondamentale de la dynamique.
+ fondamentale de la dynamique, comme cela est réalisé dans la littérature
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Sakane_2019}
 \end_layout
 
-\begin_layout Standard
-Enfin, appliquer ce modèle au modèle des verres nucléaires nécessite de
- changer le système d'équation, étant donné que l'hypothèse d'une vitesse
- nulle dans une des phases ne tient pas.
- Or, c'est cette hypothèse qui permet de définir l'expression du terme de
- variation de densité dans les équations de Navier-Stokes.
+\end_inset
+
+.
  
 \end_layout
 
 \begin_layout Standard
-\begin_inset Note Note
-status collapsed
-
-\begin_layout Plain Layout
-\begin_inset Formula 
-\begin{equation}
-\rho c/\rho_{l}c_{l}=\frac{1}{2}\Big[k(1+\phi)(1+\beta)+(1-\phi)\Big]
-\end{equation}
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset Formula 
-\begin{equation}
-\rho_{l}c_{l}=2\rho c/\Big[k(1+\phi)(1+\beta)+(1-\phi)\Big]
-\end{equation}
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset Formula 
-\begin{equation}
-U=\frac{1}{1-k}\Big[c_{l}/c_{\infty}-1\Big]
-\end{equation}
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset Formula 
-\begin{equation}
-\begin{aligned}\frac{\partial}{\partial t}\Bigg[k(1+\beta)(1+\phi)+(1-\phi)\Bigg]\Big(U\big(1-k\big)+1\Big)+\nabla\cdot(1-\phi)\boldsymbol{u}_{l}\Big(U\big(1-k\big)+1\Big) & =\nabla\cdot\Bigg[D_{s}(1+\beta)(1+\phi)+D_{l}(1-\phi)\Bigg]\nabla\Big(U\big(1-k\big)+1\Big)\\
-\big(1-k\big)\Bigg[k(1+\beta)(1+\phi)+(1-\phi)\Bigg]\frac{\partial}{\partial t}U+\big(1-k\big)\nabla\cdot(1-\phi)\boldsymbol{u}_{l}U & =\big(1-k\big)\nabla\cdot\Bigg[D_{s}(1+\beta)(1+\phi)+D_{l}(1-\phi)\Bigg]\nabla U+\Big(U(1-k\big)+1\Big)\Big[k(1+\beta)-1\Big]\frac{\partial\phi}{\partial t}\\
-\big(1-k\big)\Bigg[k(1+\phi)+\frac{1-\phi}{1+\beta}\Bigg]\frac{\partial}{\partial t}U+\big(1-k\big)\nabla\cdot\frac{1-\phi}{1+\beta}\boldsymbol{u}_{l}U & =\big(1-k\big)\nabla\cdot\Bigg[D_{s}(1+\phi)+D_{l}\frac{1-\phi}{1+\beta}\Bigg]\nabla U+\Big(U\big(1-k\big)+1\Big)\Big[k-\frac{1}{1+\beta}\Big]\frac{\partial\phi}{\partial t}
-\end{aligned}
-\end{equation}
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset Formula 
-\begin{equation}
-\frac{\partial}{\partial t}\Bigg[k\rho_{s}(1+\phi)+\rho_{l}(1-\phi)\Bigg]c_{l}+\nabla\cdot\rho_{l}(1-\phi)\boldsymbol{u}_{l}c_{l}=\nabla\cdot\Bigg[\rho_{s}D_{s}(1+\phi)+\rho_{l}D_{l}(1-\phi)\Bigg]\nabla c_{l}
-\end{equation}
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset Formula 
-\begin{equation}
-\frac{\partial}{\partial t}\Bigg[k(1+\beta)(1+\phi)+(1-\phi)\Bigg]c_{l}+\nabla\cdot(1-\phi)\boldsymbol{u}_{l}c_{l}=\nabla\cdot\Bigg[D_{s}(1+\beta)(1+\phi)+D_{l}(1-\phi)\Bigg]\nabla c_{l}
-\end{equation}
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset Formula 
-\begin{equation}
-U=\frac{1}{\frac{1}{1+\beta}-k}(\frac{c_{l}}{c_{l}^{0}}-1)
-\end{equation}
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset Formula 
-\begin{equation}
-\frac{c_{l}}{c_{l}^{0}}=U\big(\frac{1}{1+\beta}-k\big)+1
-\end{equation}
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset Formula 
-\begin{equation}
-\begin{aligned}\frac{\partial}{\partial t}\Bigg[k(1+\beta)(1+\phi)+(1-\phi)\Bigg]\Big(U\big(\frac{1}{1+\beta}-k\big)+1\Big)+\nabla\cdot(1-\phi)\boldsymbol{u}_{l}\Big(U\big(\frac{1}{1+\beta}-k\big)+1\Big) & =\nabla\cdot\Bigg[D_{s}(1+\beta)(1+\phi)+D_{l}(1-\phi)\Bigg]\nabla\Big(U\big(\frac{1}{1+\beta}-k\big)+1\Big)\\
-\big(\frac{1}{1+\beta}-k\big)\Bigg[k(1+\beta)(1+\phi)+(1-\phi)\Bigg]\frac{\partial}{\partial t}U+\big(\frac{1}{1+\beta}-k\big)\nabla\cdot(1-\phi)\boldsymbol{u}_{l}U & =\big(\frac{1}{1+\beta}-k\big)\nabla\cdot\Bigg[D_{s}(1+\beta)(1+\phi)+D_{l}(1-\phi)\Bigg]\nabla U+\Big(U\big(\frac{1}{1+\beta}-k\big)+1\Big)\Big[k(1+\beta)-1\Big]\frac{\partial\phi}{\partial t}\\
-\big(\frac{1}{1+\beta}-k\big)\Bigg[k(1+\phi)+\frac{1-\phi}{1+\beta}\Bigg]\frac{\partial}{\partial t}U+\big(\frac{1}{1+\beta}-k\big)\nabla\cdot\frac{1-\phi}{1+\beta}\boldsymbol{u}_{l}U & =\big(\frac{1}{1+\beta}-k\big)\nabla\cdot\Bigg[D_{s}(1+\phi)+D_{l}\frac{1-\phi}{1+\beta}\Bigg]\nabla U-\Big(U\big(\frac{1}{1+\beta}-k\big)+1\Big)\Big[k-\frac{1}{1+\beta}\Big]\frac{\partial\phi}{\partial t}\\
-\Bigg[k(1+\phi)+\frac{1-\phi}{1+\beta}\Bigg]\frac{\partial}{\partial t}U+\nabla\cdot\frac{1-\phi}{1+\beta}\boldsymbol{u}_{l}U & =\nabla\cdot\Bigg[D_{s}(1+\phi)+D_{l}\frac{1-\phi}{1+\beta}\Bigg]\nabla U+\Big(U\big(\frac{1}{1+\beta}-k\big)+1\Big)\frac{\partial\phi}{\partial t}
-\end{aligned}
-\end{equation}
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
+Enfin, appliquer ce modèle aux verres nucléaires nécessite une amélioration
+ du modèle mathématique, étant donné que l'hypothèse d'une vitesse nulle
+ dans une des phases ne tient pas.
+ Or, c'est cette hypothèse qui permet de définir l'expression du terme de
+ variation de densité dans les équations de Navier-Stokes.
+ 
 \end_layout
 
 \end_body

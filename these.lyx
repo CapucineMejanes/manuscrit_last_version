@@ -95,14 +95,14 @@
 status open
 
 \begin_layout Plain Layout
-Modelisation and simulation of phase separation in nuclear glasses with
- density variation
+Modeling and simulation of phase separation in nuclear glasses under density
+ variation
 \end_layout
 
 \end_inset
 
 Modélisation et simulation de la séparation de phase dans les verres nucléaires
- avec variation de densité
+ sous influence de la variation de densité
 \end_layout
 
 \begin_layout SetAbstract
@@ -110,12 +110,95 @@ Modélisation et simulation de la séparation de phase dans les verres nucléair
 status open
 
 \begin_layout Plain Layout
-to do
+The vitrification of high-level nuclear waste extracted from spent fuel
+ enables long-term storage of this waste by confining radioactivity at the
+ molecular scale.
+ One of the persistent challenges is the reduction in the number of vitrified
+ packages to be stored, which requires increasing the waste loading capacity.
+ The SIVIT project of the CEA aims to develop a new glass formulation that
+ allows for higher amounts of waste to be incorporated into the R7T7 vitrified
+ packages produced at the La Hague plant.
+ Increasing the waste content can lead, under certain compositional and
+ thermal conditions, to liquid–liquid phase separation, resulting in a droplet
+ phase and a matrix phase with different compositions.
+ The objective of this thesis is to perform numerical simulations of the
+ evolution of liquid phases in the glassy system over time.
+ We propose the adaptation of a phase-field model for a ternary SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+–Na
+\begin_inset Formula $_{2}$
+\end_inset
+
+O–MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ system, allowing for the inclusion of realistic thermodynamic and hydrodynamic
+ parameters of glasses.
+ This model is intended to simulate the main mechanisms acting on the liquid
+ phases: Ostwald ripening and sedimentation.
+ To investigate these mechanisms, we apply a separation of the physical
+ phenomena based on the droplet radius.
+ The simulations are carried out using a lattice Boltzmann method with a
+ high-performance, massively parallel code.
+ These simulations demonstrate the ability of the model to reproduce the
+ out-of-equilibrium behavior of liquid phases, as well as the hydrodynamic
+ phenomena induced by density differences.
+ In a second step, we propose an original method to account for flows induced
+ by such density differences, applied to a simplified liquid/solid system
+ of crystal growth.
+ This exploratory work constitutes a first step toward incorporating this
+ phenomenon into liquid–liquid systems.
 \end_layout
 
 \end_inset
 
-to do
+La vitrification des déchets nucléaires de haute activité extraits du combustibl
+e usé permet de stocker ces déchets sur le long terme en confinant la radioactiv
+ité à l'échelle moléculaire.
+ L’une des problématiques persistantes est la diminution du nombre de colis
+ vitrifiés à entreposer, ce qui nécessite une augmentation de la capacité
+ de charge en déchets nucléaires.
+ Le projet SIVIT du CEA a pour but de développer une nouvelle formulation
+ de verre permettant d’augmenter la quantité de déchets insérée dans les
+ colis vitrifiés R7T7 produits à l’usine de la Hague.
+ L’augmentation de la quantité de déchets nucléaires peut entraîner, sous
+ certaines conditions de composition et de température, une séparation de
+ phase liquide/liquide, menant à une phase de gouttelettes et une phase
+ matrice de compositions différentes.
+ Cette thèse a pour objectif de réaliser des simulations numériques de l’évoluti
+on des phases liquides dans le système verrier au cours du temps.
+ Nous proposons l’adaptation d’une modélisation de type champ de phase pour
+ un système à trois composants SiO
+\begin_inset Formula $_{2}$
+\end_inset
+
+–Na
+\begin_inset Formula $_{2}$
+\end_inset
+
+O–MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+, permettant de prendre en compte les paramètres thermodynamiques et hydrodynami
+ques réels des verres.
+ Ce modèle vise à simuler les mécanismes principaux agissant sur les phases
+ liquides : le mûrissement d’Ostwald et la sédimentation.
+ Pour étudier ces différents mécanismes, nous utilisons une séparation des
+ phénomènes physiques basée sur le rayon des gouttelettes.
+ Les simulations sont réalisées à l’aide d’une méthode de Boltzmann sur
+ réseau, avec un code de haute performance et massivement parallèle.
+ Ces simulations montrent la capacité du modèle à reproduire les comportements
+ hors équilibre des phases liquides, ainsi que les phénomènes hydrodynamiques
+ créés par la différence de masse volumique.
+ Dans un second temps, nous proposons une méthode originale permettant de
+ prendre en compte les écoulements induits par cette différence de masse
+ volumique, pour un système simplifié liquide/solide de croissance cristalline.
+ Cette partie, à but exploratoire, constitue un premier pas vers la prise
+ en compte de ce phénomène dans les systèmes liquide/liquide.
 \end_layout
 
 \begin_layout SetKeywords
@@ -123,12 +206,14 @@ to do
 status open
 
 \begin_layout Plain Layout
-to do
+Grand-potential, Phase-field, Ternary mixtures, Glasses, Density variation,
+ LBM
 \end_layout
 
 \end_inset
 
-to do
+Grand-potentiel, Champ de phase, Mélanges ternaires, Verres, Variation de
+ densité, LBM
 \end_layout
 
 \begin_layout Standard

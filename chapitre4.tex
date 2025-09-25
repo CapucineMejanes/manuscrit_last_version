@@ -1,0 +1,1342 @@
+%% LyX 2.3.4.2 created this file.  For more info, see http://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[french,12pt,a4paper,noindentafter,openright,twoside]{report}
+\usepackage[T1]{fontenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[authoryear]{natbib}
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+%% Because html converters don't know tabularnewline
+\providecommand{\tabularnewline}{\\}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+
+\usepackage{csquotes}
+
+
+
+\usepackage{calc}
+\usepackage{xfp}
+\newlength{\myTextHeight}
+\setlength{\myTextHeight}{\paperheight*\real{0.7}}
+
+\newlength{\myTextWidth}
+\setlength{\myTextWidth}{\myTextHeight*\ratio{\paperwidth}{\paperheight}}
+
+\newlength{\myVmargin}
+
+\setlength{\myVmargin}{\paperheight-\myTextHeight}
+
+\newlength{\myHmargin}
+
+\setlength{\myHmargin}{\paperwidth-\myTextWidth}
+
+
+
+\newlength{\myTopmargin}
+\newlength{\myBotmargin}
+\setlength{\myTopmargin}{\myVmargin*\real{0.5}}
+\setlength{\myBotmargin}{\myVmargin*\real{0.5}}
+
+\newlength{\myOuterMargin}
+\newlength{\myInnerMargin}
+
+\setlength{\myOuterMargin}{\myHmargin*\real{0.4}}
+\setlength{\myInnerMargin}{\myHmargin*\real{0.6}}
+
+\usepackage[]{geometry}
+\geometry{verbose,top=\myTopmargin,bottom=\myBotmargin,outer=2.2cm,inner=2.8cm, marginparsep=0.1cm, marginparwidth=1.9cm, headheight=28pt}
+\savegeometry{default}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%% calc char count per line
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\edef\charcount{\fpeval{\myTextWidth/1ex}} % line length divided by char length for total chars
+\edef\spaces{\fpeval{(\charcount+1)/(4.8+1)}} % calc spaces between words using average word length (4.8 in french)
+\edef\wordchars{\fpeval{\charcount-\spaces}} % average letters per line. should not be higher than 80
+
+
+\newenvironment{dummyenv}[0]{}{}
+\newcommand{\dummycmd}[1]{} 
+\input{UPSthesis_preamble.tex}
+
+
+
+
+\AfterPackage{refstyle}{%
+\IfPackageLoadedTF{refstyle}{%
+\newref{sec}{name = \RSsectxt}%
+}{}
+}
+
+\AfterPackage{babel}{%
+\usepackage{listings}
+\lstset{frameround=fttt,language=C++,numbers=left,breaklines=true}
+\usepackage[font=small]{caption}
+
+\captionsetup{width=.9\textwidth}
+}
+
+\usepackage{changepage}
+\newlength{\offsetpage}
+\setlength{\offsetpage}{1.25in}
+\newenvironment{widepage}{%
+\begin{adjustwidth}{-\offsetpage}{-\offsetpage}%
+\addtolength{\textwidth}{2\offsetpage}%
+\begin{center}%
+}%
+{%
+\end{center}%
+\end{adjustwidth}%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+\usepackage{diagbox}
+
+\makeatother
+
+\usepackage{babel}
+\makeatletter
+\addto\extrasfrench{%
+   \providecommand{\og}{\leavevmode\flqq~}%
+   \providecommand{\fg}{\ifdim\lastskip>\z@\unskip\fi~\frqq}%
+}
+
+\makeatother
+\begin{document}
+
+\chapter{Mise en place d'un modèle de variation de densité\label{chap:chapitre3}}
+
+Dans les chapitres précédents, nous avons présenté un modèle permettant
+de prendre en compte la thermodynamique des verres de vitrifications
+nucléaires lors de l'augmentation de la quantité de déchets. Cette
+augmentation, notamment d'oxyde de molybdène, est responsable de la
+séparation de phase liquide-liquide, menant à une phase goutte molybdique
+et une phase matrice silicatée. Deux phénomènes principaux ont été
+étudiés, le mûrissement d'Ostwald et la sédimentation. Toutefois,
+outre les hypothèses discutées dans les chapitres précédents, ces
+simulations ont été réalisées à masse volumique constante au sein
+des phases. C'est-à-dire que l'évolution de la composition dans chaque
+phase n'entraîne pas de modification de la masse volumique au sein
+de chaque phase. Or, les transferts de compositions dans le temps
+entraînent nécessairement un changement de masse volumique impactant
+le régime hydrodynamique. Afin d'avoir un modèle complet, il est intéressant
+de considérer cette variation de densité, induisant de nouveaux types
+d'écoulements dans le système. Par densité, on entend ici la masse
+volumique en kg/m$^{3}$. Ce chapitre constitue une introduction à
+la prise en compte de la variation de densité dans les verres nucléaires.
+Ainsi, différentes hypothèses sont utilisées, permettant à la fois
+de considérer un système plus simple, mais également de comparer à
+la littérature existante. L'extension de ce modèle aux verres nucléaires
+nécessite des étapes supplémentaires qui ne sont pas présentées dans
+ce travail. Pour commencer, nous justifions les hypothèses de simplifications
+considérées. Par la suite, une modification originale du modèle à
+champ de phase ainsi que de la résolution numérique sont présentées.
+Enfin, des premières simulations montrant l'impact de la différence
+de densité entre les phases sont montrées.
+
+\section{Simplification du système liquide/liquide en un système solide/liquide}
+
+Le modèle des verres nucléaires présentés dans les chapitres précédents
+est complexe. Pour cette première étape vers un modèle plus complet,
+nous considérons un système simplifié, où l'une des phases est considérée
+comme une phase solide (la phase 1). Cette simplification permet de
+ne considérer les écoulements que dans une seule phase. De plus, de
+nombreuses études existent sur un tel système. Ces dernières se penchent
+notamment sur la croissance cristalline de la phase solide \cite{echebarria_2005,beckermann_1999,cartalade_2016,sun_2009,karma_2001_2,ramirez_2004}.
+Certaines études se penchent sur l'impact d'un écoulement extérieur
+sur la croissance cristalline \cite{karma_2002,beckermann_1999,Qiu2024, chen_2009},
+tandis que d'autres s'intéressent à l'impact de la variation de densité
+sur ce même système \cite{sun_2009,ma_2024,ma_2022,xing_2020}. Ces
+différentes études offrent une base comparative importante pour une
+première étude. 
+
+\textbf{Contexte dans la littérature}
+
+Nous présentons ici le contexte dans lequel s'inscrit cette étude
+et son originalité face à la littérature existante. Ces études portent
+sur des systèmes binaires, ce qui sera également le cas ici, afin
+de simplifier les équations. Les travaux de \cite{sun_2009} s'intéressent
+à la variation de densité dans un cas de croissance cristalline en
+considérant un écoulement potentiel et une équation de température
+résolue par une méthode Euler explicite. Les travaux de \cite{ma_2024,ma_2022,xing_2020}
+s'intéressent à la résolution par la méthode de Boltzmann sur réseau
+d'un système d'équations composé d'une équation d'interface, d'une
+équation de température prenant en compte la variation de densité
+et des équations de Navier-Stokes. Dans ces études, la variation de
+densité dans les équations de la mécanique des fluides est décrite
+par une force extérieure. L'objectif de ce chapitre est de s'affranchir
+de cette hypothèse, c'est-à-dire ne pas considérer la variation de
+densité comme une force extérieure, mais comme une conséquence de
+la conservation de la masse à l'interface entre le solide et le liquide.
+
+Il est important de noter que, bien que ce système ne s'applique pas
+directement au système liquide-liquide présenté précédemment, des
+cristaux peuvent apparaître au sein du colis vitrifié lors du refroidissement,
+comme on peut le voir en Fig. \ref{fig:Apparition-de-cristaux}. Cette
+approximation peut donc se rapprocher de ce phénomène. L'apparition
+de phases cristallisées peut entraîner une modification de la microstructure
+du verre ainsi que des variations de propriétés physiques (conductivité
+thermique, viscosité, etc.), de manière analogue à l'apparition d'une
+phase liquide. À ce sujet, une thèse a été réalisée en 2015 dans le
+cadre du projet SIVIT \cite{Younsi2015} dont les travaux ont permis
+d'aborder la prise en compte de la variation de densité ainsi que
+la sédimentation des cristaux, mettant en évidence la difficulté de
+modéliser un solide en croissance et en déplacement sous l’effet de
+l’écoulement. Pour cette raison, nous considérons ici un solide immobile.
+
+\begin{figure}
+\begin{centering}
+\includegraphics[height=7cm]{images/MEB-Cristaux}
+\par\end{centering}
+\caption[Apparition de cristaux lors du refroidissement du verre, MEB CEA.]{Apparition de cristaux lors du refroidissement du verre, MEB \cite{Delattre2013}.
+Les cristaux sont entourés en bleu. \label{fig:Apparition-de-cristaux}}
+
+\end{figure}
+
+La prochaine section a pour objectif de présenter le modèle de croissance
+cristalline classique, bien connu de la littérature. Pour commencer,
+nous ne prenons pas en compte la variation de densité.
+
+\subsection{Rappels du modèle de croissance cristalline}
+
+Le modèle utilisé est issu des travaux de Echebarria et al. \cite{echebarria_2005}.
+Ce modèle est utilisé dans les études précédemment citées pour étudier
+la croissance d'un cristal, mais également l'influence d'un champ
+de vitesse sur la croissance. Il est composé d'une équation de composition,
+généralement reformulée en équation de supersaturation (pouvant être
+assimilée sous certaines conditions à une équation de température),
+ainsi qu'une équation d'interface.
+
+\textbf{Équation de composition}
+
+La croissance du cristal peut être considérée d'origine chimique à
+l'aide d'une équation de composition, ou bien thermique à l'aide d'une
+équation de température. Premièrement, considérons une équation classique
+de diffusion d'espèce chimique pour un système binaire (avec $D$
+le coefficient de diffusion en m$^{2}$/s) :
+\begin{equation}
+\frac{\partial c}{\partial t}=\nabla\cdot D\nabla c.
+\end{equation}
+La composition $c$ peut être exprimée en fonction de la composition
+de chaque phase $c_{s}$ (phase solide) et $c_{l}$ (liquide), et
+de la variable champ de phase $\phi$. À noter que dans ce modèle,
+classiquement, $\phi=1$ dans la phase solide, et $\phi=-1$ dans
+la phase liquide. Sous ces conditions, la composition s'écrit :
+\begin{equation}
+c=c_{s}\Big(\frac{1+\phi}{2}\Big)+c_{l}\Big(\frac{1-\phi}{2}\Big).
+\end{equation}
+En considérant l'hypothèse d'un modèle dilué, c'est-à-dire où la concentration
+de liquide par rapport à celle solide est obtenue grâce à la pente
+du liquidus : $k=c_{s}/c_{l}$, la composition s'écrit :
+\begin{equation}
+c=\Big(k\frac{(1+\phi)}{2}+\frac{(1-\phi)}{2}\Big)c_{l}.\label{eq:c_liquide}
+\end{equation}
+Cette relation permet d'exprimer l'équation de diffusion en fonction
+de la composition dans la phase liquide $c_{l}$ :
+\begin{equation}
+\frac{\partial}{\partial t}\Big[\Big(k(1+\phi)+(1-\phi)\Big)c_{l}\Big]=\nabla\cdot\Big[\big(D_{s}k(1+\phi)+D_{l}(1-\phi)\big)\nabla c_{l}\Big],
+\end{equation}
+où $D_{s}$ et $D_{l}$ représentent respectivement les coefficients
+de diffusion pour la phase solide et liquide. De manière analogue
+au potentiel chimique dans les chapitres précédents, une nouvelle
+variable est introduite, permettant de représenter l'équilibre thermodynamique.
+Cette grandeur est la supersaturation $U$ dont l'expression est la
+suivante :
+\begin{equation}
+U=\frac{1}{1-k}\Big(\frac{c_{l}}{c_{l}^{\text{eq}}}-1\Big),
+\end{equation}
+où $c_{l}^{\text{eq}}$ représente la composition d'équilibre. Il
+est important de noter qu'à l'équilibre, cette variable $U$ est nulle.
+Finalement, l'équation résultante prend la forme suivante :
+\begin{equation}
+\Big(k(1+\phi)+(1-\phi)\Big)\frac{\partial U}{\partial t}=\nabla\cdot D(\phi)\nabla U+\Big((1-k)U+1\Big)\frac{\partial\phi}{\partial t},\label{eq:U}
+\end{equation}
+où l'on a défini la diffusion interpolée $D(\phi)=D_{s}k(1+\phi)+D_{l}(1-\phi)$.
+Cette formulation est équivalente à une formulation grand potentiel,
+comme l'a montré Plapp \cite{plapp}. En effet, la supersaturation
+représente en réalité un potentiel chimique, nul à l'équilibre. Il
+est également possible d'écrire cette équation en imposant une diffusion
+nulle dans la partie solide $D_{s}=0$. Dans ce cas, il est nécessaire
+d'ajouter un courant \og anti-trapping\fg , permettant de contrer
+le blocage du soluté au niveau de l'interface :
+\begin{equation}
+\boldsymbol{j}_{at}(\boldsymbol{x},t)=-\frac{1}{2\sqrt{2}}W\Big[1+(1-k)U\Big]\times\frac{\partial\phi}{\partial t}\boldsymbol{n}.
+\end{equation}
+Finalement, l'équation résultante s'écrit, dans le cas $D_{s}=0$
+: 
+\begin{equation}
+\Big(1-\phi+k(1+\phi)\Big)\frac{\partial U}{\partial t}=\nabla\cdot\Big(D_{l}q(\phi)\nabla U-\boldsymbol{j}_{at}\Big)+\Bigg[1+\Big(1-k\Big)U\Bigg]\frac{\partial\phi}{\partial t},\label{eq:supersat}
+\end{equation}
+avec $q(\phi)=1-\phi$ le polynôme permettant d'annuler la diffusion
+lorsque $\phi=1$, c'est-à-dire dans la partie solide. Il est important
+de noter qu'en annulant le courant $\boldsymbol{j}_{\text{at}}=\boldsymbol{0}$,
+en imposant un même coefficient de diffusion dans les deux phases,
+c'est-à-dire $q(\phi)=1$ et en imposant $k=1$, l'équation résultante
+est analogue à une équation de température :
+\begin{equation}
+\frac{\partial\theta}{\partial t}=\kappa\boldsymbol{\nabla}^{2}\theta+\frac{1}{2}\frac{\partial\phi}{\partial t},\label{eq:temp}
+\end{equation}
+où $\kappa$ la diffusivité thermique en m$^{2}$/s, et $\theta$
+est une température adimensionnée :
+\begin{equation}
+\theta=\frac{C_{p}}{L}(T-T_{m}),
+\end{equation}
+où $C_{p}$ est la chaleur spécifique, $L$ la chaleur latente, $T$
+la température et $T_{m}$ la température de fusion. Dans la suite,
+les deux équations (\ref{eq:supersat}) et (\ref{eq:temp}) seront
+considérées.
+
+\textbf{Équation d'interface}
+
+L'équation d'interface est obtenue par la minimisation d'une fonctionnelle
+d'énergie libre :
+\begin{equation}
+\mathcal{F}[\phi,c]=\int_{dV}Hf_{\text{dw}}(\phi)+\frac{\xi}{2}|\nabla\phi|^{2}+f(\phi,c)dV
+\end{equation}
+Cette fonctionnelle est de la même forme que celle utilisée précédemment,
+avec une fonction double puits légèrement différente en raison de
+la différence des valeurs de $\phi$ dans chacune des phases. Cette
+fonction est définie par la relation suivante :
+\begin{equation}
+f_{\text{dw}}(\phi)=\frac{(1-\phi^{2})^{2}}{4},
+\end{equation}
+respectant les conditions $f_{\text{dw}}(-1)=f_{\text{dw}}(1)=0$.
+
+Le dernier terme de la fonctionnelle représente le couplage à la thermodynamique,
+moteur du phénomène de changement de phase. On retrouve, de la même
+manière que précédemment, $\phi=\text{tanh}(\frac{2x}{W})$ avec $W=\sqrt{\frac{8\xi}{H}}$
+et $\sigma=\frac{1}{3}WH$. L'équation d'évolution de $\phi$ est
+obtenue par minimisation de la fonctionnelle d'énergie. Cependant,
+afin de prendre en compte l'anisotropie de la croissance d'un cristal,
+c'est-à-dire les branches de ce dernier, une fonction d'anisotropie
+est ajoutée devant la dérivée temporelle : 
+\begin{equation}
+\tau(\boldsymbol{n})\frac{\partial\phi}{\partial t}=-\frac{W^{2}}{\zeta}\frac{\delta F}{\delta\phi},
+\end{equation}
+où $\tau(\boldsymbol{n})$ est un temps caractéristique qui contient
+une fonction d'anisotropie responsable de la croissance dendritique
+des cristaux :
+\begin{equation}
+\tau(\boldsymbol{n})=\tau_{0}a_{s}(\boldsymbol{n}),
+\end{equation}
+où $\tau_{0}$ représente un temps caractéristique et $a_{s}(\boldsymbol{n})$
+une fonction d'anisotropie dont la forme permet de choisir les directions
+préférentielles. Par exemple, pour une croissance privilégiée selon
+les directions $x$ et $y$ (et $z$ en 3D), la forme suivante est
+utilisée : 
+\begin{equation}
+a_{s}(\boldsymbol{n})=1-3\varepsilon_{s}+4\varepsilon_{s}\sum_{\alpha=x,y,z}n_{\alpha}^{4},
+\end{equation}
+où $\varepsilon_{s}$ est un paramètre scalaire qui contrôle le \og forçage\fg{}
+de l'anisotropie. Dans cette expression, $n_{\alpha}$ représente
+la composante $\alpha$ du vecteur normal $\boldsymbol{n}$ :
+\begin{equation}
+\boldsymbol{n}(\boldsymbol{x},t)=-\frac{\nabla\phi}{|\nabla\phi|}.
+\end{equation}
+En prenant en compte l'anisotropie, l'équation du champ de phase est
+: 
+\begin{equation}
+\tau(\boldsymbol{n})\frac{\partial\phi}{\partial t}=W^{2}\nabla\cdot\big(a_{s}^{2}(\boldsymbol{n})\nabla\phi\big)+W^{2}\nabla\cdot\boldsymbol{\mathcal{N}}-f'_{dw}(\phi)-\lambda U(1-\phi^{2})^{2},\label{eq:phi}
+\end{equation}
+où $\lambda$ représente le paramètre de couplage au changement de
+phase. Il est important de noter que cette équation est valable pour
+$U$ représentant la supersaturation ou la température. On définit
+également le vecteur $\boldsymbol{\mathcal{N}}=\boldsymbol{\mathcal{N}}(\boldsymbol{x},t)$
+:
+\begin{equation}
+\boldsymbol{\mathcal{N}}(\boldsymbol{x},t)=|\nabla\phi|^{2}a_{s}(\boldsymbol{n})\Bigg(\frac{\partial a_{s}(\boldsymbol{n})}{\partial(\partial_{x}\phi)},\frac{\partial a_{s}(\boldsymbol{n})}{\partial(\partial_{y}\phi)},\frac{\partial a_{s}(\boldsymbol{n})}{\partial(\partial_{z}\phi)}\Bigg)^{T}.
+\end{equation}
+La dérivée $\partial a_{s}(\boldsymbol{n})/\partial(\partial_{\alpha}\phi)$
+pour $\alpha=x,y,z$ s'écrit :
+\begin{equation}
+\frac{\partial a_{s}(\boldsymbol{n})}{\partial(\partial_{\alpha}\phi)}=-\frac{16\varepsilon_{s}}{|\nabla\phi|^{6}}\times(\partial_{\alpha}\phi)\Big[(\partial_{\beta}\phi)^{4}-(\partial_{\alpha}\phi)^{2}(\partial_{\beta}\phi)^{2}-(\partial_{\alpha}\phi)^{2}(\partial_{\gamma}\phi)^{2}+(\partial_{\gamma}\phi)^{4}\Big].
+\end{equation}
+Les paramètres $W$, $\lambda$ et $\tau_{0}$ sont liés aux coefficients
+du modèle à interface raide, notamment la longueur capillaire $d_{0}$
+et le coefficient cinétique de l'interface $\beta_{\text{cin}}$ à
+travers les relations suivantes \cite{karma_1998}: 
+\begin{equation}
+\begin{aligned}d_{0} & =a_{1}\frac{W}{\lambda},\\
+\beta_{\text{cin}} & =a_{1}\Big(\frac{\tau_{0}}{W\lambda}-a_{2}\frac{W}{\kappa}\Big),
+\end{aligned}
+\end{equation}
+où les coefficients $a_{1}$ et $a_{2}$ sont de l'ordre de l'unité
+: $a_{1}=5\sqrt{2}/8$ et $a_{2}\approx0.6267$. Les paramètres de
+simulation qui seront présentés par la suite seront choisis de sorte
+à annuler le coefficient cinétique $\beta_{\text{cin}}$.
+
+Dans cette partie, les calculs permettant d'arriver à l'équation (\ref{eq:phi})
+ne sont pas détaillés, mais peuvent être retrouvés en \cite{echebarria_2005}.
+
+Désormais, les schémas numériques permettant de résoudre les équations
+(\ref{eq:supersat}) et (\ref{eq:phi}) sont présentés.
+
+\subsection{Rappels du schéma numérique de Boltzmann sur réseau}
+
+Cette partie est dédiée à la présentation du schéma numérique permettant
+la résolution des équations du système par la méthode de Boltzmann
+sur réseau \cite{cartalade_2016,Younsi2015}.
+
+\textbf{Équation de champ de phase}
+
+En raison de la présence du terme d'anisotropie devant la dérivée
+temporelle, le schéma classique présenté précédemment doit être modifié.
+En utilisant le schéma de collision BGK, le schéma pour une équation
+de ce type s'écrit :
+\begin{equation}
+\tau(\boldsymbol{n})f(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=f_{i}(\boldsymbol{x},t)-(1-\tau(\boldsymbol{n}))f_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t)-\frac{1}{\tau_{\phi}}\Big(f_{i}(\boldsymbol{x},t)-f_{i}^{\text{eq}}(\boldsymbol{x},t)\Big)+\omega_{i}\delta tQ_{\phi},
+\end{equation}
+où l'on retrouve le terme $\tau(\boldsymbol{n})$ devant la dérivée
+temporelle de l'équation continue. Ce schéma prend en compte les états
+voisins, permettant d'adapter l'évolution des fonctions de distributions
+à l'anisotropie. Le taux de relaxation s'écrit : 
+\begin{equation}
+\tau_{\phi}=\frac{W^{2}}{\tau_{0}}\frac{a_{s}^{2}(\boldsymbol{n})}{\delta tc_{s}^{2}}+\frac{1}{2}.
+\end{equation}
+Le terme source s'écrit : 
+\begin{equation}
+Q_{\phi}=-\frac{1}{\tau_{0}}\Big[f_{\text{dw}}^{\prime}(\phi)+\lambda U(1-\phi^{2})^{2}\Big].
+\end{equation}
+La fonction d'équilibre $f_{i}^{\text{eq}}$ s'écrit :
+\begin{equation}
+f_{i}^{eq}(\boldsymbol{x},t)=w_{i}\Bigg(\phi-\frac{\boldsymbol{\xi}_{i}}{c_{s}^{2}}\cdot\mathcal{\boldsymbol{N}}(\boldsymbol{x},t)\frac{W^{2}}{\tau_{0}}\Bigg)-\frac{1}{2}\delta tQ_{\phi}.
+\end{equation}
+Cette expression permet de respecter les contraintes sur les moments
+de la fonction de distribution.
+\begin{itemize}
+\item Le moment d'ordre 0 donne la variable à champ de phase :
+\begin{equation}
+M_{0}=\sum_{i}f_{i}^{\text{eq}}=\phi-\frac{\delta t}{2}Q_{\phi}.
+\end{equation}
+\item Le moment d'ordre 1 est lié à la fonction d'anisotropie :
+\begin{equation}
+M_{1\alpha}=\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}=-\mathcal{N}_{\alpha}\frac{W^{2}}{\tau_{0}}.
+\end{equation}
+\item Le moment d'ordre 2 restitue à nouveau la variable à champ de phase
+:
+\begin{equation}
+M_{2}^{\alpha\beta}=\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}=c_{s}^{2}\phi\delta_{\alpha\beta}.
+\end{equation}
+\end{itemize}
+\textbf{Équation de supersaturation/température}
+
+L'équation de supersaturation comporte également un terme devant la
+dérivée temporelle (lorsque $k\neq1$). Dans ce cas, l'équation de
+Boltzmann discrétisée, en considérant l'opérateur de collisions BGK,
+s'écrit alors :
+\begin{equation}
+\psi(\phi)g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=g_{i}(\boldsymbol{x},t)-(1-\psi(\phi))g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t)-\frac{1}{\tau_{U}}\Big(g_{i}(\boldsymbol{x},t)-g_{i}^{eq}(\boldsymbol{x},t)\Big)+\omega_{i}\delta tQ_{U},
+\end{equation}
+où $\psi(\phi)$ est la fonction présente devant la dérivée temporelle
+: 
+\begin{equation}
+\psi(\phi)=\frac{1+k}{2}-\frac{1-k}{2}\phi.
+\end{equation}
+Le schéma numérique prenant en compte le facteur devant la dérivée
+partielle de l'équation de supersaturation présente parfois des instabilités.
+Ainsi, l'équation est exprimée différemment afin d'utiliser un schéma
+classique \cite{Younsi2015} :
+\begin{equation}
+\frac{\partial U}{\partial t}=\nabla\cdot\Big[D_{l}\nabla\Big(\frac{q(\phi)}{\psi(\phi)}U\Big)\Big]-\nabla\cdot\boldsymbol{J}_{\text{tot}}(\boldsymbol{x},t)+S(\boldsymbol{x},t)+\frac{Q_{U}(\boldsymbol{x},t)}{\psi(\phi)},\label{eq:U_reecrite}
+\end{equation}
+où l'on a défini les fonctions suivantes :
+\begin{equation}
+\begin{aligned}\boldsymbol{J}_{\text{tot}}(\boldsymbol{x},t) & =D_{l}\Big[\nabla\Big(\frac{q(\phi)}{\psi(\phi)}\Big)+q(\phi)\nabla\frac{1}{\psi(\phi)}\Big]U+\frac{\boldsymbol{j}_{\text{at}}}{\psi(\phi)},\\
+S(\boldsymbol{x},t) & =U\nabla\cdot\big(D_{l}q(\phi)\nabla\frac{1}{\psi(\phi)}\big)+\boldsymbol{j}_{\text{at}}\cdot\nabla\frac{1}{\psi(\phi)},\\
+Q_{U}(\boldsymbol{x},t) & =\big[1+(1-k)U\big]\frac{1}{2}\frac{\partial\phi}{\partial t}.
+\end{aligned}
+\end{equation}
+En effet, en remplaçant les différents termes par leur expression
+dans l'équation (\ref{eq:U_reecrite}), on obtient l'équation désirée
+:
+\begin{equation}
+\psi(\phi)\frac{\partial U}{\partial t}=\nabla\cdot\big(D_{l}q(\phi)\nabla U\big)+Q_{U}.\label{eq:supersat-1}
+\end{equation}
+Cette méthode permet d'intégrer le terme devant la dérivée temporelle
+dans chaque terme de droite de l'équation. Le schéma suivant est alors
+utilisé pour l'équation (\ref{eq:U_reecrite}) :
+\begin{equation}
+g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=g_{i}(\boldsymbol{x},t)-\frac{1}{\tau_{U}}\Big[g_{i}(\boldsymbol{x},t)-g_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+w_{i}\delta t\Big[S+\frac{Q_{U}}{\psi(\phi)}\Big],
+\end{equation}
+qui correspond à un schéma classique de résolution LBM. Le taux de
+collision s'écrit :
+\begin{equation}
+\tau_{u}=\frac{D_{l}}{\delta tc_{s}^{2}}.
+\end{equation}
+La fonction d'équilibre est définie par l'expression suivante :
+\begin{equation}
+\begin{aligned}g_{i}^{\text{eq}}=\begin{cases}
+U-\frac{U}{\psi(\phi)}q(\phi)(1-w_{0}) & i=0,\\
+w_{i}q(\phi)\frac{U}{\psi(\phi)}+\frac{J_{\alpha,\text{tot}}\xi_{i\alpha}}{c_{s}^{2}} & i\neq0.
+\end{cases}\end{aligned}
+\end{equation}
+Cette fonction d'équilibre est séparée en fonction de la valeur de
+$i$ en raison du moment d'ordre 2 qui doit comprendre la fonction
+d'interpolation $q(\phi)$.
+
+Cette expression permet de satisfaire les contraintes suivantes sur
+les moments :
+\begin{itemize}
+\item Le moment d'ordre 0 donne la supersaturation :
+\begin{equation}
+M_{0}=\sum_{i}g_{i}^{\text{eq}}=U.
+\end{equation}
+\item Le moment d'ordre 1 est lié au courant anti-trapping :
+\begin{equation}
+M_{1\alpha}=\sum_{i}g_{i}^{\text{eq}}\xi_{i\alpha}=J_{\text{tot},\alpha}.
+\end{equation}
+\item Le moment d'ordre 2 restitue la supersaturation multipliée par la
+fonction d'interpolation :
+\begin{equation}
+M_{2}^{\alpha\beta}=\sum_{i}g_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}=U\frac{q(\phi)}{\psi(\phi)}c_{s}^{2}\delta_{\alpha\beta}
+\end{equation}
+\end{itemize}
+Les développements de Chapman-Enskog permettant de montrer la validité
+de ce schéma LBM pour retrouver les équations continues peuvent être
+retrouvés en \cite{Younsi2015}.
+
+\textbf{Conditions aux bords}
+
+Les conditions aux bords sont différentes pour chaque équation résolue.
+Pour l'équation d'interface, les conditions aux bords sont périodiques.
+Pour l'équation de supersaturation, on impose $\Delta=-0.55$ sur
+les bords, qui correspond à la supersaturation initiale dans tout
+le domaine.
+
+\textbf{Implémentation du modèle dans LBM\_Saclay}
+
+Durant la thèse, ce schéma LBM a été programmé dans le code LBM\_Saclay.
+En effet, les travaux de thèse de Younsi \cite{Younsi2015} avait
+permis d'implémenter ce modèle dans une version ancienne du code LBM\_Saclay,
+en Fortran. Le passage à la nouvelle version du code a nécessité un
+certain nombre de validations que nous présentons par la suite. 
+
+\subsection{Validation du modèle}
+
+Afin de valider la résolution des équations sur un cas de croissance
+cristalline, deux simulations différentes sont réalisées, correspondant
+chacune à la résolution de l'équation de température (Eq \ref{eq:temp}),
+et l'équation de supersaturation (Eq \ref{eq:supersat}). Pour rappel,
+le passage de l'équation de supersaturation à l'équation de température
+revient à imposer $\boldsymbol{j}_{\text{at}}=\boldsymbol{0}$, $q(\phi)=1$
+et $k=1$. Le paramètre $\Delta$ correspond à une surfusion dans
+le cas de l'équation de température :
+\begin{equation}
+\Delta=-\theta_{0},
+\end{equation}
+avec $\theta_{0}$ la température initiale adimensionnée, ou à une
+sursaturation dans le cas de l'équation en $U$:
+\begin{equation}
+\Delta=-U_{0},
+\end{equation}
+avec $U_{0}$ la supersaturation initiale. Les paramètres des simulations
+sont visibles en Table \ref{tab:param_crystal_growth}. La première
+colonne correspond aux paramètres utilisés pour résoudre l'équation
+de température (Eq \ref{eq:temp}), où le coefficient de diffusion
+thermique est $\kappa$. La seconde colonne correspond aux paramètres
+utilisés pour résoudre l'équation de supersaturation (Eq \ref{eq:supersat}),
+où le coefficient de diffusion chimique dans la phase liquide est
+$D_{l}$. Les valeurs de $\lambda$ et $\kappa$ (ou $D_{l}$ pour
+la seconde colonne) sont choisies de sorte à imposer $\beta_{\text{cin}}=0$. 
+
+\begin{table}[h]
+\begin{centering}
+\begin{tabular}{|c|c|c|}
+\cline{2-3} \cline{3-3} 
+\multicolumn{1}{c|}{} & Température & Supersaturation\tabularnewline
+\hline 
+$\delta t$ & 0.008 & 0.02\tabularnewline
+\hline 
+$\delta x$ & 0.4 & 0.4\tabularnewline
+\hline 
+$L_{x}\times L_{y}$ & $1250\times1250$ & $1000\times1000$\tabularnewline
+\hline 
+$W$ & 1 & 1\tabularnewline
+\hline 
+$\kappa$ / $D_{l}$ & 4 & 2\tabularnewline
+\hline 
+$\tau_{0}$ & 1 & 1\tabularnewline
+\hline 
+$\lambda$ & 6.3826 & 3.2\tabularnewline
+\hline 
+$\varepsilon_{s}$ & 0.05 & 0.03\tabularnewline
+\hline 
+$r_{ini}$ & 4 & 4\tabularnewline
+\hline 
+$\Delta$ & -0.55 & -0.55\tabularnewline
+\hline 
+$k$ & 1 & 0.15\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption[Paramètres des simulations pour la validation de l'équation de température
+et l'équation de supersaturation.]{Paramètres des simulations pour la validation de l'équation de température
+et l'équation de supersaturation. Ces paramètres sont issus de la
+littérature afin de comparer avec les résultats déjà existants. \cite{karma_2001_2}\label{tab:param_crystal_growth}}
+\end{table}
+
+\textbf{Équation de température}
+
+La validation de l'équation de température couplée à l'équation de
+champ de phase est réalisée en comparant la vitesse terminale obtenue
+dans nos simulations et dans la littérature \cite{cartalade_2016, ma_2022}
+pour les paramètres visibles dans la première colonne de la Table
+\ref{tab:param_crystal_growth}. La vitesse de la pointe de la dendrite
+est obtenue à l'aide de la position de la pointe, récupérée à l'aide
+des isovaleurs $\phi=0$ au cours du temps, visibles en Fig. \ref{fig:crystal_growth_temp}.
+Sur cette figure est visible le grain initial de rayon $r_{ini}$,
+ainsi que la croissance particulièrement importante selon les directions
+privilégiées, provenant de l'expression de la fonction d'anisotropie.
+Pour ces paramètres, la vitesse terminale est $V_{p}=0.017$ dans
+la limite interface raide \cite{karma_2001_2}. Ici, la vitesse terminale
+obtenue est $V_{p}^{LBM}=0.01645$, comme on peut le voir en Fig \ref{fig:vitesse_pointe_temp}.
+La différence entre la valeur issue de la littérature et nos résultats
+de simulation représente une erreur de 3\%. Cette erreur est similaire
+aux études précédentes \cite{cartalade_2016, ma_2022}, permettant
+de valider la résolution de l'équation de température. 
+
+\begin{figure}[H]
+\begin{centering}
+\includegraphics[height=7cm]{images/temp_k1}
+\par\end{centering}
+\caption[Isovaleurs de l'interface au cours du temps pour $k=1$ lors de la
+croissance cristalline.]{Isovaleurs $\phi=0$ de l'interface $\phi=0$ tous les $5000\delta t$.
+On observe la formation de dendrites dans les directions verticales
+et horizontales provenant de la fonction d'anisotropie.\label{fig:crystal_growth_temp}}
+\end{figure}
+
+\begin{figure}[H]
+\begin{centering}
+\includegraphics[height=7cm]{images/tip_velocity_temp}
+\par\end{centering}
+\caption[Vitesse de la pointe au cours du temps pour $k=1$ en comparaison
+à la littérature.]{Vitesse de la pointe au cours du temps pour $k=1$ en comparaison
+à la littérature \cite{karma_2001_2}.\label{fig:vitesse_pointe_temp}}
+\end{figure}
+
+\newpage
+
+\textbf{Équation de supersaturation}
+
+Une validation est également présentée pour la résolution de l'équation
+exprimée en supersaturation, pour une valeur de $k\neq1$, ici $k=0.15$.
+Les paramètres utilisés sont résumés dans la seconde colonne de la
+Table \ref{tab:param_crystal_growth}. Ces paramètres sont utilisés
+afin de comparer aux résultats de la littérature \cite{cartalade_2016,karma_2001_2}.
+À nouveau, les isovaleurs $\phi=0$ au cours du temps sont observables
+en Fig. \ref{fig:crystal_growth_supersat}. La vitesse de la pointe
+est tracée au cours du temps en Fig. \ref{fig:vitesse_pointe_supersat},
+en comparaison aux résultats de la littérature \cite{cartalade_2016,karma_2001_2}.
+L'évolution de la vitesse suit les résultats de la littérature, validant
+à nouveau la résolution de l'équation de supersaturation couplée à
+l'équation d'interface pour des valeurs de $k\neq1$.
+
+\begin{figure}[H]
+\begin{centering}
+\includegraphics[height=7cm]{images/supersat_k015_contour}
+\par\end{centering}
+\caption[Isovaleurs de l'interface au cours du temps pour $k=0.15$ lors de
+la croissance cristalline.]{Isovaleurs $\phi=0$ de l'interface $\phi=0$ tous les $5000\delta t$
+pour $k=$0.15 lors de la croissance cristalline.\label{fig:crystal_growth_supersat}}
+\end{figure}
+
+\newpage
+
+\begin{figure}[H]
+\begin{centering}
+\includegraphics[height=7cm]{images/tip_velocity_supersat}
+\par\end{centering}
+\caption[Vitesse de la pointe au cours du temps pour $k=0.15$ en comparaison
+à la littérature.]{Vitesse de la pointe au cours du temps pour $k=0.15$ en comparaison
+à la littérature \cite{karma_2001_2,cartalade_2016}. \label{fig:vitesse_pointe_supersat}}
+\end{figure}
+
+
+\section{Mise en place du modèle de variation de densité}
+
+Le modèle classique de croissance cristalline résolu par la méthode
+de Boltzmann sur réseau est désormais validé. À présent, l'objectif
+est d'ajouter à ce modèle classique la prise en compte de la variation
+de densité à l'interface entre la phase solide et liquide. Pour commencer,
+l'obtention du terme source est présenté. Par la suite, la modification
+du modèle et du schéma numérique est explicité. Pour finir, des premières
+simulations sont montrées.
+
+\subsection{Définition du terme source}
+
+La variation de densité intervient dans la conservation de la masse.
+En effet, cette dernière est conservée dans chaque phase, mais à l'interface
+un changement de phase implique un changement de densité et donc une
+variation de volume. Afin de comprendre les phénomènes en jeu dans
+un tel système, un schéma est présenté en Fig. \ref{fig:schema_var_densite}.
+À gauche est représenté un cas classique, sans prise en compte de
+la variation de densité. Dans ce cas, un volume de liquide qui se
+solidifie dans un temps $\delta t$ occupe le même volume à l'état
+solide. En revanche, si l'on considère que la phase solide est plus
+dense que la phase liquide (schéma à droite), alors la variation de
+densité lors de la solidification induit un changement de volume lors
+du passage de l'état liquide à solide. Les molécules se resserrent
+lors du passage à l'état solide, impliquant une contraction du cristal.
+Ce phénomène implique un écoulement vers le solide afin de combler
+l'espace créé par le changement de volume.
+
+\begin{figure}[h]
+\begin{centering}
+\includegraphics[bb=0bp 50bp 497bp 300bp,clip,height=6.5cm]{images/var_densite_schema}
+\par\end{centering}
+\caption[Schéma montrant l'impact de la variation de densité lors d'un changement
+de phase.]{Schéma montrant l'impact de la variation de densité lors d'un changement
+de phase. À gauche, le cas sans variation de densité $\rho_{s}=\rho_{l}$.
+Le volume de liquide qui se solidifie sur l'instant $\delta t$ occupe
+le même volume. À droite, le cas avec variation de densité $\rho_{s}>\rho_{l}$.
+Le volume de liquide qui se solidifie se densifie ce qui implique
+une contraction du solide et donc un écoulement du liquide vers le
+solide.\label{fig:schema_var_densite}}
+
+\end{figure}
+
+Dans la littérature, certaines études ont étudié l'impact de la variation
+de densité sur la croissance dendritique en supposant un écoulement
+potentiel \cite{sun_2009} ou bien en supposant que la variation provient
+d'une force dans l'équation de la conservation de la quantité de mouvement
+\cite{xing_2020, ma_2022, ma_2024}. Dans cette étude, les équations
+de Navier-Stokes sont résolues et l'origine de la variation de densité
+est déduite des équations de conservation de la masse dans chaque
+phase. En effet, si l'on considère $\dot{m}^{\prime\prime\prime}$
+le terme de production de la phase solide, les équations de la conservation
+de la masse dans chaque phase s'écrivent :
+\begin{equation}
+\begin{aligned}\frac{\partial\tilde{\rho}_{s}}{\partial t}+\nabla\cdot(\tilde{\rho}_{s}\boldsymbol{u}_{s}) & =\dot{m}^{\prime\prime\prime},\\
+\frac{\partial\tilde{\rho}_{l}}{\partial t}+\nabla\cdot(\tilde{\rho}_{l}\boldsymbol{u}_{l}) & =-\dot{m}^{\prime\prime\prime},
+\end{aligned}
+\end{equation}
+avec $\boldsymbol{u}_{l}$ et $\boldsymbol{u}_{s}$ les vitesses liquide
+et solide, et $\tilde{\rho}_{s}(\boldsymbol{x},t)=\Big(\frac{1+\phi}{2}\Big)\rho_{s}$
+et $\tilde{\rho}_{l}(\boldsymbol{x},t)=\Big(\frac{1-\phi}{2}\Big)\rho_{l}$
+les densités locales dans chaque phase, définies à partir des densités
+$\rho_{s}$ et $\rho_{l}$. Ces formulations assurent $\tilde{\rho}_{l}=\rho_{l}$
+pour $\phi=-1$ et $\tilde{\rho}_{s}=\rho_{s}$ pour $\phi=1$. En
+supposant que la vitesse est nulle dans le solide, c'est-à-dire $\boldsymbol{u}_{s}=\boldsymbol{0}$
+et en remplaçant l'expression de la densité locale dans l'équation
+de conservation de la masse dans la phase solide, on obtient l'expression
+suivante pour le terme de production :
+\begin{equation}
+\dot{m}^{\prime\prime\prime}=\frac{\rho_{s}}{2}\frac{\partial\phi}{\partial t},
+\end{equation}
+où l'on a supposé que les densités sont constantes à l'intérieur des
+phases. De plus, en sommant les deux équations de conservations de
+la masse dans chaque phase, on obtient l'équation suivante pour la
+conservation de la masse globale :
+\begin{equation}
+\nabla\cdot\Big[\big(\frac{1-\phi}{2}\big)\boldsymbol{u}_{l}\Big]=\dot{m}^{'''}\Big(\frac{1}{\rho_{s}}-\frac{1}{\rho_{l}}\Big),
+\end{equation}
+et en remplaçant l'expression du terme de production, l'équation devient
+:
+\begin{equation}
+\nabla\cdot\Bigg[\Big(\frac{1-\phi}{2}\Big)\boldsymbol{u}_{l}\Bigg]=-\frac{\beta}{2}\frac{\partial\phi}{\partial t}.\label{eq:conservation_masse}
+\end{equation}
+
+Le coefficient $\beta$ est un coefficient de contraction (si positif)
+ou de dilatation (si négatif). Il est défini dans ce travail par $\beta=\frac{\rho_{s}-\rho_{l}}{\rho_{l}}.$
+Cette expression de la conservation de la masse est utilisée dans
+la littérature pour observer le phénomène de contraction des solides
+par résolution en élément fini \cite{Heinrich2000} mais également
+dans un cas d'écoulement potentiel \cite{sun_2009}. Comme nous l'avons
+mentionné précédemment, d'autres méthodes existent dans la littérature,
+en considérant que le phénomène de variation de densité provient d'une
+force extérieure \cite{xing_2020,ma_2022,ma_2024}. Il est important
+de noter que l'équation (\ref{eq:conservation_masse}) est obtenue
+à l'aide de l'hypothèse $\boldsymbol{u}_{s}=\boldsymbol{0}$. C'est
+donc ici que se trouve la principale simplification d'un modèle liquide/solide
+par rapport à un modèle liquide/liquide.
+
+\subsection{Modification de l'équation de supersaturation}
+
+Le coefficient $\beta$ est moteur du phénomène de contraction ou
+d'expansion du cristal lié à la variation de densité. En effet, en
+plus d'écoulements induits, il est bien connu que la variation de
+densité lors de la solidification d'un liquide change également le
+volume de ce solide. Ainsi, il est nécessaire de considérer la différence
+de densité entre les phases dans l'équation en supersaturation. Cela
+revient à considérer la variable $\rho c$ dans l'équation d'advection-diffusion
+:
+\begin{equation}
+\frac{\partial\rho c}{\partial t}+\nabla\cdot\rho c\boldsymbol{u}=\nabla\cdot\rho D\nabla c.
+\end{equation}
+
+Différentes équations sont utilisées dans la littérature. Dans cette
+étude, on utilise la version de Sun et Beckerman \cite{sun_2009},
+également utilisée dans le papier de Xing \cite{xing_2020}, où le
+coefficient $\beta$ apparaît au dénominateur des trois premiers termes
+de l'équation :
+\begin{equation}
+\Bigg[\frac{1+\phi}{2}+\frac{1-\phi}{2}\frac{1}{1+\beta}\Bigg]\frac{\partial U}{\partial t}+\nabla\cdot\frac{1-\phi}{1+\beta}\boldsymbol{u}_{l}U=\frac{D_{l}}{1+\beta}\nabla^{2}U+\frac{1}{2}\frac{\partial\phi}{\partial t}.\label{eq:supersat_beta}
+\end{equation}
+
+Cette équation considère $k=1$, $\boldsymbol{j}_{\text{at}}=\boldsymbol{0}$
+et $q(\phi)=1$. En revanche, bien que $k=1$, le terme devant la
+dérivée temporelle n'est plus égal à 1, car il dépend désormais de
+$\beta$. 
+
+\subsection{Adaptation du schéma numérique\label{subsec:Adaptation-du-sch=0000E9ma}}
+
+Le schéma numérique doit être modifié afin de prendre en compte le
+coefficient $\beta$ dans l'équation de supersaturation, mais également
+le terme d'advection, ainsi que le couplage aux équations de Navier-Stokes.
+
+\newpage
+
+\textbf{Équation d'interface}
+
+Le schéma numérique pour l'équation d'interface demeure identique,
+car l'on ne considère pas l'advection de l'interface par la vitesse.
+En effet, le solide est supposé statique.
+
+\textbf{Équation de supersaturation}
+
+Le schéma numérique de l'équation de supersaturation est modifié afin
+de prendre en compte le paramètre $\beta$. Afin de simplifier le
+schéma, et pour respecter l'équation \ref{eq:supersat_beta}, on impose
+$k=1$, $q(\phi)=1$, $D_{s}=0$ et $\boldsymbol{j}_{\text{at}}=\boldsymbol{0}$.
+En raison de sa dépendance au coefficient $\beta$, la fonction devant
+la dérivée temporelle s'écrit :
+\begin{equation}
+\psi(\phi)=\frac{1+\phi}{2}+\frac{1-\phi}{2}\frac{1}{1+\beta}.
+\end{equation}
+Dans ce cas, il est également nécessaire de modifier l'équation afin
+d'utiliser un schéma classique LBM : 
+\begin{equation}
+g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=g_{i}(\boldsymbol{x},t)-\frac{1}{\tau_{U}+1/2}\Big[g_{i}(\boldsymbol{x},t)-g_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+w_{i}\delta t\Big[S(\boldsymbol{x},t)+\frac{Q_{U}(\boldsymbol{x},t)}{\psi(\phi)}\Big].
+\end{equation}
+où le taux de collision est similaire à celui défini précédemment
+:
+\begin{equation}
+\tau_{U}=\frac{D_{l}}{\delta tc_{s}^{2}}.
+\end{equation}
+Afin de respecter l'équation (\ref{eq:supersat_beta}), les grandeurs
+$\boldsymbol{J}_{\text{tot}}$, $S$ et $Q_{U}$ s'écrivent :
+\begin{equation}
+\begin{aligned}\boldsymbol{J}_{\text{tot}}(\boldsymbol{x},t) & =D_{l}\Big[2\nabla\Big(\frac{1}{\psi(\phi)}\Big)\Big]U,\\
+S(\boldsymbol{x},t) & =U\nabla\cdot\big(D_{l}\nabla\frac{1}{\psi(\phi)}\big)-\Big(\frac{1-\phi}{1+\beta}\Big)\boldsymbol{u}_{l}U\cdot\nabla\frac{1}{\psi(\phi)},\\
+Q_{U}(\boldsymbol{x},t) & =\frac{1}{2}\frac{\partial\phi}{\partial t}.
+\end{aligned}
+\end{equation}
+
+Ces termes sont similaires à ceux précédemment définis en posant $q(\phi)=1$,
+avec la nouvelle définition de $\psi(\phi)$ faisant intervenir $\beta$
+et le courant anti-trapping supposé nul. En revanche, un second terme
+est ajouté dans la définition du terme source $S(\boldsymbol{x},t)$.
+Ce dernier provient de l'ajout du terme d'advection en raison du couplage
+aux équations de Navier-Stokes. En effet, la fonction d'équilibre
+est définie par l'expression suivante :
+\begin{equation}
+\begin{aligned}g_{i}^{\text{eq}}=\begin{cases}
+U-\frac{U}{\psi(\phi)}(1-w_{0}) & i=0,\\
+w_{i}\Big[\frac{U}{\psi(\phi)}+\frac{\boldsymbol{\xi}_{i}\cdot\boldsymbol{J}_{\text{tot}}}{c_{s}^{2}}+\frac{(1-\phi)}{(1+\beta)\psi(\phi)}\frac{\boldsymbol{\xi}_{i}\cdot\boldsymbol{u}_{l}}{c_{s}^{2}}U\Big] & i\neq0.
+\end{cases}\end{aligned}
+\end{equation}
+Cette expression permet de satisfaire les contraintes suivantes sur
+les moments :
+\begin{itemize}
+\item Le moment d'ordre 0 donne la supersaturation :
+\begin{equation}
+M_{0}=\sum_{i}g_{i}^{\text{eq}}=U.
+\end{equation}
+\item Le moment d'ordre 1 est lié au courant anti-trapping et au terme d'advection
+:
+\begin{equation}
+M_{1\alpha}=\sum_{i}g_{i}^{\text{eq}}\xi_{i\alpha}=J_{\text{tot},\alpha}+\frac{1-\phi}{1+\beta}\frac{u_{l,\alpha}}{\psi(\phi)}U.
+\end{equation}
+\item Le moment d'ordre 2 restitue la supersaturation divisée par la fonction
+$\psi(\phi)$ :
+\begin{equation}
+M_{2}^{\alpha\beta}=\sum_{i}g_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}=\frac{U}{\psi(\phi)}c_{s}^{2}\delta_{\alpha\beta}.
+\end{equation}
+\end{itemize}
+Le moment d'ordre 1 se trouve à l'intérieur de la divergence une fois
+l'équation continue récupérée. Après développement, ce terme s'écrit
+:
+\begin{equation}
+\begin{aligned}\nabla\cdot\Big[\frac{1}{\psi(\phi)}\frac{1-\phi}{1+\beta}\boldsymbol{u}_{l}U\Big] & =\frac{1}{\psi(\phi)}\nabla\cdot\Big[\frac{1-\phi}{1+\beta}\boldsymbol{u}_{l}U\Big]+\Big(\frac{1-\phi}{1+\beta}\Big)\boldsymbol{u}_{l}U\cdot\nabla\frac{1}{\psi(\phi)}.\end{aligned}
+\label{eq:moment1}
+\end{equation}
+Or, le terme souhaité pour respecter l'équation de supersaturation
+est :
+\begin{equation}
+\frac{1}{\psi(\phi)}\nabla\cdot\Big[\frac{1-\phi}{1+\beta}\boldsymbol{u}_{l}U\Big].\label{eq:terme_advection}
+\end{equation}
+Le second terme de l'équation \ref{eq:moment1} est donc supprimé
+dans le terme source $S(\boldsymbol{x},t)$ afin de faire apparaître
+le terme correct (\ref{eq:terme_advection}) dans l'équation continue.
+
+\textbf{Équation de Navier-Stokes}
+
+Le schéma numérique utilisé pour les équations de Navier-Stokes est
+inspiré de la littérature, notamment par les schémas en pression adimensionnée
+et vitesse \cite{zu_2013,fakhari_2017}. L'opérateur MRT est utilisé
+pour résoudre les équations de Navier-Stokes. Le schéma est le suivant
+:
+\begin{equation}
+\boldsymbol{h}_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=\boldsymbol{h}_{i}(\boldsymbol{x},t)-\boldsymbol{M}^{-1}\boldsymbol{SM}\Big[\boldsymbol{h}_{i}(\boldsymbol{x},t)-\boldsymbol{h}_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+\delta t\boldsymbol{\mathcal{H}}_{i},
+\end{equation}
+où $\boldsymbol{h}_{i}$ est le vecteur des fonctions de distributions
+dans l'espace des $i$, $\boldsymbol{\mathcal{H}}_{i}$ est le vecteur
+du terme source (dont chaque composante est égale et se note $\mathcal{H}_{i}$),
+$\boldsymbol{M}$ est une matrice permettant de passer des fonctions
+de distributions aux moments, et $\boldsymbol{S}$ une matrice diagonale
+comprenant les taux de collisions $\tau_{i}$ pour chaque fonction
+$h_{i}$. Cette matrice est de la forme suivante en D2Q9:
+\begin{equation}
+\boldsymbol{S}=\text{diag}(1,1,1,1,1,1,1,\frac{1}{\tau_{\text{NS}}+1/2},\frac{1}{\tau_{\text{NS}}+1/2}),
+\end{equation}
+Le taux de collision $\tau_{\text{NS}}$ est le taux classique utilisé
+dans l'opérateur BGK : 
+\begin{equation}
+\tau_{\text{NS}}=\frac{\nu(\phi)}{\delta tc_{s}^{2}}.
+\end{equation}
+avec l'interpolation $\nu(\phi)$ harmonique, assurant une transition
+continue entre les viscosités des différentes phases. 
+
+Dans ce cadre, nous proposons une nouvelle formulation de la fonction
+d'équilibre :
+\begin{equation}
+h_{i}^{\text{eq}}=w_{i}\Big[\Big(\frac{1-\phi}{2}\Big)p^{\star}+\Gamma_{i}\Big]-\frac{1}{2}\delta t\mathcal{H}_{i},\label{eq:feq_NS}
+\end{equation}
+où $p^{\star}=\frac{p}{\rho c_{s}^{2}}$ est la pression adimensionnée,
+et $\Gamma_{i}$ est la fonction suivante :
+\begin{equation}
+\Gamma_{i}=\Big[\Big(\frac{1-\phi}{2}\Big)\frac{u_{\alpha}\xi_{i\alpha}}{c_{s}^{2}}+\Big(\frac{1-\phi}{2}\Big)^{2}\frac{u_{\alpha}u_{\beta}\xi_{i\alpha}\xi_{i\beta}}{2c_{s}^{4}}-\Big(\frac{1-\phi}{2}\Big)^{2}\frac{u_{\alpha}u_{\alpha}}{2c_{s}^{2}}\Big].
+\end{equation}
+Les facteurs $\big(\frac{1-\phi}{2}\big)$ permettent d'annuler la
+vitesse ainsi que la pression au sein de la phase solide. Cela revient
+à définir une vitesse $\boldsymbol{u}^{\prime}=\big(\frac{1-\phi}{2}\big)\boldsymbol{u}$
+et une pression $p^{\prime\star}=\big(\frac{1-\phi}{2}\big)p^{\star}$.
+Ce schéma est un schéma d'ordre 2 en raison du terme source dans la
+fonction d'équilibre. Ce terme source est de la forme suivante :
+\begin{equation}
+\mathcal{H}_{i}=w_{i}\Big(\frac{1}{\rho c_{s}^{2}}\xi_{i\alpha}F_{\alpha}+Q_{m}\Big).
+\end{equation}
+Le terme source $Q_{m}=-\frac{\beta}{2}\frac{\partial\phi}{\partial t}$
+correspond au terme de variation de densité à l'interface. Le terme
+$F_{\alpha}$ correspond à la composante $\alpha$ de la somme des
+forces suivantes :
+\begin{equation}
+\boldsymbol{F}=\Big(\frac{1-\phi}{2}\Big)\Big[\boldsymbol{F}_{p}+\boldsymbol{F}_{\sigma}\Big]+\boldsymbol{F}_{v}.
+\end{equation}
+La force $\boldsymbol{F}_{\sigma}=\mu_{\phi}\nabla\phi$ correspond
+à la force capillaire précédemment définie. Les forces $\boldsymbol{F}_{p}=-\frac{p}{\rho}\nabla\rho$
+et $\boldsymbol{F}_{\sigma}$ sont multipliées par $\big(\frac{1-\phi}{2}\big)$
+afin d'annuler leur valeur dans la phase solide. La force de pression
+$\boldsymbol{F}_{p}$ permet d'ajuster le gradient de pression. La
+force $\boldsymbol{F}_{v}=\nu[\nabla\boldsymbol{u}^{\prime}+\nabla\boldsymbol{u}^{\prime T}]\cdot\nabla\rho$,
+avec $\boldsymbol{u}^{\prime}=\big(\frac{1-\phi}{2}\big)\boldsymbol{u}$
+est présente afin d'intégrer la masse volumique $\rho$ à l'intérieur
+du gradient du tenseur des contraintes. Les détails permettant de
+comprendre l'origine de ces deux forces $\boldsymbol{F}_{p}$ et $\boldsymbol{F}_{v}$
+sont explicités en annexe \ref{chap:D=0000E9veloppement-de-Chapman-Enskog}.
+Le calcul de la force $\boldsymbol{F}_{v}$ est explicité en \cite{fakhari_2017}.
+Le calcul de la force de pression utilise les différences centrées
+finies pour le calcul du gradient de masse volumique $\nabla\rho$,
+dépendant du gradient du champ de phase $\nabla\phi$. Il est important
+de noter que la gravité n'est pas prise en compte dans ce modèle.
+En effet, la sédimentation du cristal mène à une déformation du solide,
+ce qui n'est pas cohérent avec la réalité \cite{Younsi2015}. Il est
+cependant possible de contrer ce phénomène en adaptant la position
+du cristal et sa vitesse à partir du principe fondamentale de la dynamique
+\cite{Sakane_2019}.
+
+La fonction d'équilibre définie en (\ref{eq:feq_NS}) permet de respecter
+le contraintes sur les moments.
+\begin{itemize}
+\item Le moment d'ordre 0 donne directement la pression corrigée par le
+terme source $Q_{m}$ du schéma d'ordre 2 :
+\begin{equation}
+\sum_{i}h_{i}^{\text{eq}}=\Big(\frac{1-\phi}{2}\Big)\rho c_{s}^{2}\Big(p^{\star}-\frac{\delta t}{2}Q_{m}\Big).
+\end{equation}
+\item Le moment d'ordre 1 est lié à la vitesse, corrigée par les forces
+extérieures :
+\begin{equation}
+\sum_{i}\xi_{i\alpha}h_{i}^{\text{eq}}=\Big(\frac{1-\phi}{2}\Big)u_{\alpha}-\frac{\delta t}{2}\frac{F_{\alpha}}{\rho}.
+\end{equation}
+\item Le moment d'ordre 2 restitue le terme de pression ainsi que le terme
+non linéaire en vitesse :
+\begin{equation}
+\sum_{i}\xi_{i\alpha}\xi_{i\beta}h_{i}^{\text{eq}}=\Big(\frac{1-\phi}{2}\Big)\Big[p^{\star}c_{s}^{2}\delta_{\alpha\beta}+\Big(\frac{1-\phi}{2}\Big)u_{\alpha}u_{\beta}\Big].
+\end{equation}
+\end{itemize}
+\textbf{Conditions aux bords}
+
+Pour les équations d'interface et de supersaturation, les conditions
+restent similaires. Pour les équations de Navier-Stokes, on impose
+$p=0$ sur les parois, permettant de conserver un système ouvert alimenté
+en fluide malgré la variation de densité, et donc de volume.
+
+\subsection{Simulation pour différentes valeurs de $\beta$}
+
+Les paramètres de simulations sont similaires à ceux utilisés pour
+l'équation de température (Table \ref{tab:param_crystal_growth}).
+Le paramètre $\beta$ prend les différentes valeurs $\beta=[-0.2,-0.1,0,0.1,0.2]$.
+Les simulations sont également réalisées pour deux valeurs du coefficient
+d'anisotropie, $\varepsilon_{s}=0.05$ et $\varepsilon_{s}=0.03$.
+Les résultats de simulation pour une même itération (28000$\delta t$)
+sont visibles en Fig. \ref{fig:champs_diff_beta} pour $\varepsilon_{s}=0.05$.
+Pour chaque valeur de $\beta$, quatre champs sont montrés. En haut
+à gauche est représentée la variable champ de phase $\phi$, égale
+à 1 dans le solide et --1 dans le liquide. En haut à droite est représentée
+la supersaturation. En bas à droite est représentée la norme de la
+vitesse $\boldsymbol{u}$, égale à 0 dans le solide et plus importante
+au niveau des pointes de la dendrite. Finalement, en bas à droite
+est représentée la pression, également nulle à l'intérieur du solide. 
+
+Ces différents champs permettent plusieurs observations. Premièrement,
+la croissance est d'autant plus rapide que $\beta$ est petit. En
+effet, une valeur négative de $\beta$ signifie que le liquide est
+plus dense que le solide, et donc que le volume initial de liquide
+est plus petit que le volume final de solide, entraînant une expansion
+du solide. C'est par exemple le cas de l'eau. En revanche, une valeur
+positive de $\beta$ signifie une phase solide plus dense que le liquide,
+ce qui entraîne un rapprochement des molécules solides, et donc une
+contraction. Ce cas est par exemple représentatif des verres, ou encore
+des métaux. De plus, sur les champs de vitesse sont également tracés
+les vecteurs vitesse. Pour les valeurs négatives de $\beta$, l'écoulement
+induit est vers l'extérieur du solide, étant donné que ce dernier
+pousse le liquide. En revanche, pour des $\beta>0$, la contraction
+du solide nécessite l'alimentation en liquide au niveau de l'interface,
+ce qui implique un écoulement vers le solide. 
+
+Enfin, l'analyse du champ de pression permet d'observer un pic ($\beta<0$)
+ou un creux ($\beta>0$) de pression au niveau de l'interface. Ce
+dernier point sera discuté plus en détail par la suite. 
+
+\begin{figure}
+\begin{centering}
+\includegraphics[bb=120bp 0bp 350bp 272bp,clip,width=8cm]{images/beta01}\includegraphics[bb=120bp 0bp 350bp 272bp,clip,width=8cm]{images/beta02}
+\par\end{centering}
+\begin{centering}
+\includegraphics[bb=120bp 0bp 350bp 272bp,clip,width=8cm]{images/beta_moins01}\includegraphics[bb=120bp 0bp 350bp 272bp,clip,width=8cm]{images/beta_moins02}
+\par\end{centering}
+\caption[Champs pour différentes valeurs de $\beta$ à 28000$\delta t$.]{Champs pour différentes valeurs de $\beta$ à 28000$\delta t$ pour
+$\varepsilon_{s}=0.05$. Pour chaque simulation, le domaine est séparé
+en quatre pour représenter quatre champs différents. En haut à gauche,
+la variable d'interface $\phi$, en haut à droite la supersaturation
+$U$, en bas à gauche la vitesse $\boldsymbol{u}$ et en bas à droite
+la pression $p$. La vitesse est bien nulle au sein de la phase solide,
+de même pour la pression. La vitesse est dirigée vers le solide lorsque
+$\beta>0$ et vers le liquide lorsque $\beta<0$. Les valeurs \textbf{$\beta>0$
+}montrent une contraction du solide, tandis que les valeurs $\beta<0$
+montrent une dilatation. \label{fig:champs_diff_beta}}
+
+\end{figure}
+
+La différence de volume, ainsi que les champs de vitesse sont également
+visibles en Fig. \ref{fig:ecoulement_beta} pour les différentes valeurs
+de $\beta$ et pour les deux valeurs d'anisotropie $\varepsilon_{s}=0.05$
+(à gauche) et $\varepsilon_{s}=0.03$ (à droite). Pour les deux valeurs
+de $\varepsilon_{s}$, les mêmes comportements sont observables. Les
+valeurs de $\beta>0$ entraînent la contraction du solide et un écoulement
+vers ce dernier, tandis que les valeurs $\beta<0$ entraînent l'expansion
+du solide et un écoulement vers l'extérieur. Il est également intéressant
+de noter que le cas $\varepsilon_{s}=0.03$ montre une croissance
+plus lente, et une anisotropie moins marquée selon les directions
+$x$ et $y$.
+
+\begin{figure}
+\begin{centering}
+\includegraphics[bb=120bp 20bp 350bp 250bp,clip,height=8cm]{images/crystal_beta_diff_temp}\includegraphics[bb=120bp 20bp 350bp 250bp,clip,height=8cm]{images/eps003}
+\par\end{centering}
+\caption[Champ $\phi$ pour les différentes valeurs de $\beta$ et pour deux
+valeurs de $\varepsilon_{s}$.]{Champ $\phi$ pour les différentes valeurs de $\beta$ et pour deux
+valeurs de $\varepsilon_{s}$. À gauche, $\varepsilon_{s}=0.05$.
+À droite, $\varepsilon_{s}=0.03$. La croissance est plus lente et
+moins localisée selon les directions privilégiées pour des valeurs
+plus faible de $\varepsilon_{s}$.\label{fig:ecoulement_beta}}
+\end{figure}
+
+\newpage
+
+\textbf{Critère de stabilité}
+
+Afin de comparer plus quantitativement la forme des dendrites créées,
+il est intéressant d'étudier le critère de sélection de la dendrite.
+Ce dernier correspond à la solution unique de courbe de pointe et
+de vitesse assurant la stabilité du solide. Il dépend du rayon de
+la pointe $r_{\text{tip}}$, du coefficient de diffusion $D_{l}$
+(ou capacité thermique $\kappa$), de la longueur capillaire $d_{0}$
+et de la vitesse de pointe $V_{p}$ :
+\begin{equation}
+\sigma^{\star}=\frac{2d_{0}D_{l}}{r_{\text{tip}}^{2}V_{p}}=\frac{d_{0}}{r_{\text{tip}}\text{Pe}},
+\end{equation}
+où l'on a défini le nombre de Peclet pour la croissance cristalline
+:
+\begin{equation}
+\text{Pe}=\frac{V_{p}r_{\text{tip}}}{2D_{l}}.
+\end{equation}
+
+Dans la littérature, un critère de sélection prenant en compte la
+variation de densité est également défini \cite{Emmerich2003}:
+\begin{equation}
+\sigma^{\star}(\beta)=\frac{\sigma^{\star}}{1+\beta}.
+\end{equation}
+
+La modification du critère de stabilité permet d'observer une faible
+dépendance de ce critère à la variation de densité, c'est-à-dire $\sigma^{\star}(\beta)$
+est une constante, égale au critère de stabilité pour $\beta=0$,
+notée $\sigma_{0}^{\star}$, comme cela a été montré dans la littérature
+\cite{xing_2020,sun_2009}. Afin de calculer cette valeur, il est
+nécessaire d'avoir la valeur de la vitesse de pointe $V_{p}$ et du
+rayon de la pointe $r_{\text{tip}}$.
+
+La vitesse de pointe au cours du temps pour les différentes valeurs
+de $\beta$ est visible en Fig. \ref{fig:vp_005}. À gauche est tracée
+la vitesse de la pointe au cours du temps pour $\varepsilon_{s}=0.05$,
+et à droite pour $\varepsilon_{s}=0.03$. On observe une accélération
+de la vitesse avec la diminution du paramètre $\beta$, notamment
+par rapport au cas $\beta=0$, témoignant à nouveau des phénomènes
+d'expansion et de contraction du solide. Les vitesses terminales pour
+les différents cas sont tracées en Fig \ref{fig:Vitesse-terminale_beta}.
+Ces valeurs sont utilisées pour calculer le critère de sélection $\sigma^{\star}$.
+
+\begin{figure}
+\begin{centering}
+\includegraphics[height=7cm]{images/velocity_tip_005}\includegraphics[height=7cm]{images/velocity_tip_003}
+\par\end{centering}
+\caption[Vitesse de la pointe au cours du temps pour différentes valeurs de
+$\beta$.]{Vitesse de la pointe au cours du temps pour différentes valeurs de
+$\beta$. À gauche : $\varepsilon_{s}=0.05$\@. À droite : $\varepsilon_{s}=0.03$.
+Dans les deux cas, plus la valeur de $\beta$ est importante, plus
+la vitesse de croissance du cristal est faible, témoignant d'un phénomène
+de contraction du solide. À l'inverse, les valeurs faibles de $\beta$
+entraînent une accélération de la croissance et donc une expansion
+du solide.\label{fig:vp_005}}
+\end{figure}
+
+\begin{figure}
+\begin{centering}
+\includegraphics[height=8cm]{images/velocity_beta}
+\par\end{centering}
+\caption[Vitesse terminale de la pointe de la dendrite en fonction de $\beta$.]{Vitesse terminale de la pointe de la dendrite en fonction de $\beta$
+pour deux valeurs de $\varepsilon_{s}$. En bleu, $\varepsilon_{s}=0.05$
+et en rouge, $\varepsilon_{s}=0.03$.\label{fig:Vitesse-terminale_beta}}
+
+\end{figure}
+
+Le profil de la dendrite à 28000$\delta t$ pour chaque valeur de
+$\beta$ et pour $\varepsilon_{s}=0.05$, ainsi qu'un zoom sur la
+forme de la dendrite pour chaque valeur est représenté en Fig. \ref{fig:profil_005}.
+En raison de difficulté d'approximer le rayon de la pointe, ce dernier
+dépendant grandement de la discrétisation, mais également de l'interpolation
+entre les points, cette étude utilise les valeurs de la littérature,
+à savoir $r_{\text{tip}}=0.94$ pour $\varepsilon_{s}=0.05$ et $r_{\text{tip}}=2.26$
+pour $\varepsilon_{s}=0.03$ (supposé indépendant de $\beta$), obtenu
+pour des paramètres identiques \cite{xing_2020}. 
+
+\begin{figure}
+\begin{centering}
+\includegraphics[height=7cm]{images/profil_phi_diff_beta}\includegraphics[height=7cm]{images/zoom_beta_diff}
+\par\end{centering}
+\caption[Isovaleurs $\phi=0$ pour différentes valeurs de $\beta$.]{Isovaleurs $\phi=0$ pour différentes valeurs de $\beta$ pour $\varepsilon_{s}=0.05$.
+À gauche, profil global. À droite, un zoom sur les pointes de la dendrite
+superposée pour chaque valeur de $\beta$.\label{fig:profil_005}}
+\end{figure}
+
+Finalement, les valeurs du critère de stabilité classique $\sigma^{\star}$
+(en trait plein) et modifié $\sigma^{\star}(\beta)$ (en trait hachuré)
+pour $\varepsilon_{s}=0.05$ (à gauche) et $\varepsilon_{s}=0.03$
+(à droite) sont tracées en Fig. \ref{fig:sigma_star}. Les valeurs
+classiques varient fortement en fonction du paramètre $\beta$. En
+revanche, le critère prenant en compte la variation de densité $\sigma^{\star}(\beta)$
+tend à se resserrer autour de la valeur pour $\beta=0$, c'est-à-dire
+$\sigma_{0}^{\star}$. Afin de quantifier les écarts entre ces valeurs,
+les erreurs relatives suivantes sont définies :
+\begin{equation}
+\begin{aligned}\Delta\sigma^{\star} & =\frac{|\sigma^{\star}-\sigma_{0}^{\star}|}{\sigma_{0}^{\star}},\\
+\Delta\sigma^{\star}(\beta) & =\frac{|\sigma^{\star}(\beta)-\sigma_{0}^{\star}|}{\sigma_{0}^{\star}}.
+\end{aligned}
+\end{equation}
+
+\begin{figure}
+\begin{centering}
+\includegraphics[height=7cm]{images/sigma_005}\includegraphics[height=7cm]{images/sigma_003}
+\par\end{centering}
+\caption[Critère de sélection classique $\sigma^{\star}$ et modifié $\sigma^{\star}(\beta)$
+en fonction de $\beta$ pour deux valeurs de $\varepsilon_{s}$ différentes.]{Critère de sélection classique $\sigma^{\star}$ (en trait continu)
+et modifié $\sigma^{\star}(\beta)$ (en trait hachuré) en fonction
+de $\beta$ pour deux valeurs de $\varepsilon_{s}$ différentes. À
+gauche : $\varepsilon_{s}=0.05$ . À droite : $\varepsilon_{s}=0.03$.
+Le critère modifié permet de se rapprocher d'un critère de sélection
+constant en fonction de $\beta$.\label{fig:sigma_star}}
+\end{figure}
+
+Ces écarts sont notés en Table \ref{tab:ecart_sigma_star}. La modification
+du critère de stabilité permettant de prendre en compte la variation
+de densité tend à faire diminuer l'écart assez considérablement, ce
+dernier passant de plus de 20$\%$ en moyenne à environ 7$\%$ d'écart.
+Ces écarts ne permettent pas de conclure sur l'indépendance du critère
+de stabilité $\sigma^{\star}(\beta)$ à la variation de densité mais
+montrent que la prise en compte du coefficient $\beta$ permet de
+se rapprocher de la valeur sans variation de densité $\sigma_{0}^{\star}$.
+Il est important de noter que peu de résultats existent sur ce sujet.
+En revanche, les travaux présentés ici sont cohérents avec la littérature
+existante, bien que les méthodes de résolution numérique ou encore
+les modèles physiques utilisés soient différents.
+
+\begin{table}
+\begin{centering}
+\begin{tabular}{cc|c|c|c|c|c|}
+\cline{3-7} \cline{4-7} \cline{5-7} \cline{6-7} \cline{7-7} 
+ &  & $\beta$ & -0.2 & -0.1 & 0.1 & 0.2\tabularnewline
+\cline{3-7} \cline{4-7} \cline{5-7} \cline{6-7} \cline{7-7} 
+$\varepsilon_{s}=0.05$ &  & $\Delta\sigma^{\star}$ ($\%$) & 25 & 14 & 17 & 35\tabularnewline
+\cline{3-7} \cline{4-7} \cline{5-7} \cline{6-7} \cline{7-7} 
+ &  & $\Delta\sigma^{\star}(\beta)$ ($\%$) & 7 & 5 & 6 & 13\tabularnewline
+\cline{3-7} \cline{4-7} \cline{5-7} \cline{6-7} \cline{7-7} 
+$\varepsilon_{s}=0.03$ &  & $\Delta\sigma^{\star}$ ($\%$) & 27 & 15 & 16 & 31\tabularnewline
+\cline{3-7} \cline{4-7} \cline{5-7} \cline{6-7} \cline{7-7} 
+ &  & $\Delta\sigma^{\star}(\beta)$ ($\%$) & 10 & 5 & 5 & 9\tabularnewline
+\cline{3-7} \cline{4-7} \cline{5-7} \cline{6-7} \cline{7-7} 
+\end{tabular}
+\par\end{centering}
+\caption[Écart entre les critères de sélection et la solution sans variation
+de densité.]{Écart entre les critères de sélection et la solution sans variation
+de densité, c'est à dire $\sigma_{0}^{\star}$, pour les deux valeurs
+de $\varepsilon_{s}$ différentes. La prise en compte du paramètre
+$\beta$ dans l'expression du critère de sélection diminue considérablement
+l'écart, et donc la dépendance de ce critère à $\beta$.\label{tab:ecart_sigma_star}}
+
+\end{table}
+
+\textbf{Pics de pression}
+
+Nous allons désormais discuter des pics des pressions observables
+en Fig. \ref{fig:champs_diff_beta}. Un exemple du champ de pression
+est tracé en Fig. \ref{fig:p(phi)}, pour $\varepsilon_{s}=0.03$
+et $\beta=-0.2$. Ce profil $p(x)$ correspond au champ de pression
+sur la ligne $y=0$ de la simulation. Les deux pics observés correspondent
+chacun au passage entre la phase solide et liquide de chaque côté
+du cristal. Entre ces pics, la pression est nulle, ce qui correspond
+à la phase solide où la pression est annulée par le polynôme d'interpolation.
+En noir est tracée la valeur de la variable à champ de phase $\phi$,
+permettant d'estimer la position du pic de pression comme étant à
+l'intérieur de l'interface.
+
+\begin{figure}
+\begin{centering}
+\includegraphics[height=7cm]{images/pressure_phi_eps003_moins02}
+\par\end{centering}
+\caption[Allure du champ de pression selon $x$, pour $\varepsilon_{s}=0.03$
+et $\beta=-0.2$.]{Allure du champ de pression (en vert) selon $x$, pour $\varepsilon_{s}=0.03$
+et $\beta=0.05$. En noir est tracé la valeur de $\phi$, montrant
+la position de l'interface par rapport au pic de pression. Le pic
+est localisé au niveau de l'interface.\label{fig:p(phi)}}
+
+\end{figure}
+
+La valeur du pic (ou du creux) varie en fonction de la valeur de $\beta$.
+C'est ce que l'on observe en Fig. \ref{fig:p(beta)}. Sur cette Figure,
+on retrouve à gauche les pics de pressions pour chaque valeur de $\beta$
+pour $\varepsilon_{s}=0.05$ et à droite pour $\varepsilon_{s}=0.03$.
+L'intensité de la variation de pression augmente avec la variation
+de densité, c'est-à-dire que sa magnitude est d'autant plus important
+lorsque $\beta$ s'écarte de 0. De plus, les variations sont plus
+faibles dans les simulations avec $\varepsilon_{s}=0.03$, montrant
+que ces pics ou creux dépendent éventuellement de la vitesse de croissance
+de la dendrite.
+
+\begin{figure}
+\begin{centering}
+\includegraphics[height=7cm]{images/pressure_005}\includegraphics[height=7cm]{images/pressure_003}
+\par\end{centering}
+\caption[Pression aux interfaces pour différentes valeurs de $\beta$.]{Pression aux interfaces pour différentes valeurs de $\beta$. À gauche
+: $\varepsilon_{s}=0.05$. À droite, $\varepsilon_{s}=0.03$. Dans
+les deux cas, les valeurs positives de $\beta$ entraînent un creux
+de pression, dont la magnitude augmente avec $\beta$. À l'inverse,
+les valeurs négatives de $\beta$ entraînent un pic de pression, dont
+la magnitude augmente également avec la valeur de $\beta$.\label{fig:p(beta)}}
+\end{figure}
+
+Le pic de pression est une question en cours. Ce pic ne provient pas
+du fait que l'on annule la pression et la vitesse dans le solide.
+En effet, des essais ont été réalisés en résolvant la pression et
+la vitesse au sein de la phase solide. Cependant, cette méthode (qui
+consiste à enlever le polynôme d'interpolation dans la fonction d'équilibre
+et dans les forces), a l'inconvénient de créer des courants parasites
+dans la phase solide. La pression quant à elle, présente une valeur
+différente de zéro dans la phase solide, mais implique toujours un
+creux ou un pic à l'interface. Plusieurs hypothèses pouvant expliquer
+son apparition peuvent être exprimées. La première est une instabilité
+numérique provoquée par l'ajout du terme source $Q_{m}$ dans le schéma
+numérique. Un développement de Chapman-Enskog permettrait d'étudier
+d'éventuels termes d'erreurs qui pourraient apparaître dans les équations
+continues. Une autre hypothèse est liée au comportement de l'interface.
+En effet, pour des valeurs positives de $\beta$, c'est-à-dire une
+densité plus importante dans le solide que dans le liquide, le solide
+se contracte, entraînant une expansion de l'interface, et donc un
+creux de pression. À l'inverse, des valeurs négatives de $\beta$
+entraînent une expansion du solide, qui pousse sur le liquide, entraînant
+localement une contraction au niveau de l'interface, et donc un pic
+de pression. Enfin, la dernière hypothèse que nous formulons est liée
+aux équations du système, notamment l'équation de supersaturation
+prenant en compte le coefficient $\beta$ (Eq \ref{eq:supersat_beta}).
+Cette équation est obtenue en utilisant les mêmes hypothèses que dans
+le système à une seule variable d'état, notamment l'hypothèse $k=c_{s}/c_{l}$.
+Lors de l'ajout d'une seconde variable d'état, à savoir la densité,
+ces hypothèses ne sont plus nécessairement valables et une équation
+supplémentaire doit être considérée pour la seconde variable d'état.
+Ces différentes hypothèses sont cependant à étudier, afin de déterminer
+l'origine de ces variations de pression et en déterminer la validité.
+
+\section{Conclusion du chapitre}
+
+Pour conclure, ce chapitre a permis de mettre en place une méthode
+permettant de prendre en compte le phénomène de variation de densité
+dans un cas de solidification d'un cristal. L'équation de supersaturation
+est reprise de la littérature. Le modèle est couplé aux équations
+de Navier-Stokes afin d'observer les écoulements induits lors d'un
+tel phénomène. La variation de densité est prise en compte à la fois
+dans l'équation de supersaturation et dans l'équation de la conservation
+de la masse. Dans la littérature, d'autres méthodes sont utilisées.
+Pour certaines, la variation de densité est considérée comme une force
+extérieure. Pour d'autres, l'écoulement est imposé comme un écoulement
+potentiel. Ici, le modèle est relativement complet, car la variation
+de densité découle des équations de conservation de la masse et l'écoulement
+est obtenu à travers la résolution des équations de Navier-Stokes.
+Le comportement observé correspond à ce qui est attendu physiquement,
+c'est-à-dire une contraction ou une expansion du solide en fonction
+de la phase la plus dense, et des écoulements vers l'intérieur ou
+l'extérieur du solide. 
+
+En revanche, les pics de pression observés restent une question en
+cours. Leur origine n'est pour l'instant pas déterminée. Un développement
+de Chapman-Enskog prenant en compte le terme de variation de densité
+de la conservation de la masse pourrait permettre de mettre en évidence
+des termes d'erreurs pouvant expliquer des instabilités numériques
+à l'interface. La vérification de la validité des équations lors de
+la prise en compte de la densité pourrait également permettre de déterminer
+les hypothèses de validité du système étudié.
+
+De plus, la gravité n'est pour l'instant pas prise en compte dans
+le modèle. En effet, observer la sédimentation d'un solide défini
+uniquement par une vitesse nulle comme c'est le cas ici entraîne une
+déformation du cristal, ce qui n'est pas cohérent avec la réalité.
+Une autre manière de définir un solide est d'imposer une viscosité
+infinie, cependant cette méthode entraîne de grandes difficultés numériques.
+Afin de contrer cette déformation, il est possible d'appliquer une
+vitesse constante dans tous les points de la phase solide, déterminée
+par le principe fondamentale de la dynamique, comme cela est réalisé
+dans la littérature \cite{Sakane_2019}. 
+
+Enfin, appliquer ce modèle aux verres nucléaires nécessite une amélioration
+du modèle mathématique, étant donné que l'hypothèse d'une vitesse
+nulle dans une des phases ne tient pas. Or, c'est cette hypothèse
+qui permet de définir l'expression du terme de variation de densité
+dans les équations de Navier-Stokes. 
+\end{document}

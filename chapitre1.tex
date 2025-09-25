@@ -1,0 +1,1686 @@
+%% LyX 2.3.4.2 created this file.  For more info, see http://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[french,12pt,a4paper,noindentafter,openright,twoside]{report}
+\usepackage[T1]{fontenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[authoryear]{natbib}
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+%% Because html converters don't know tabularnewline
+\providecommand{\tabularnewline}{\\}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+
+\usepackage{csquotes}
+
+
+
+\usepackage{calc}
+\usepackage{xfp}
+\newlength{\myTextHeight}
+\setlength{\myTextHeight}{\paperheight*\real{0.7}}
+
+\newlength{\myTextWidth}
+\setlength{\myTextWidth}{\myTextHeight*\ratio{\paperwidth}{\paperheight}}
+
+\newlength{\myVmargin}
+
+\setlength{\myVmargin}{\paperheight-\myTextHeight}
+
+\newlength{\myHmargin}
+
+\setlength{\myHmargin}{\paperwidth-\myTextWidth}
+
+
+
+\newlength{\myTopmargin}
+\newlength{\myBotmargin}
+\setlength{\myTopmargin}{\myVmargin*\real{0.5}}
+\setlength{\myBotmargin}{\myVmargin*\real{0.5}}
+
+\newlength{\myOuterMargin}
+\newlength{\myInnerMargin}
+
+\setlength{\myOuterMargin}{\myHmargin*\real{0.4}}
+\setlength{\myInnerMargin}{\myHmargin*\real{0.6}}
+
+\usepackage[]{geometry}
+\geometry{verbose,top=\myTopmargin,bottom=\myBotmargin,outer=2.2cm,inner=2.8cm, marginparsep=0.1cm, marginparwidth=1.9cm, headheight=28pt}
+\savegeometry{default}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%% calc char count per line
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\edef\charcount{\fpeval{\myTextWidth/1ex}} % line length divided by char length for total chars
+\edef\spaces{\fpeval{(\charcount+1)/(4.8+1)}} % calc spaces between words using average word length (4.8 in french)
+\edef\wordchars{\fpeval{\charcount-\spaces}} % average letters per line. should not be higher than 80
+
+
+\newenvironment{dummyenv}[0]{}{}
+\newcommand{\dummycmd}[1]{} 
+\input{UPSthesis_preamble.tex}
+
+
+
+
+\AfterPackage{refstyle}{%
+\IfPackageLoadedTF{refstyle}{%
+\newref{sec}{name = \RSsectxt}%
+}{}
+}
+
+\AfterPackage{babel}{%
+\usepackage{listings}
+\lstset{frameround=fttt,language=C++,numbers=left,breaklines=true}
+\usepackage[font=small]{caption}
+
+\captionsetup{width=.9\textwidth}
+}
+
+\usepackage{changepage}
+\newlength{\offsetpage}
+\setlength{\offsetpage}{1.25in}
+\newenvironment{widepage}{%
+\begin{adjustwidth}{-\offsetpage}{-\offsetpage}%
+\addtolength{\textwidth}{2\offsetpage}%
+\begin{center}%
+}%
+{%
+\end{center}%
+\end{adjustwidth}%
+}
+
+\makeatother
+
+\usepackage{babel}
+\makeatletter
+\addto\extrasfrench{%
+   \providecommand{\og}{\leavevmode\flqq~}%
+   \providecommand{\fg}{\ifdim\lastskip>\z@\unskip\fi~\frqq}%
+}
+
+\makeatother
+\begin{document}
+
+\chapter{Mise en place d'un modèle adapté à des verres simplifiés\label{chap:chapitre1}}
+
+L'objectif de cette partie est d'abord de rappeler le modèle existant
+dans la littérature permettant de représenter des systèmes à trois
+composants. Ce modèle est un modèle à champ de phase issu de considérations
+thermodynamiques, et par son développement, adapté aux verres nucléaires.
+La suite de ce chapitre présente les tests de ce modèle sur différents
+cas analytiques issus de la littérature, permettant de valider la
+résolution des différentes équations du système de manière indépendante.
+Dans les travaux antérieurs, ce modèle avait été testé sur des systèmes
+avec une thermodynamique arbitraire particulièrement simple. La fin
+de ce chapitre présente la méthode mise en place pour utiliser les
+données thermodynamiques du verre réel SiO$_{2}$-Na$_{2}$O-MoO$_{3}$
+dans ce modèle en introduisant un paramètre numérique permettant d'améliorer
+la stabilité de la méthode de Boltzmann sur réseau. Une étude sur
+l'impact de ce paramètre sur la résolution des équations de composition
+est menée, permettant d'assurer la validité du modèle complet couplé
+aux données thermodynamiques réelles.
+
+\section{Rappels bibliographiques}
+
+\subsection{Rappels sur le modèle physique}
+
+Pour rappel, on souhaite représenter un verre ternaire, qui est un
+modèle simplifié d'un verre nucléaire complexe. Les trois composants
+permettent de considérer un mélange de verre et de déchets nucléaires.
+Les deux composants choisis pour représenter le verre sont : le dioxyde
+de silicium SiO$_{2}$ et l'oxyde de sodium Na$_{2}$O, qui sont les
+éléments majoritaires dans le verre de confinement actuellement utilisé.
+Pour les déchets, l'oxyde considéré est celui responsable de la séparation
+de phase liquide-liquide : l'oxyde de molybdène MoO$_{3}$. Ces composants
+seront notés respectivement par les indices $A$, $B$ et $C$. 
+
+Cette étude s'appuie sur le modèle développé par Werner Verdier \cite{verdier_2022}, \cite{Verdier_2024},
+inspiré par le modèle à grand potentiel \cite{plapp}, dont les principes
+fondamentaux seront explicités dans ce chapitre. 
+
+Les grandeurs étudiées sont les compositions $c_{A}(\boldsymbol{x},t)$,
+$c_{B}(\boldsymbol{x},t)$ et $c_{C}(\boldsymbol{x},t)$, champs définis
+en tout point de l'espace au cours du temps. En faisant l'hypothèse
+que le nombre de molécules de chaque espèce reste constant, et sans
+considérer les éventuelles transformations chimiques inter-molécules,
+la contrainte suivante sur les champs de composition est considérée
+:
+\begin{equation}
+\begin{aligned}c_{A}(\boldsymbol{x},t)+c_{B}(\boldsymbol{x},t)+c_{C}(\boldsymbol{x},t)=1 &  & \forall(\boldsymbol{x},t)\end{aligned}
+.
+\end{equation}
+Cette contrainte de conservation des espèces permet de réduire le
+nombre de variables indépendantes. En effet, connaissant deux des
+trois concentrations, la troisième peut être déduite, ce qui autorise
+à ne considérer que les champs $c_{A}$ et $c_{B}$ pour décrire le
+système. Par conséquent, le nombre d’équations d’évolution de la composition
+est réduit à deux.
+
+Dans ce cadre, on peut définir la densité d’énergie libre de Helmholtz
+pour un système homogène sous la forme $f(c_{A},c_{B})$. On suppose
+que les volumes molaires $V_{m}$ de chaque espèce sont constants,
+impliquant que le volume atomique $V_{a}=V_{m}/N_{a}$ où $N_{a}$
+est le nombre d’Avogadro, lui aussi constant et indépendant de la
+composition. Cette hypothèse permet une simplification importante,
+notamment pour la définition des potentiels chimiques de diffusion,
+qui introduit les énergies libres du système.
+
+Les énergies libres associées à chaque phase, notées $f_{\pi}(\boldsymbol{c})$
+avec $\pi=0,\ 1$, sont des fonctions du vecteur de composition $\boldsymbol{c}=(c_{A},c_{B})^{T}$.
+À partir de cette énergie libre, on définit le potentiel chimique,
+variable conjuguée à la composition. Ce potentiel, noté $\boldsymbol{\mu}=(\mu_{A},\mu_{B})^{T}$,
+est homogène à l’équilibre thermodynamique et satisfait la condition
+d’égalité suivante à l’équilibre :
+\begin{equation}
+\begin{aligned}\mu_{\text{\ensuremath{\alpha}}}^{\text{eq}}=V_{a}\frac{\partial f_{0}}{\partial c_{\alpha}}\Bigg|_{c_{0,\alpha}^{\text{ }\text{eq}}}=V_{a}\frac{\partial f_{1}}{\partial c_{\alpha}}\Bigg|_{c_{1,\alpha}^{\text{eq}}} &  & \alpha=A,B\end{aligned}
+.\label{eq:mu_derivee_f}
+\end{equation}
+Le facteur $V_{a}$ est présent afin que les potentiels chimiques
+soient de la dimension d'une énergie, comme c'est généralement le
+cas en physique statistique. Ces potentiels sont au cœur de la dynamique
+de séparation de phase dans le modèle utilisé. Ces expressions proviennent
+de la construction du plan tangent commun, généralisation de la construction
+de la tangente commune dans les systèmes binaires.
+
+Le double puits d’énergie libre, en fonction de la composition, présenté
+précédemment dans le cas binaire se généralise, dans un système ternaire,
+en une surface plus complexe pouvant prendre la forme de paraboloïdes
+définies dans un espace à deux dimensions de composition. C'est ce
+que l'on peut observer en Fig. \ref{fig:paysage_thermo}, où une projection
+de ces paraboloïdes est tracée en fonction des compositions des deux
+espèces $A$ et $B$. On remarque des ellipsoïdes montrant la diminution
+de l'énergie autour des minima locaux. On suppose que les compositions
+d'équilibres $(c_{A,\pi}^{\text{eq}},c_{B,\pi}^{\text{eq}})$ sont
+proches des minima locaux.
+
+\begin{figure}[h]
+\begin{centering}
+\includegraphics[bb=60bp 0bp 330bp 312bp,clip,height=11cm]{images/paysage_thermo_correct}
+\par\end{centering}
+\caption[Énergie libre volumique d'un système ternaire. ]{Énergie libre volumique du système ternaire SiO$_{2}$-Na$_{2}$O-MoO$_{3}$.
+Les paraboloïdes sont représentées sur une coupe d'un plan. On remarque
+la diminution de l'énergie selon des ellipsoïdes autour des minimas
+locaux, proches des compositions d'équilibres, représentées par les
+croix. \label{fig:paysage_thermo}}
+\end{figure}
+
+Les compositions d'équilibres sont également obtenues par les bases
+thermodynamiques grâce aux diagrammes ternaires de Gibbs comme représenté
+en Fig \ref{fig:diagramme_ternaire}. Ce diagramme représente les
+compositions des 3 composants et l'ensemble des lignes vertes, appelées
+conodes, représentent les compositions où l'on aura coexistence de
+deux phases liquides, à cette température donnée. Pour lire ce diagramme,
+on peut représenter un point de composition initiale (point rouge
+sur la figure). Les compositions d'équilibres de chacune des deux
+phases résultantes se lisent à l'extrémité de la conode sur laquelle
+se situe la composition initiale (points noirs sur la figure). Ainsi,
+pour cet exemple, le système sera composé de deux phases en coexistence
+dont une très enrichie en molybdène (environ 50\%) et une phase composée
+principalement de silice (environ 80\%). 
+
+\begin{figure}[h]
+\begin{centering}
+\includegraphics[bb=150bp 35bp 580bp 400bp,clip,height=8cm]{images/diagramme_ternaire_bon}
+\par\end{centering}
+\caption[Diagramme ternaire à 1673K obtenu avec Thermo-Calc.]{Diagramme ternaire à 1673K obtenu avec Thermo-Calc. La lacune de
+miscibilité est représentée par la courbe noire. En dehors de cette
+zone, une seule phase sera observée à cette température. Pour un mélange
+homogène de composition $\boldsymbol{c}_{ini}=(c_{\text{SiO}_{2}},c_{\text{Na}\text{O}_{2}},c_{\text{MoO}_{3}})^{\text{T}}$
+(ex : point rouge sur le diagramme) qui se positionne sur une conode
+(ligne verte), le système se sépare en deux phases distinctes de composition
+$\boldsymbol{c}_{0}^{\text{eq}}$ et $\boldsymbol{c}_{1}^{\text{eq}}$
+situées aux extrémités de la conode (points noirs). Ici, on a alors
+une phase très enrichie en MoO$_{3}$ avec environ 50\% du mélange
+et très faible en SiO$_{2}$ (point d'équilibre à l'extrémité gauche
+de la conode). Le second point d'équilibre représente une phase très
+riche en SiO$_{2}$ (environ 75\%) et très faible en MoO$_{3}$ (point
+d'équilibre à l'extrémité droite de la conode). On a donc deux phases
+de compositions très différentes. \label{fig:diagramme_ternaire}}
+\end{figure}
+
+Afin d'obtenir la fonctionnelle d'énergie libre représentative du
+système de verre, il est nécessaire de définir la forme des énergies
+libres de chaque phase. Comme nous l'avons expliqué précédemment,
+nous réalisons une approximation de l'énergie dans chaque phase. 
+
+\newpage
+
+\textbf{Énergies libres}
+
+L’approximation de la forme des énergies libres, analogue aux paraboles
+utilisées dans le cas binaire présenté au premier chapitre, devient
+plus complexe dans un système ternaire. En effet, la dépendance de
+deux variables de composition conduit à des surfaces paraboloïdales.
+Comme pour le cas binaire, les minima locaux des paraboloïdes correspondent
+à des positions stables du système. Dans ces zones stables, l’énergie
+libre est supposée lisse et régulière, et peut donc être approchée
+par un développement de Taylor au second ordre autour de la composition
+d’équilibre $(c_{\pi,A}^{\text{eq}},c_{\pi,B}^{\text{eq}})^{T}$ :
+\begin{equation}
+\begin{aligned}f_{\pi}(c_{A},c_{B})\approx f_{\pi}(c_{A,\pi}^{\text{eq}},c_{B,\pi}^{\text{eq}})+\sum_{\alpha}\frac{\partial f_{\pi}}{\partial c_{\alpha}}\Bigg|_{c_{\alpha,\pi}^{\text{eq}}}\delta c_{\alpha}+\frac{1}{2}\sum_{\alpha,\beta}\frac{\partial{{}^2}f_{\pi}}{\partial c_{\alpha}\partial c_{\beta}}\Bigg|_{c_{\alpha,\pi}^{\text{eq}},c_{\beta,\pi}^{\text{eq}}}\delta c_{\alpha}\delta c_{\beta} &  & \alpha,\beta=A,B,\end{aligned}
+\end{equation}
+où l'on note $\delta c_{\alpha}=c_{\alpha}-c_{\pi,\alpha}^{\text{eq}}$
+avec $\alpha=A,B$. Cette expression peut être écrite en fonction
+du potentiel chimique à l'aide de la relation \ref{eq:mu_derivee_f}
+:
+\begin{equation}
+\begin{aligned}f_{\pi}(c_{A},c_{B})=f_{\pi}(c_{A,\pi}^{\text{eq}},c_{B,\pi}^{\text{eq}})+\sum_{\alpha}\frac{\mu_{\alpha}^{\text{eq}}}{V_{a}}\big(c_{\alpha}-c_{\pi,\alpha}^{\text{eq}}\big)+\frac{1}{2}\sum_{\alpha,\beta}K_{\pi,\alpha\beta}\big(c_{\alpha}-c_{\pi,\alpha}^{\text{eq}}\big)\big(c_{\beta}-c_{\pi,\beta}^{\text{eq}}\big) &  & \alpha,\beta=A,B\end{aligned}
+,\label{eq:energie_libre_expression}
+\end{equation}
+où l'on a défini les matrices hessiennes $K_{\pi}^{\alpha\beta}$
+, qui correspondent aux dérivées secondes de l'énergie libre proche
+de l'équilibre :
+\begin{equation}
+\begin{aligned}K_{\pi}^{\alpha\beta} & =\frac{\partial^{2}f_{\pi}}{\partial c_{\alpha}\partial c_{\beta}}\Bigg|_{c_{\alpha,\pi}^{\text{eq}},c_{\beta,\pi}^{\text{eq}}},\\
+\boldsymbol{K}_{\pi} & =\Bigg(\begin{array}{cc}
+K_{\pi}^{AA} & K_{\pi}^{AB}\\
+K_{\pi}^{BA} & K_{\pi}^{BB}
+\end{array}\Bigg).
+\end{aligned}
+\end{equation}
+Chaque coefficient provenant de la dérivée seconde de l'énergie, on
+note que $K^{AB}=K^{BA}$. Ces matrices sont obtenues directement
+à partir du paysage thermodynamique, lui-même obtenu à partir des
+bases de données CALPHAD. Une matrice hessienne définie positive (c'est-à-dire
+que ses valeurs propres sont positives) assure que le point d'équilibre
+est un minimum local stable. Si cette matrice n'est pas définie positive,
+alors la région est instable et peut entraîner de la séparation de
+phase de type régime spinodal. Si la matrice est diagonale, alors
+il n'y a pas de couplage entre les composants $A$-$B$, tandis qu'une
+matrice comprenant des termes non-diagonaux traduit un couplage entre
+$A$ et $B$ dans l'énergie. Les valeurs propres sont également liées
+aux rayons des ellipsoïdes, notamment via les vecteurs propres associés.
+Une grande valeur propre induit une direction de forte stabilité thermodynamique
+le long de son vecteur propre associé, et inversement pour une faible
+valeur propre. Ces éléments seront explicités par la suite à travers
+des exemples de matrices.
+
+Nous allons désormais introduire le modèle à grand potentiel, permettant
+de faire un changement de variable des énergies libres vers le grand
+potentiel.
+
+\textbf{Fonctions grand potentiel}
+
+Comme nous l'avons précédemment introduit, la formulation utilisée
+est la méthode grand potentiel \cite{plapp}. Cette formulation utilise
+les fonctions grand potentiel à la place des énergies libres, en raison
+de leur égalité à l'équilibre thermodynamique. Introduire la fonction
+grand potentiel revient à faire un changement de variable de l'énergie
+libre à l'aide d'une transformée de Legendre, définie par la relation
+:
+
+\begin{equation}
+\begin{aligned}\omega_{\pi}(\mu_{A},\mu_{B})=f_{\pi}(c_{A},c_{B})-\sum_{\alpha}\frac{\partial f_{\pi}}{\partial c_{\alpha}}c_{\alpha}, &  & \alpha=A,B\end{aligned}
+.
+\end{equation}
+Or, on reconnaît ici la dérivée de l'énergie libre par rapport à la
+composition, qui est la définition (au volume atomique près) du potentiel
+chimique, ce qui permet d'écrire la transformée de Legendre de la
+manière suivante :
+\begin{equation}
+\omega_{\pi}(\mu_{A},\mu_{B})=f_{\pi}(c_{A},c_{B})-\frac{1}{V_{a}}\sum_{\alpha}\mu_{\alpha}\cdot c_{\alpha}(\mu_{A},\mu_{B}),
+\end{equation}
+où la nouvelle variable correspond à la fonction grand potentiel $\omega_{\pi}(\mu_{A},)$.
+Inverser cette dernière relation permet de retrouver l'expression
+de la composition en fonction du potentiel chimique :
+\begin{equation}
+c_{\alpha}(\mu_{A},\mu_{B})=-V_{a}\frac{\partial\omega_{\pi}(\mu_{A},\mu_{B})}{\partial\mu_{\alpha}}.\label{eq:c_fonction_omega}
+\end{equation}
+Maintenant que la fonction grand potentiel est introduite, il est
+nécessaire de définir son expression explicite. Premièrement, l'expression
+du potentiel chimique en fonction de la composition s'écrit, à l'aide
+de l'expression de l'énergie libre (Eq \ref{eq:energie_libre_expression})
+:
+\begin{equation}
+\mu_{\alpha}(c_{A},c_{B})=V_{a}\frac{\partial f_{\pi}}{\partial c_{\alpha}}=\mu_{\alpha}^{\text{eq}}+V_{a}\sum_{\beta}K_{\pi}^{\alpha\beta}(c_{\beta}-c_{\beta,\pi}^{\text{eq}}),
+\end{equation}
+et inverser cette relation permet d'obtenir l'expression de la composition
+en fonction du potentiel chimique :
+\begin{equation}
+c_{\alpha}=c_{\alpha,\pi}^{\text{eq}}+\frac{1}{V_{a}}\sum_{\beta}\big(K_{\pi}^{-1}\big)^{\alpha\beta}(\mu_{\beta}-\mu_{\beta}^{\text{eq}}).\label{eq:expression_c}
+\end{equation}
+où $\boldsymbol{K}_{\pi}^{-1}$ est la matrice inverse de $\boldsymbol{K}_{\pi}$.
+Désormais, nous écrivons l'expression du grand potentiel dans chaque
+phase en réalisant la transformée de Legendre de l'énergie libre \ref{eq:energie_libre_expression}
+:
+\begin{equation}
+\begin{aligned}\omega_{\pi}(\mu_{A},\mu_{B}) & =f_{\pi}(c_{A},c_{B})-\frac{1}{V_{a}}\sum_{\alpha}\mu_{\alpha}c_{\alpha}(\mu_{A},\mu_{B}),\\
+ & =f_{\pi}(c_{A,\pi}^{\text{eq}},c_{B,\pi}^{\text{eq}})+\sum_{\alpha}\frac{\mu_{\alpha}^{\text{eq}}}{V_{a}}(c_{\alpha}-c_{\alpha,\pi}^{\text{eq}})+\frac{1}{2}\sum_{\alpha,\beta}(K_{\pi})^{\alpha\beta}\big(c_{\alpha}-c_{\pi,\alpha}^{\text{eq}}\big)\big(c_{\beta}-c_{\pi,\beta}^{\text{eq}}\big)-\sum_{\alpha}\frac{\mu_{\alpha}c_{\alpha}}{V_{a}},\\
+ & =f_{\pi}(c_{A,\pi}^{\text{eq}},c_{B,\pi}^{\text{eq}})+\sum_{\alpha}\frac{(\mu_{\alpha}^{\text{eq}}-\mu_{\alpha})}{V_{a}}c_{\alpha}-\sum_{\alpha}\frac{\mu_{\alpha}^{\text{eq}}}{V_{a}}c_{\alpha,\pi}^{\text{eq}}+\frac{1}{2}\sum_{\alpha,\beta}(K_{\pi})^{\alpha\beta}\big(c_{\alpha}-c_{\pi,\alpha}^{\text{eq}}\big)\big(c_{\beta}-c_{\pi,\beta}^{\text{eq}}\big).
+\end{aligned}
+\end{equation}
+En utilisant l'expression de la composition (\ref{eq:expression_c}),
+on exprime le dernier terme par la différence de potentiel chimique
+$(\mu_{\alpha}-\mu_{\alpha}^{\text{eq}})$ :
+\begin{equation}
+\omega_{\pi}(\mu_{A},\mu_{B})=f_{\pi}(c_{A,\pi}^{\text{eq}},c_{B,\pi}^{\text{eq}})+\sum_{\alpha}\frac{(\mu_{\alpha}^{\text{eq}}-\mu_{\alpha})}{V_{a}}c_{\alpha}-\sum_{\alpha}\frac{\mu_{\alpha}^{\text{eq}}}{V_{a}}c_{\alpha,\pi}^{\text{eq}}+\frac{1}{2}\sum_{\alpha,\beta}\big(K_{\pi}^{-1}\big)^{\alpha\beta}\frac{(\mu_{\alpha}-\mu_{\alpha}^{\text{eq}})(\mu_{\beta}-\mu_{\beta}^{\text{eq}})}{V_{a}^{2}}.
+\end{equation}
+Afin de simplifier cette expression, on introduit la nouvelle notation
+$\tilde{\mu}_{\alpha}=\mu_{\alpha}-\mu_{\alpha}^{\text{eq}}$, ce
+qui donne alors :
+\begin{equation}
+\omega_{\pi}(\tilde{\mu}_{A},\tilde{\mu}_{B})=f_{\pi}(c_{A,\pi}^{\text{eq}},c_{B,\pi}^{\text{eq}})-\sum_{\alpha}\frac{\tilde{\mu}_{\alpha}}{V_{a}}c_{\alpha}-\sum_{\alpha}\frac{\mu_{\alpha}^{\text{eq}}}{V_{a}}c_{\alpha,\pi}^{\text{eq}}+\frac{1}{2}\sum_{\alpha,\beta}\big(K_{\pi}^{-1}\big)^{\alpha\beta}\frac{\tilde{\mu}_{\alpha}\tilde{\mu}_{\beta}}{V_{a}^{2}}.
+\end{equation}
+On remarque que la nouvelle définition du potentiel chimique impose
+un équilibre thermodynamique à $(\tilde{\mu}_{A},\tilde{\mu}_{B})^{T}=(0,0)^{T}$,
+ce qui impose un plan commun horizontal. Dans ce cadre, les compositions
+d'équilibres sont alors identiques aux minima locaux. Cela provient
+de la construction des grands potentiels.
+
+Les grandeurs de type grand potentiel peuvent être interprétées, dans
+une construction géométrique, comme représentant les ordonnées à l’origine
+du plan tangent commun à la fonction d’énergie libre. Afin de faciliter
+l’analyse autour de l’équilibre, il est souvent avantageux d’effectuer
+un changement de variable centré, consistant à soustraire la valeur
+du grand potentiel à l’équilibre. Cette opération revient à imposer
+une condition d’annulation de l’ordonnée à l’origine du plan tangent.
+Cette démarche est analogue à celle consistant à introduire des potentiels
+chimiques réduits $(\tilde{\mu}_{A},\tilde{\mu}_{B})^{T}=(0,0)^{T}$.
+On définit alors un changement de variable de la fonction grand potentiel
+$\tilde{\omega}_{\pi}(\tilde{\mu}_{A},\tilde{\mu}_{B})=\omega_{\pi}(\tilde{\mu}_{A},\tilde{\mu}_{B})-\omega_{\pi}(\mu_{A}^{\text{eq}},\mu_{B}^{\text{eq}})$,
+où :
+\begin{equation}
+\begin{aligned}\omega_{\pi}(\mu_{A}^{\text{eq}},\mu_{B}^{\text{eq}}) & =f_{\pi}(c_{A,\pi}^{\text{eq}},c_{B,\pi}^{\text{eq}})-\sum_{\alpha}\frac{\mu_{\alpha}^{\text{eq}}}{V_{a}}c_{\alpha,\pi}^{\text{eq}}\end{aligned}
+.
+\end{equation}
+Le grand potentiel réduit s'écrit alors :
+\begin{equation}
+\begin{aligned}\tilde{\omega}_{\pi}(\tilde{\mu}_{A},\tilde{\mu}_{B}) & =-\sum_{\alpha}\frac{\tilde{\mu}_{\alpha}}{V_{a}}c_{\alpha}+\frac{1}{2}\sum_{\alpha,\beta}\big(K_{\pi}^{-1}\big)^{\alpha\beta}\frac{\tilde{\mu}_{\alpha}\tilde{\mu}_{\beta}}{V_{a}^{2}}\end{aligned}
+.
+\end{equation}
+En exprimant $c_{\alpha}$ en fonction de $c_{\alpha,\pi}^{\text{eq}}$
+et $\tilde{\mu}_{\alpha}$ à partir de la relation \ref{eq:expression_c},
+le grand potentiel s'écrit :
+\begin{equation}
+\tilde{\omega}_{\pi}(\tilde{\mu}_{A},\tilde{\mu}_{B})=-\sum_{\alpha}\frac{\tilde{\mu}_{\alpha}}{V_{a}}c_{\alpha,\pi}^{\text{eq}}-\sum_{\alpha\beta}\big(K_{\pi}^{-1}\big)^{\alpha\beta}\frac{\tilde{\mu}_{\alpha}\tilde{\mu}_{\beta}}{V_{a}^{2}}+\frac{1}{2}\sum_{\alpha,\beta}\big(K_{\pi}^{-1}\big)^{\alpha\beta}\frac{\tilde{\mu}_{\alpha}\tilde{\mu}_{\beta}}{V_{a}^{2}}.
+\end{equation}
+Finalement, on obtient l'expression suivante pour le grand potentiel
+réduit de chaque phase :
+\begin{equation}
+\tilde{\omega}_{\pi}(\tilde{\mu}_{A},\tilde{\mu}_{B})=-\sum_{\alpha}\frac{\tilde{\mu}_{\alpha}}{V_{a}}c_{\alpha,\pi}^{\text{eq}}-\frac{1}{2}\sum_{\alpha\beta}\big(K_{\pi}^{-1}\big)^{\alpha\beta}\frac{\tilde{\mu}_{\alpha}\tilde{\mu}_{\beta}}{V_{a}^{2}}.
+\end{equation}
+Afin de définir une fonction grand potentiel continue entre les phases
+et notamment à l'interface, on définit une fonction interpolée par
+la variable de champ de phase $\phi$ :
+\begin{equation}
+\omega(\phi,\tilde{\mu}_{A},\tilde{\mu}_{B})=\big(1-p(\phi)\big)\tilde{\omega}_{0}(\tilde{\mu}_{A},\tilde{\mu}_{B})+p(\phi)\tilde{\omega}_{1}(\tilde{\mu}_{A},\tilde{\mu}_{B}),\label{eq:grand_pot_interpole}
+\end{equation}
+
+où $p(\phi)$ est un polynôme d'interpolation qui impose $p(0)=0$,
+$p(1)=1$ et $p'(0)=p'(1)=0$. Cette expression permet de d'obtenir
+la composition interpolée (Eq \ref{eq:c_fonction_omega}) :
+\begin{equation}
+\begin{aligned}c_{\alpha}(\phi,\tilde{\mu}_{A},\tilde{\mu}_{B}) & =-V_{a}\frac{\partial\omega(\phi,\tilde{\mu}_{A},\tilde{\mu}_{B})}{\partial\tilde{\mu}_{\alpha}},\\
+ & =-V_{a}\Bigg[\big(1-p(\phi)\big)\frac{\partial\omega_{0}(\tilde{\mu}_{A,0},\tilde{\mu}_{B,0})}{\partial\tilde{\mu}_{\alpha}}+p(\phi)\frac{\partial\omega_{1}(\tilde{\mu}_{A,1},\tilde{\mu}_{B,1})}{\partial\tilde{\mu}_{\alpha}}\Bigg],
+\end{aligned}
+\end{equation}
+pour $\alpha=A,B$, ce qui donne explicitement l'expression suivante
+:
+\begin{equation}
+c_{\alpha}(\phi,\tilde{\mu}_{A},\tilde{\mu}_{B})=\big(1-p(\phi)\big)\Big[\sum_{\alpha,\beta}\frac{\tilde{\mu}_{\alpha}}{V_{a}}(K_{0}^{-1})^{\alpha\beta}+c_{\alpha,0}^{\text{eq}}\Big]+p(\phi)\Big[\Big[\sum_{\alpha,\beta}\frac{\tilde{\mu}_{\alpha}}{V_{a}}(K_{1}^{-1})^{\alpha\beta}+c_{\alpha,1}^{\text{eq}}\Big].\label{eq:c_phi_dim}
+\end{equation}
+Cette expression permet également d’obtenir une interpolation du potentiel
+chimique en fonction de la composition. Avant d'exprimer cette relation,
+il est nécessaire de s’intéresser à l’adimensionnement de l’énergie.
+En effet, afin de simplifier les notations et de travailler dans un
+cadre sans dimension énergétique explicite, nous introduisons une
+échelle d’énergie de référence. Celle-ci permet de normaliser les
+grandeurs thermodynamiques et d’exprimer les relations finales dans
+une forme adimensionnée plus facilement exploitable dans le cadre
+numérique.
+
+\textbf{Adimensionnement de l'énergie }
+
+Les matrices $\boldsymbol{K}_{\pi}$ ont la dimension de la densité
+d'énergie, c'est-à-dire d'une énergie volumique. On cherche à adimensionner
+ces matrices afin de les utiliser dans des simulations sans unités.
+On définit alors une énergie de référence à partir de la matrice $\boldsymbol{K}_{0}$,
+que l'on suppose être la phase de référence (étant donné que les transports
+d'espèces ont lieu surtout au sein de la phase matrice) :
+\begin{equation}
+\begin{aligned}k=\frac{1}{2}\sum_{\alpha,\beta}K_{0}^{\alpha\beta}(c_{1,\alpha}^{\text{eq}}-c_{0,\alpha}^{\text{eq}})(c_{1,\beta}^{\text{eq}}-c_{0,\beta}^{\text{eq}}) &  & \alpha,\beta=A,B.\end{aligned}
+\end{equation}
+Cette équation provient d'une généralisation de la définition d'une
+énergie volumique de référence pour un système binaire :
+\begin{equation}
+k=\frac{\partial^{2}f}{\partial c^{2}}\Bigg|_{c_{0}^{\text{eq}}}(c_{1}^{\text{eq}}-c_{0}^{\text{eq}})^{2},
+\end{equation}
+obtenue à partir de la condition de Gibbs-Thomson \cite{Plapp_2016}. 
+
+Cette énergie de référence permet de réaliser une projection de l'énergie
+libre quadratique le long de la direction effective de séparation
+de phase, en lien avec les valeurs propres de la matrice. Cependant,
+l'échelle utilisée dans ces travaux correspond à celle définie dans
+les travaux de Verdier \cite{verdier_2022}. On peut alors écrire
+les grandeurs suivantes adimensionnées à partir de l'énergie de référence
+:
+\begin{equation}
+\begin{aligned}\bar{\boldsymbol{K}}_{\pi}=\frac{\boldsymbol{K}_{\pi}}{k}, &  & \bar{\mu}_{\alpha}=\frac{\tilde{\mu}_{\alpha}}{V_{a}k}, &  & \bar{\omega}_{\pi}=\frac{\tilde{\omega}_{\pi}}{k}.\end{aligned}
+\end{equation}
+Les fonctions grands potentiels de chaque phase peuvent alors s'exprimer
+en fonction de ces nouvelles variables adimensionnées :
+\begin{equation}
+\begin{aligned}k\bar{\omega}_{\pi}(\bar{\mu}_{A},\bar{\mu}_{B}) & =-\sum_{\alpha}\frac{V_{a}k\bar{\mu}_{\alpha}}{V_{a}}c_{\alpha,\pi}^{\text{eq}}-\frac{1}{2}\sum_{\alpha\beta}\frac{1}{k}\big(\bar{K}_{\pi}^{-1}\big)^{\alpha\beta}\frac{V_{a}^{2}k^{2}\bar{\mu}_{\alpha}\bar{\mu}_{\beta}}{V_{a}^{2}},\\
+\bar{\omega}_{\pi}(\bar{\mu}_{A},\bar{\mu}_{B}) & =-\sum_{\alpha}\bar{\mu}_{\alpha}c_{\alpha,\pi}^{\text{eq}}-\frac{1}{2}\sum_{\alpha\beta}\big(\bar{K}_{\pi}^{-1}\big)^{\alpha\beta}\bar{\mu}_{\alpha}\bar{\mu}_{\beta}.
+\end{aligned}
+\label{eq:grand_pot_adim}
+\end{equation}
+L'expression de la composition interpolée (Eq \ref{eq:c_phi_dim})
+devient également :
+\begin{equation}
+\begin{aligned}c_{\alpha}(\phi,\bar{\mu}_{A},\bar{\mu}_{B}) & =\sum_{\alpha,\beta}\Big[\big(1-p(\phi)\big)\big(\bar{\mu}_{\alpha}(K_{0}^{-1})^{\alpha\beta}+c_{\alpha,0}^{\text{eq}}\big)+p(\phi)\big(\bar{\mu}_{\alpha}(K_{1}^{-1})^{\alpha\beta}+c_{\alpha,1}^{\text{eq}}\big)\Big],\\
+ & =\sum_{\alpha,\beta}\Big[\bar{\mu}_{\alpha}\Big[\big(1-p(\phi)\big)(K_{0}^{-1})^{\alpha\beta}+p(\phi)(K_{1}^{-1})^{\alpha\beta}\Big]+c_{\alpha}^{\text{eq}}(\phi)\Big],
+\end{aligned}
+\end{equation}
+où l'on a défini $c_{\alpha}^{\text{eq}}(\phi)=\big(1-p(\phi)\big)c_{\alpha,0}^{\text{eq}}+p(\phi)c_{\alpha,1}^{\text{eq}}$
+l'interpolation des compositions d'équilibre entre les phases par
+le polynôme $p(\phi)$. L'inverse de cette expression permet d'obtenir
+le potentiel chimique interpolé en fonction de la composition, donnant
+la relation de fermeture du système :
+\begin{equation}
+\bar{\mu}_{\alpha}(\phi,c_{A},c_{B})=\sum_{\alpha,\beta}\Big[\big(1-p(\phi)\big)(K_{0}^{-1})^{\alpha\beta}+p(\phi)(K_{1}^{-1})^{\alpha\beta}\Big]^{-1}\big(c_{\alpha}(\phi,\bar{\mu}_{A},\bar{\mu}_{B})-c_{\alpha}^{\text{eq}}(\phi)\big),
+\end{equation}
+où l'on peut définir une matrice interpolée $\bar{\boldsymbol{K}}(\phi)$
+des deux matrices inverses de chaque phase : 
+\begin{equation}
+\bar{\boldsymbol{K}}(\phi)=\Big[\bar{\boldsymbol{K}}_{\text{inter}}(\phi)\Big]^{-1},
+\end{equation}
+où l'on a défini la matrice interpolée intermédiaire :
+\begin{equation}
+\begin{aligned}\bar{\boldsymbol{K}}_{\text{inter}}(\phi) & =\big(1-p(\phi)\big)\bar{\boldsymbol{K}}_{0}^{-1}+p(\phi)\bar{\boldsymbol{K}}_{1}^{-1}\end{aligned}
+.
+\end{equation}
+La forme explicite de cette matrice est :
+\begin{equation}
+\bar{\boldsymbol{K}}(\phi)=\frac{1}{\text{det}\bar{\boldsymbol{K}}_{\text{inter}}(\phi)}\times\Big[\big(1-p(\phi)\big)\frac{\bar{\boldsymbol{K}}_{0}}{\text{det}\bar{\boldsymbol{K}}_{0}}+p(\phi)\frac{\bar{\boldsymbol{K}}_{1}}{\text{det}\bar{\boldsymbol{K}}_{1}}\Big],
+\end{equation}
+où le déterminant $\text{det}\bar{\boldsymbol{K}}_{\text{inter}}(\phi)$
+est de la forme suivante :
+\begin{equation}
+\begin{aligned}\text{det}\bar{\boldsymbol{K}}_{\text{inter}}(\phi) & =\frac{p^{2}(1-\phi)\text{det}\bar{\boldsymbol{K}}_{0}}{\text{det}^{2}\bar{\boldsymbol{K}}_{0}}+\frac{p^{2}(\phi)\text{det}\bar{\boldsymbol{K}}_{1}}{\text{det}^{2}\bar{\boldsymbol{K}}_{1}}\\
+ & +\frac{p(1-\phi)p(\phi)}{\text{det}\bar{\boldsymbol{K}}_{0}\text{det}\bar{\boldsymbol{K}}_{1}}\big[\bar{K}_{0}^{AA}\bar{K}_{1}^{BB}+\bar{K}_{1}^{AA}\bar{K}_{1}^{BB}-2\bar{K}_{0}^{AB}\bar{K}_{1}^{AB}\big].
+\end{aligned}
+\end{equation}
+
+La matrice $\bar{\boldsymbol{K}}(\phi)$ respecte alors les conditions
+$\bar{\boldsymbol{K}}(0)=\bar{\boldsymbol{K}}_{0}$ et $\bar{\boldsymbol{K}}(1)=\bar{\boldsymbol{K}}_{1}$,
+permettant au potentiel chimique d'être continu entre les phases à
+travers la relation de fermeture.
+
+Dans cette section, nous avons rappelé le cadre thermodynamique décrivant
+un système ternaire, en nous appuyant sur les données issues des bases
+CALPHAD. Ce formalisme permet d’introduire dans le modèle les grandeurs
+thermodynamiques (telles que les matrices hessiennes de l’énergie
+libre et les compositions d’équilibre) dans l'expression des énergies
+libres, puis de reformuler ces dernières en termes de fonctions grand
+potentiel. Les fonctions grand potentiel permettront de construire
+une fonctionnelle pertinente pour notre système.
+
+\subsection{Système d'équations}
+
+On souhaite désormais écrire les équations qui décrivent le système,
+à savoir l'équation d'évolution de la composition et de l'interface,
+ainsi que les équations de Navier-Stokes pour décrire les mouvements
+hydrodynamiques.
+
+\textbf{Équation d'interface}
+
+Pour l'équation d'interface, il est nécessaire de décrire la fonctionnelle
+d'énergie libre comme nous l'avons expliqué précédemment. Ici, nous
+avons introduit la fonction grand potentiel correspondant à la transformée
+de Legendre de l'énergie libre. Son expression est similaire à celle
+de l'énergie libre décrite dans le chapitre précédent, avec un terme
+de couplage à la thermodynamique, appelé terme de \og bulk\fg{} :
+\begin{equation}
+\Omega(\phi,\boldsymbol{\mu})=\int_{V}H\omega_{\text{dw}}(\phi)+\frac{\zeta}{2}|\nabla\phi|^{2}+\omega_{\text{bulk}}(\phi,\boldsymbol{\mu})dV.
+\end{equation}
+Les deux premiers termes sont similaires à ceux de l'énergie libre,
+avec la fonction double puits que l'on a ici noté $\omega_{\text{dw}}$.
+Le terme de \og bulk\fg{} est une interpolation, non plus des énergies
+libres de chaque phase, mais des fonctions grand potentiel qui ont
+été définies en Eq (\ref{eq:grand_pot_interpole}) :
+\begin{equation}
+\omega_{\text{bulk}}(\phi,\boldsymbol{\mu})=\Big(1-p(\phi)\Big)\tilde{\omega}_{0}(\mu_{A},\mu_{B})+p(\phi)\tilde{\omega}_{1}(\mu_{A},\mu_{B}).
+\end{equation}
+La minimisation de cette fonctionnelle, comme décrite précédemment,
+permet d'obtenir l'équation suivante :
+\begin{equation}
+\begin{aligned}\partial_{t}\phi & =-M_{\phi}\frac{\delta\Omega}{\delta\phi},\\
+\partial_{t}\phi & =M_{\phi}\nabla^{2}\phi-\frac{M_{\phi}}{W^{2}}\omega_{\text{dw}}^{\prime}(\phi)+\frac{M_{\phi}}{W^{2}}\frac{1}{H}p'(\phi)\Delta\omega(\boldsymbol{\mu}),
+\end{aligned}
+\label{eq:interface-1}
+\end{equation}
+avec $\Delta\omega(\boldsymbol{\mu})=\omega_{0}(\boldsymbol{\mu})-\omega_{1}(\boldsymbol{\mu})$
+et $\omega_{\text{dw}}(\phi)=f_{\text{dw}}(\phi)$. En utilisant l'adimensionnement
+$\Delta\bar{\omega}(\bar{\boldsymbol{\mu}})=\frac{\Delta\omega(\boldsymbol{\mu})}{k}=\bar{\omega}_{0}(\bar{\boldsymbol{\mu}})-\bar{\omega}_{1}(\bar{\boldsymbol{\mu}})$,
+on obtient l'équation :
+\begin{equation}
+\tau_{0}\partial_{t}\phi=W^{2}\nabla^{2}\phi-\omega_{\text{dw}}^{\prime}(\phi)+\frac{k}{H}p'(\phi)\Delta\bar{\omega}(\bar{\boldsymbol{\mu}}),
+\end{equation}
+où l'on a introduit le paramètre $\tau_{0}=\frac{W^{2}}{M_{\phi}}$
+permettant de simplifier l'équation. L'expression explicite de $\Delta\bar{\omega}(\bar{\boldsymbol{\mu}})$
+est donnée par la relation suivante (à partir de la définition des
+fonctions $\omega_{\pi}$ en Eq \ref{eq:grand_pot_adim}) :
+\begin{equation}
+\Delta\bar{\omega}(\bar{\boldsymbol{\mu}})=-\frac{1}{2}\sum_{\alpha\beta}\Big(\bar{K}_{0}^{-1}-\bar{K}_{1}^{-1}\Big)^{\alpha\beta}\bar{\mu}_{\alpha}\bar{\mu}_{\beta}-\sum_{\alpha}\bar{\mu}_{\alpha}(c_{\alpha,0}^{\text{eq}}-c_{\alpha,1}^{\text{eq}}).
+\end{equation}
+On définit le paramètre $\lambda=k/H$ qui représente le couplage
+au changement de phase. Si l'on remplace l'expression de $H$ par
+:
+\begin{equation}
+H=\frac{3}{2}\sigma W,
+\end{equation}
+alors on obtient :
+\begin{equation}
+\lambda=\frac{2kW}{3\sigma}=\frac{2}{3}\frac{W}{d_{0}},
+\end{equation}
+où l'on a défini $d_{0}=\sigma/k$ la longueur capillaire reliée à
+la condition de Gibbs-Thomson. Le paramètre $\lambda$ est donc proportionnel
+au rapport entre l'épaisseur d'interface et la longueur capillaire,
+dont la valeur est fixée par le problème physique considéré. 
+
+\textbf{Équations de composition}
+
+En binaire, l'équation de composition s'écrit comme une équation de
+diffusion avec la loi d'Onsager : 
+\begin{equation}
+\partial_{t}c=\nabla\cdot M\nabla\mu,\label{eq:composition}
+\end{equation}
+avec $M$ la mobilité. Une autre description possible des flux de
+composition est la loi de Fick, qui s'écrit quant à elle :
+\begin{equation}
+\partial_{t}c=D\nabla^{2}c,
+\end{equation}
+avec $D$ le coefficient de diffusion. Cette expression ne prend pas
+en compte la thermodynamique de manière aussi complexe qu'en introduisant
+le potentiel chimique, cependant elle permet de traduire les déplacements
+de composition des zones de fortes concentrations vers les faibles
+concentrations. Cette loi peut être considérée comme une approximation
+de la loi d'Onsager. En effet, en écrivant $\nabla\mu=\frac{\partial^{2}f}{\partial c^{2}}\nabla c$,
+l'équation (\ref{eq:composition}) devient :
+\begin{equation}
+\partial_{t}c=\nabla\cdot M\frac{\partial^{2}f}{\partial c^{2}}\nabla c,
+\end{equation}
+mettant en évidence l’apparition de la loi de Fick, avec la relation
+suivante entre le coefficient de diffusion, la mobilité et la dérivée
+seconde de l'énergie libre :
+\begin{equation}
+D=M\frac{\partial^{2}f}{\partial c^{2}}.
+\end{equation}
+Le coefficient $K=\frac{\partial^{2}f}{\partial c^{2}}$ est analogue,
+en ternaire, aux matrices hessiennes $\boldsymbol{K}_{\pi}$. Si l'on
+se place désormais dans un système ternaire, les mêmes hypothèses
+peuvent être faites, cependant les coefficients sont dans ce cas des
+matrices et les grandeurs macroscopiques des vecteurs dans l'espace
+des compositions. L'équation de composition avec la loi d'Onsager
+s'écrit :
+\begin{equation}
+\partial_{t}c_{\alpha}=\nabla\cdot\sum_{\alpha\beta}M^{\alpha\beta}(\phi)\nabla\mu_{\beta},
+\end{equation}
+avec $\boldsymbol{M}(\phi)$ la matrice interpolée entre les phases
+des matrices $\boldsymbol{M}_{\pi}$, de la forme :
+\begin{equation}
+\begin{aligned}\boldsymbol{M}_{\pi}=\Bigg( & \begin{array}{cc}
+M_{\pi,AA} & M_{\pi,AB}\\
+M_{\pi,BA} & M_{\pi,BB}
+\end{array}\end{aligned}
+\Bigg).
+\end{equation}
+Cette matrice est de la dimension L$^{2}$T$^{-1}$J$^{-1}$, et le
+potentiel chimique de la dimension d'une énergie. En utilisant l'adimensionnement
+en énergie précédemment défini, on peut écrire l'équation de la sorte
+suivante :
+\begin{equation}
+\partial_{t}c_{\alpha}=\nabla\cdot\sum_{\alpha\beta}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta},
+\end{equation}
+où $\bar{\boldsymbol{M}}(\phi)=V_{a}k\boldsymbol{M}(\phi)$ est la
+matrice adimensionnée en énergie. Cette matrice possède alors la dimension
+d'un coefficient de diffusion. D'après cette expression et le lien
+avec la loi de Fick, il est assez clair que l'on peut remonter à une
+matrice de diffusion à l'aide de la relation :
+\begin{equation}
+\boldsymbol{D}(\phi)=\bar{\boldsymbol{M}}(\phi)\bar{\boldsymbol{K}}(\phi).
+\end{equation}
+L'équation vectorielle résultante donne en réalité un système avec
+deux équations de composition pour chaque élément $A$ et $B$. Pour
+la suite, les matrices $\bar{\boldsymbol{M}}_{\pi}$ seront considérées
+comme diagonales afin de garder les équations découplées. En effet,
+une matrice non diagonale entraînerait des diffusions croisées avec
+l'intervention des gradients $\nabla\mu_{A}$ et $\nabla\mu_{B}$
+dans chacune des équations. On suppose alors que chaque espèce diffuse
+selon son propre potentiel chimique. La matrice de mobilité est de
+la forme suivante :
+\begin{equation}
+\bar{\boldsymbol{M}}_{\pi}=\Bigg[\begin{array}{cc}
+M_{\pi,A} & 0\\
+0 & M_{\pi,B}
+\end{array}\Bigg],
+\end{equation}
+et la mobilité interpolée est de la forme suivante :
+\begin{equation}
+\bar{\boldsymbol{M}}(\phi)=\big(1-p(\phi)\big)\bar{\boldsymbol{M}}_{0}+p(\phi)\bar{\boldsymbol{M}}_{1}.
+\end{equation}
+On peut de ce fait décrire la mobilité interpolée de chaque élément
+sous la forme d'un scalaire pour chaque élément $\alpha=A,B$ :
+\begin{equation}
+\bar{M}_{\alpha}=\big(1-p(\phi)\big)\bar{M}_{0,\alpha}+p(\phi)\bar{M}_{1,\alpha}\phi.
+\end{equation}
+
+\textbf{Équations de Navier-Stokes}
+
+Le couplage aux effets hydrodynamiques se fait via les équations de
+Navier-Stokes. La première équation correspond à la conservation de
+la masse dans les fluides que l'on suppose incompressibles. La seconde
+correspond à la conservation de la quantité de mouvement :
+\begin{equation}
+\begin{aligned}\nabla\cdot\boldsymbol{u} & =0,\\
+\rho\partial_{t}\boldsymbol{u}+\rho\nabla\cdot(\boldsymbol{uu}^{T}) & =-\nabla p+\nabla\cdot(\eta(\nabla\boldsymbol{u}+\nabla\boldsymbol{u}^{T}))+\boldsymbol{F}_{\sigma}+\boldsymbol{F}_{g},
+\end{aligned}
+\label{navier-stokes}
+\end{equation}
+avec $p$ la pression en Pascal et $\rho$ la masse volumique en kg/m$^{3}$.
+Le terme $\eta(\nabla\boldsymbol{u}+\nabla\boldsymbol{u}^{T})$ correspond
+au tenseur des contraintes visqueuses, où l'on a défini la viscosité
+dynamique $\eta$. La première force extérieure à laquelle est soumise
+le système est la force de gravité avec une approximation de Boussinesq
+$\boldsymbol{F}_{g}=\phi\Delta\rho\boldsymbol{g}$, avec $\Delta\rho=\rho_{1}-\rho_{0}$
+et $\boldsymbol{g}$ le vecteur de gravité. Cette force est appliquée
+seulement sur la phase des gouttes pour voir l'impact de la sédimentation,
+en supposant que le molybdène est plus lourd que les autres composants.
+La seconde force est la force de tension de surface $\boldsymbol{F}_{\sigma}=\mu_{\phi}\nabla\phi$
+avec :
+\begin{equation}
+\mu_{\phi}=\frac{\delta\Omega}{\delta\phi}=\frac{3\sigma}{2W}\big(\omega_{\text{dw}}^{\prime}(\phi)-W^{2}\nabla^{2}\phi\big),
+\end{equation}
+où $\mu_{\phi}$ représente l'équivalent du potentiel chimique $\mu$
+pour la variable $\phi$. Cette formulation provient de l'origine
+de la force interfaciale, provenant d'un excès d'énergie à l'interface,
+notamment en raison de l'interface diffuse. Cette force peut être
+récrite sous la forme suivante : 
+\begin{equation}
+\boldsymbol{F}_{\sigma}=-\sigma\kappa(\phi)\delta(\phi)\boldsymbol{n}.
+\end{equation}
+Cette force est proportionnelle à la courbure de l'interface $\kappa(\phi)$
+ainsi qu'au coefficient de tension de surface $\sigma$. La fonction
+$\delta(\phi)$ représente un Dirac étalé sur l'épaisseur de l'interface
+$W$. Afin de coupler tout le système à l'hydrodynamique, il est également
+nécessaire d'ajouter des termes d'advection aux équations de transport
+afin d'advecter les grandeurs $\boldsymbol{c}$ et $\phi$ selon la
+vitesse $\boldsymbol{u}$.
+
+En résumé, le système d'équation résolu numériquement est composé
+de l'équation d'interface (\ref{eq:interface-1}) ainsi que des deux
+équations de compositions (\ref{eq:composition}) et des deux équations
+de Navier-Stokes (\ref{navier-stokes}) résumé dans le système suivant
+:
+\begin{equation}
+\begin{aligned}\tau_{0}\big(\partial_{t}\phi+\nabla\cdot\boldsymbol{u}\phi\big) & =W^{2}\nabla^{2}\phi-\omega_{\text{dw}}^{\prime}(\phi)+\lambda p'(\phi)\Delta\bar{\omega}(\boldsymbol{\bar{\mu}}),\\
+\partial_{t}c_{\alpha}+\nabla\cdot\boldsymbol{u}c_{\alpha} & =\nabla\cdot\sum_{\alpha\beta}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta},\\
+\nabla\cdot\boldsymbol{u} & =0,\\
+\rho\partial_{t}\boldsymbol{u}+\rho\nabla\cdot(\boldsymbol{uu}^{T}) & =-\nabla p+\nabla\cdot(\eta(\nabla\boldsymbol{u}+\nabla\boldsymbol{u}^{T}))+\boldsymbol{F}_{\sigma}+\boldsymbol{F}_{g}.
+\end{aligned}
+\label{eq:systeme_equation}
+\end{equation}
+Le polynôme d'interpolation est choisi de la forme suivante :
+\begin{equation}
+\begin{aligned}p(\phi) & =3\phi^{2}-2\phi^{3},\\
+p^{\prime}(\phi) & =6\phi(1-\phi),
+\end{aligned}
+\end{equation}
+respectant bien les conditions suivantes :
+\begin{itemize}
+\item $p(0)=0,\ p(1)=1,$
+\item $p^{\prime}(0)=p^{\prime}(1)=0,$
+\end{itemize}
+Ce système est résolu avec la méthode de Boltzmann sur réseau dont
+l'algorithme est décrit dans la partie suivante.
+
+\newpage
+
+\subsection{Discrétisation du système d'équation}
+
+\textbf{Méthode d'ordre 2}
+
+Avant de discuter de la discrétisation des équations, nous allons
+introduire une méthode utilisée lors d'un ajout de terme source dans
+une équation, par exemple une force extérieure. Cette méthode est
+équivalente à celle développée par Guo et al (\cite{guo_2002}), et
+est utilisée dans plusieurs articles \cite{fakhari_2017, boutin_2022,verdier_2020,Verdier_2024}.
+Si l'on note $S_{i}$ ce terme additionnel, le schéma LBM classique
+devient :
+\begin{equation}
+f_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=f_{i}(\boldsymbol{x},t)-\frac{\delta t}{\bar{\tau}}(f_{i}-f_{i}^{\text{eq}})+\delta tS_{i}(\boldsymbol{x},t),\label{eq:LBM_ordre1}
+\end{equation}
+où $\bar{\tau}=\tau\delta t$. Cette formulation donne un schéma explicite
+et d'ordre 1 en temps. Pour améliorer la précision à l'ordre 2 en
+temps, on réalise une intégration par méthode trapézoïdale d'ordre
+2 implicite. Cette méthode permet de traiter le forçage de manière
+stable et précise à l'ordre 2. L'équation résultante est alors la
+suivante :
+\begin{equation}
+f_{i}^{*}=f_{i}-\frac{\delta t}{2\bar{\tau}}(f_{i}^{*}-f_{i}^{*\text{eq}})-\frac{\delta t}{2\bar{\tau}}(f_{i}-f_{i}^{\text{eq}})+\frac{\delta t}{2}S_{i}^{*}+\frac{\delta t}{2}S_{i},\label{eq:LBM_implicite}
+\end{equation}
+où l'indice $^{*}$ représente la fonction à l'itération suivante,
+par exemple $f_{i}^{*\text{eq}}=f_{i}^{\text{eq}}(\boldsymbol{x}+\delta x\boldsymbol{e}_{i},t+\delta t)$,
+$S_{i}^{*}=S_{i}(\boldsymbol{x}+\delta x\boldsymbol{e}_{i},t+\delta t)$.
+On remarque que cette équation est effectivement implicite et sa résolution
+telle quelle rendrait l'algorithme davantage coûteux. L'objectif est
+donc de réaliser un changement de variable permettant de rendre l'équation
+explicite. On réalise les changements de variables suivants :
+\begin{equation}
+\begin{aligned}\bar{f}_{i}^{*}=f_{i}^{*}+\frac{\delta t}{2\bar{\tau}}(f_{i}^{*}-f_{i}^{*\text{eq}})-\frac{\delta t}{2}S_{i}^{*},\\
+\bar{f}_{i}=f_{i}+\frac{\delta t}{2\bar{\tau}}(f_{i}-f_{i}^{\text{eq}})-\frac{\delta t}{2}S_{i}.
+\end{aligned}
+\end{equation}
+En inversant la seconde équation, on obtient l'expression de $f_{i}$
+suivante :
+\begin{equation}
+f_{i}=\frac{2\bar{\tau}}{2\bar{\tau}+\delta t}\Big[\bar{f}_{i}+\frac{\delta t}{2\bar{\tau}}f_{i}^{\text{eq}}+\frac{\delta t}{2}S_{i}\Big].
+\end{equation}
+En exprimant l'équation (\ref{eq:LBM_implicite}) en fonction de $\bar{f}_{i}$
+et $\bar{f}_{i}^{*}$ à l'aide des changements de variables, l'équation
+(\ref{eq:LBM_implicite}) devient :
+\begin{equation}
+\begin{aligned}f_{i}^{*} & =f_{i}-\frac{\delta t}{2\bar{\tau}}(f_{i}^{*}-f_{i}^{*\text{eq}})-\frac{\delta t}{2\bar{\tau}}(f_{i}-f_{i}^{\text{eq}})+\frac{\delta t}{2}S_{i}^{*}+\frac{\delta t}{2}S_{i},\\
+\bar{f}_{i}^{*}-\frac{\delta t}{2\bar{\tau}}(f_{i}^{*}-f_{i}^{*\text{eq}})+\frac{\delta t}{2}S_{i}^{*} & =\bar{f}_{i}-\frac{\delta t}{2\bar{\tau}}(f_{i}-f_{i}^{\text{eq}})+\frac{\delta t}{2}S_{i}-\frac{\delta t}{2\bar{\tau}}(f_{i}^{*}-f_{i}^{*\text{eq}})-\frac{\delta t}{2\bar{\tau}}(f_{i}-f_{i}^{\text{eq}})+\frac{\delta t}{2}S_{i}^{*}+\frac{\delta t}{2}S_{i},\\
+\bar{f}_{i}^{*} & =\bar{f}_{i}-\frac{\delta t}{\bar{\tau}}(f_{i}-f_{i}^{\text{eq}})+\delta tS_{i},\\
+\bar{f}_{i}^{*} & =\bar{f}_{i}-\frac{\delta t}{\bar{\tau}}(\frac{2\bar{\tau}}{2\bar{\tau}+\delta t}\Big[\bar{f}_{i}+\frac{\delta t}{2\bar{\tau}}f_{i}^{\text{eq}}+\frac{\delta t}{2}S_{i}\Big]-f_{i}^{\text{eq}})+\delta tS_{i}.
+\end{aligned}
+\end{equation}
+Finalement, le schéma numérique est de la forme suivante :
+\begin{equation}
+\bar{f}_{i}^{*}=\bar{f}_{i}-\frac{\delta t}{\bar{\tau}+\delta t/2}\Big[\bar{f}_{i}-f_{i}^{\text{eq}}+\frac{\delta t}{2}S_{i}\Big]+\delta tS_{i}.
+\end{equation}
+On remarque que cette formulation est désormais explicite. Un dernier
+changement de variable sur la fonction d'équilibre permet de revenir
+à la formulation classique du schéma de Boltzmann sur réseau :
+\begin{equation}
+\bar{f}_{i}^{*}=\bar{f}_{i}-\frac{\delta t}{\bar{\tau}^{\prime}}\Big[\bar{f}_{i}-\bar{f}_{i}^{\text{eq}}\Big]+\delta tS_{i},
+\end{equation}
+où l'on a défini la fonction d'équilibre suivante :
+\begin{equation}
+\bar{f}_{i}^{\text{eq}}=f_{i}^{\text{eq}}-\frac{\delta t}{2}S_{i},
+\end{equation}
+et le nouveau temps de collision $\bar{\tau}^{\prime}=\bar{\tau}+\frac{\delta t}{2}$.
+Ce schéma permet d’atteindre une précision d’ordre 2 en temps, tout
+en assurant une prise en compte plus précise du terme source et une
+meilleure stabilité numérique. Intuitivement, on peut remarquer qu’au
+lieu d’évaluer la relaxation et le forçage uniquement au temps $t$,
+comme dans l’équation (\ref{eq:LBM_ordre1}), le schéma effectue une
+moyenne entre les contributions aux temps $t$ et $t+\delta t$. 
+
+Nous allons désormais présenter les schémas LBM pour les différentes
+équations du système.
+
+\textbf{Équation d'interface}
+
+On rappelle l'expression de l'équation d'interface :
+\begin{equation}
+\tau_{0}\big(\partial_{t}\phi+\nabla\cdot\boldsymbol{u}\phi\big)=W^{2}\nabla^{2}\phi-\omega_{\text{dw}}^{\prime}(\phi)+\lambda p'(\phi)\Delta\bar{\omega}(\bar{\boldsymbol{\mu}}).
+\end{equation}
+Ici, le terme de forçage représente le couplage avec la thermodynamique
+via l’énergie de \og bulk\fg . La résolution de cette équation nécessite
+l’utilisation d’un schéma adapté pour obtenir une précision d’ordre
+2 en temps :
+\begin{equation}
+f_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=f_{i}(\boldsymbol{x},t)-\frac{1}{\tau_{\phi}+0.5}\Big[f_{i}(\boldsymbol{x},t)-f_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+\delta tS_{\phi,i}(\boldsymbol{x},t).
+\end{equation}
+La fonction d'équilibre pour l'équation du champ de phase est donnée
+par : 
+\begin{equation}
+f_{i}^{eq}=w_{i}\phi\big(1+\frac{\xi_{i\alpha}u_{\alpha}}{c_{s}^{2}}\big)-\frac{\delta t}{2}S_{\phi,i},\label{eq:eq_phi}
+\end{equation}
+ où le terme source $S_{\phi,i}$ correspond à la variation de phase,
+pondérée par les poids de quadrature $w_{i}$ : 
+\begin{equation}
+S_{\phi,i}=w_{i}S_{\phi}=-\frac{w_{i}}{\tau_{0}}\Big[\omega_{\text{dw}}^{\prime}(\phi)-\lambda p'(\phi)\Delta\bar{\omega}(\bar{\boldsymbol{\mu}})\Big].
+\end{equation}
+Le taux de collision est lié à la mobilité de l'interface $M_{\phi}$
+par : 
+\begin{equation}
+\tau_{\phi}=\frac{M_{\phi}}{\delta tc_{s}^{2}}+\frac{1}{2}.
+\end{equation}
+Le schéma est construit de manière à garantir que les moments de la
+distribution d’équilibre reproduisent les quantités macroscopiques
+attendues. Ainsi, 
+\begin{itemize}
+\item Le moment d’ordre 0 donne :
+\begin{equation}
+\sum f_{i}^{\text{eq}}=\phi+\frac{\delta t}{2}S_{\phi},
+\end{equation}
+ce qui reflète la correction de l'évolution temporelle par le schéma
+d’ordre 2.
+\item Le moment d'ordre 1 donne :
+\begin{equation}
+\sum f_{i}^{\text{eq}}\xi_{i\alpha}=\phi u_{\alpha},
+\end{equation}
+qui représente l'advection de l'interface par le champ de vitesse
+$\boldsymbol{u}$. 
+\item Le moment d'ordre 2 donne :
+\begin{equation}
+\sum f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}=c_{s}^{2}\phi\delta_{\alpha\beta}+\sum\xi_{i\alpha}\xi_{i\beta}S_{\phi,i},
+\end{equation}
+ce qui, après développement et utilisation de la relation entre $M_{\phi}$,
+$c_{s}^{2}$ et $\tau_{\phi}$, est cohérent avec le terme de diffusion
+dans l'équation d'interface. Le terme d'ordre 2 du forçage $S_{\phi,i}$
+est ici négligé.
+\end{itemize}
+\textbf{Équations de composition}
+
+On rappelle l'expression de l'équation vectorielle de composition
+:
+\begin{equation}
+\partial_{t}c_{\alpha}+\nabla\cdot\boldsymbol{u}c_{\alpha}=\nabla\cdot\sum_{\alpha\beta}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta},
+\end{equation}
+Cette équation ne possède pas de terme de forçage, ne nécessitant
+pas de schéma d'ordre 2. Nous présentons ici le schéma numérique pour
+l'équation sur le composant A seulement, en notant que le même schéma
+est utilisé pour le composant B :
+\begin{equation}
+a_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=a_{i}(\boldsymbol{x},t)-\frac{1}{\tau_{A}+0.5}\Big[a_{i}(\boldsymbol{x},t)-a_{i}^{\text{eq}}(\boldsymbol{x},t)\Big].
+\end{equation}
+Une particularité de cette équation réside dans le fait que les grandeurs
+d’advection et d'évolution temporelle ($c_{A}$) et de diffusion ($\mu_{A}$)
+sont distinctes. Le choix de la fonction d’équilibre doit donc permettre
+d’assurer la cohérence entre le modèle discrétisé et l’équation continue
+\cite{fakhari_2010}. Elle est donnée par :
+\begin{equation}
+a_{i}^{eq}=\begin{cases}
+c_{A}-(1-w_{0})\bar{\mu}_{A} & i=0\\
+w_{i}\big(\bar{\mu}_{A}+c_{A}\frac{\xi_{i\alpha}u_{\alpha}}{c_{s}^{2}}\big) & i\ne0,
+\end{cases}\label{eq:fi_eq_cA}
+\end{equation}
+avec $\alpha=x,y,z$ représentant les composantes de l'espace. Cette
+expression permet de satisfaire les contraintes suivantes sur les
+moments :
+\begin{itemize}
+\item Le moment d'ordre 0 donne directement la composition :
+\begin{equation}
+\sum_{i}a_{i}^{\text{eq}}=c_{A}.
+\end{equation}
+\item Le moment d'ordre 1 est lié à l'advection :
+\begin{equation}
+\sum_{i}\xi_{i\alpha}a_{i}=u_{\alpha}c_{A}.
+\end{equation}
+\item Le moment d'ordre 2 restitue le potentiel chimique :
+\begin{equation}
+\sum_{i}\xi_{i\alpha}\xi_{i\beta}a_{i}=c_{s}^{2}\bar{\mu}_{A}\delta_{\alpha\beta}.
+\end{equation}
+\end{itemize}
+Le taux de collision utilisé dans les opérateurs de collision est
+à la mobilité effective du composant A selon : 
+\begin{equation}
+\tau_{A}=\frac{\bar{M}_{A}(\phi)}{\delta tc_{s}^{2}}+\frac{1}{2},
+\end{equation}
+avec l'interpolation $\bar{M}_{A}(\phi)=\bar{M}_{0,A}(1-\phi)+\bar{M}_{1,A}\phi$
+assurant une transition continue entre les mobilités respectives de
+A dans les deux phases. 
+
+\textbf{Équations de Navier-Stokes }
+
+On rappelle l'expression des équations de Navier-Stokes à résoudre
+:
+\begin{equation}
+\begin{aligned}\nabla\cdot\boldsymbol{u} & =0,\\
+\rho\partial_{t}\boldsymbol{u}+\rho\nabla\cdot(\boldsymbol{uu}^{T}) & =-\nabla p+\nabla\cdot(\eta(\nabla\boldsymbol{u}+\nabla\boldsymbol{u}^{T}))+\boldsymbol{F}_{\sigma}+\boldsymbol{F}_{g}.
+\end{aligned}
+\end{equation}
+Le schéma numérique pour ces équations est le suivant :
+\begin{equation}
+v_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=v_{i}(\boldsymbol{x},t)-\frac{1}{\tau_{NS}+0.5}\Big[v_{i}(\boldsymbol{x},t)-v_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+\delta tS_{v,i}.
+\end{equation}
+La fonction d’équilibre $v_{i}^{\text{eq}}$ utilisée dans la méthode
+de Boltzmann sur réseau dérive de la distribution de Maxwell-Boltzmann,
+qui exprime la distribution des vitesses de particules dans un gaz
+parfait à une température $T$ :
+\begin{equation}
+v^{\text{eq}}=\frac{\rho}{(2\pi RT)^{D/2}}e^{-\frac{||\boldsymbol{\xi}-\boldsymbol{u}||^{2}}{2RT}},
+\end{equation}
+où $D$ est la dimension de l’espace et $R$ la constante des gaz
+parfaits. En régime isotherme, cette expression est projetée sur l'ensemble
+discret de vitesses $\boldsymbol{\xi}_{i}$ donnant la forme suivante
+\cite{kruger_2016} : 
+\begin{equation}
+v_{i}^{\text{eq}}=\rho\Gamma_{i}(\boldsymbol{u}),
+\end{equation}
+avec $\Gamma_{i}(\boldsymbol{u})$ la fonction suivante :
+\begin{equation}
+\Gamma_{i}(u_{\alpha})=w_{i}\Big(1+\frac{u_{\alpha}\xi_{i\alpha}}{c_{s}^{2}}+\frac{\xi_{i\alpha}\xi_{i\beta}u_{\alpha}u_{\beta}}{2c_{s}^{4}}-\frac{u_{\alpha}u_{\alpha}}{2c_{s}^{2}}\Big),
+\end{equation}
+où $\alpha,\beta,\gamma=x,y,z$ représente les composantes de l'espace.
+Cette fonction d’équilibre, en l’absence de termes sources, permet
+de retrouver l’équation de Navier-Stokes compressible, avec les relations
+suivantes :
+\begin{equation}
+\begin{aligned}\rho=\sum_{i}v_{i}^{\text{eq}}, &  & \rho u_{\alpha}=\sum_{i}v_{i}^{\text{eq}}\xi_{i\alpha}, &  & p=\rho c_{s}^{2}.\end{aligned}
+\end{equation}
+Pour les fluides incompressibles soumis à un forçage externe, nous
+adoptons l’approche du schéma numérique d'ordre 2. On se place dans
+l'hypothèse bas Mach, justifiant l'utilisation d'une masse volumique
+constante. Le schéma est adapté de la méthode de He \cite{he_1997}
+pour des fluides incompressibles \cite{verdier_2022}. La fonction
+d’équilibre prend alors la forme :
+\begin{equation}
+v_{i}^{eq}=w_{i}p+\big(\Gamma_{i}-w_{i}\big)\rho c_{s}^{2}-\frac{\delta t}{2}S_{v,i},
+\end{equation}
+où le terme source prend la forme suivante :
+\begin{equation}
+S_{v,i}=\Gamma_{i}(\boldsymbol{c}_{i}-\boldsymbol{u})\cdot\boldsymbol{F}(\phi).
+\end{equation}
+Ici, $\boldsymbol{F}(\phi)$ est l'ensemble des forces extérieures
+du système. Cette forme de terme source assure que le moment d'ordre
+0 de $S_{v,i}$ est nul, tandis que le moment d'ordre 1 vaut $c_{s}^{2}\boldsymbol{F}(\phi)$
+\cite{guo_2002}. Le taux de collision utilisé dans ce modèle est
+déterminé par la viscosité dynamique, interpolée entre les deux phases
+:
+\begin{equation}
+\tau_{NS}=\frac{\nu(\phi)}{\delta tc_{s}^{2}}+\frac{1}{2},
+\end{equation}
+où $\nu(\phi)$ peut prendre différentes formes d'interpolation dont
+on discutera l'efficacité par la suite. Ce schéma permet d'obtenir
+les relations suivantes entre la fonction d'équilibre et les grandeurs
+macroscopiques.
+\begin{itemize}
+\item Le moment d'ordre 0 donne la pression :
+\begin{equation}
+\sum v_{i}^{\text{eq}}=p.
+\end{equation}
+\item Le moment d'ordre 1 donne la vitesse, en corrigeant par le terme de
+forçage :
+\begin{equation}
+\frac{1}{\rho c_{s}^{2}}\Big(\sum\xi_{i\alpha}v_{i}^{\text{eq}}+\frac{\delta t}{2}c_{s}^{2}F_{\alpha}(\phi)\Big)=u_{\alpha}.
+\end{equation}
+\item Le moment d'ordre 2 donne le terme de pression thermodynamique ainsi
+que le terme d'accélération non linéaire de l'équation de Navier-Stokes,
+permettant de retrouver le terme visqueux à travers le développement
+de Chapman-Enskog :
+\begin{equation}
+\sum_{i}v_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}=c_{s}^{2}p\delta_{\alpha\beta}+\rho u_{\alpha}u_{\beta}.
+\end{equation}
+\end{itemize}
+Nous avons ici montré les schémas LBM utilisés pour résoudre le système
+d'équations aux dérivées partielles. Afin d'assurer la validité de
+la méthode, il est nécessaire d'étudier la résolution des équations
+sur des cas simples et connus de la littérature.
+
+\textbf{Initialisation}
+
+Les fonctions d'équilibre pour les différentes équations sont initialisées
+à l'équilibre, c'est-à-dire $f_{i}(\boldsymbol{x},0)=f_{i}^{\text{eq}}(\boldsymbol{x},0)$.
+D'autres méthodes d'initialisation peuvent être trouvées dans la littérature,
+cependant cette dernière est suffisante pour notre étude \cite{Mei2006}. 
+
+\section{Validation du modèle}
+
+Le modèle est implémenté dans le code de simulation LBM\_Saclay. Afin
+de valider sa capacité à résoudre les différentes équations physiques
+du système, plusieurs cas tests en deux dimensions ont été réalisés.
+Ces études de validation sont comparées à des solutions analytiques
+de référence, permettant d’évaluer la précision et la robustesse du
+modèle. Les différents cas présentés sont sans dimensions. Pour commencer,
+nous étudions la résolution de l'équation de composition d'un système
+ternaire sur un couple de diffusion.
+
+\subsection{Validation de l'équation de composition}
+
+On réalise une simulation d'un cas simple, pour lequel la solution
+est connue analytiquement. Afin d'étudier uniquement l'équation de
+composition, on impose $\boldsymbol{u}=\boldsymbol{0}$, $\text{\ensuremath{\boldsymbol{g}=\boldsymbol{0}}}.$
+On étudie le couple de diffusion, qui correspond à un changement de
+phase avec une position d'interface $x_{I}^{\text{ref}}(t)$ se déplaçant
+selon la relation suivante \cite{maugis_1997,heulens_2011} :
+\begin{equation}
+x_{I}^{\text{ref}}(t)=\varepsilon\sqrt{t},\label{eq:sol_anal_stefan}
+\end{equation}
+où $\varepsilon$ est la solution de l'équation transcendantale suivante
+: 
+\begin{equation}
+\begin{aligned}\frac{1}{2}\varepsilon\Big((\Delta c_{A}^{\text{eq}})^{2}(u_{0,B}(-\varepsilon)+u_{1,B}(\varepsilon)+(\Delta c_{B}^{\text{eq}})^{2}\big(u_{0,A}(-\varepsilon)+u_{1,A}(\varepsilon)\big)\Big)\\
+=\Delta c_{A}^{\text{eq}}\big(u_{0,B}(-\varepsilon)+u_{1,B}(\varepsilon)\big)\big(\mu_{-\infty,A}u_{0,A}(-\varepsilon)+\mu_{+\infty,A}u_{1}(\varepsilon)\big)\\
++\Delta c_{B}^{\text{eq}}\big(u_{0,A}(-\varepsilon)+u_{1,A}(\varepsilon)\big)\big(\mu_{-\infty,B}u_{0,B}(-\varepsilon)+\mu_{+\infty,B}u_{1,B}(\varepsilon)\big)\\
+\text{avec }u_{\pi,\alpha}(\pm\varepsilon)=\sqrt{\frac{M_{\pi,\alpha\alpha}}{\pi}}\frac{\text{exp}(-\varepsilon^{2}M_{\pi,\alpha\alpha}/4)}{\text{erfc}(\pm\varepsilon\sqrt{M_{\pi,\alpha\alpha}}/2)}.
+\end{aligned}
+\end{equation}
+ La relation entre $\mu_{\pm,\alpha}$ et $\varepsilon$ est donnée
+par :
+\begin{equation}
+-\frac{1}{2}\varepsilon\Delta c_{\alpha}^{\text{eq}}=(\mu_{\pm,\alpha}-\mu_{-\infty,\alpha})u_{0,\alpha}(-\varepsilon)+(\mu_{\pm,\alpha}-\mu_{+\infty,\alpha})u_{1,\alpha}(\varepsilon),
+\end{equation}
+avec les conditions suivantes pour le couple de diffusion :
+\begin{equation}
+\begin{aligned}\mu_{\alpha}^{\text{ref}}(t,x)= & \begin{cases}
+\mu_{-\infty,\alpha}+(\mu_{\pm,\alpha}-\mu_{-\infty,\alpha})\frac{\text{erfc}\big(-x\sqrt{M_{0,\alpha\alpha}t}/2\big)}{\text{erfc}\big(-\varepsilon\sqrt{M_{0,\alpha\alpha}t}/2\big)} & -\infty<x<x_{I}(t)\\
+\\
+\mu_{+\infty,\alpha}+(\mu_{\pm,\alpha}-\mu_{+\infty,\alpha})\frac{\text{erfc}\big(x\sqrt{M_{1,\alpha\alpha}t}/2\big)}{\text{erfc}\big(\varepsilon\sqrt{M_{0,\alpha\alpha}t}/2\big)} & x_{I}(t)<x<+\infty
+\end{cases}\end{aligned}
+\end{equation}
+Les paramètres de simulations sont visibles en Table \ref{tab:Param_stefan}
+et sont identiques à ceux utilisés par Verdier \cite{verdier_2022},
+avec un domaine $L_{x}\times L_{y}=2\times0.006$, $\delta x=0.002$
+et $\delta t=5e^{-8}$. Le domaine est principalement étalé selon
+une direction en raison du caractère 1D de ce cas de simulation. La
+valeur de $\lambda$ est choisie de sorte à annuler le coefficient
+cinétique $\beta$ dans la condition de Gibbs-Thomson \cite{verdier_2022}.
+
+\begin{table}[h]
+\begin{centering}
+\begin{tabular}{c|c|c|c|c|c|c|c}
+$W$ & $\varepsilon$ & $c_{A,\pi}^{\text{eq}}$,$c_{B,\pi}^{\text{eq}}$ & $\bar{\boldsymbol{K}}_{\pi}$ & $\bar{\boldsymbol{M}}_{\pi}$ & $\mu_{-\infty}$ & $\mu_{+\infty}$ & $\lambda$\tabularnewline
+\hline 
+0.01 & -0.269824 & $(0.3,0.4)^{T}$ & $I_{2}$ & $\text{diag}(1.0,0.8)$ & $(-0.1,0.125)^{T}$ & $(-0.1,0.2)^{T}$ & $155.95$\tabularnewline
+\end{tabular}
+\par\end{centering}
+\caption{Paramètres de simulation pour le problème de Stefan en ternaire.\label{tab:Param_stefan}}
+\end{table}
+
+On peut également tracer les compositions de chaque élément ($A$
+et $B$) à l'interface en comparant au profil analytique à partir
+du potentiel chimique et de la relation de fermeture :
+\begin{equation}
+\mu_{\alpha}^{\text{ref}}=c_{\alpha}^{\text{ref}}-c_{\alpha}^{\text{eq}}.
+\end{equation}
+Cette relation provient du fait que l'on a choisi des matrices $\bar{K}_{\pi}$
+comme l'identité afin de simplifier le modèle. Afin de comparer la
+solution analytique aux résultats de simulation avec une interface
+diffuse, on définit une interpolation de la composition analytique
+par la variable champ de phase $\phi$ \cite{boutin_2022} :
+\begin{equation}
+c_{\alpha}^{\text{ref}}(\phi)=(1-\phi)c_{\alpha,0}^{\text{ref}}+\phi c_{\alpha,1}^{\text{ref}}.\label{eq:compo_interpole_stefan}
+\end{equation}
+On observe en Fig. \ref{fig:Position-de-l'interface-1} les résultats
+de simulation pour la position de l'interface au cours du temps en
+comparaison à la solution analytique (Eq \ref{eq:sol_anal_stefan}).
+On remarque une superposition de la courbe de simulation avec la solution
+analytique, traduisant la bonne reproduction par le modèle des dynamiques
+de changement de phase.
+
+\begin{figure}
+\begin{centering}
+\includegraphics[height=7cm]{images/front_diffusion_gamma1}
+\par\end{centering}
+\caption[Position de l'interface au cours du temps.]{Position de l'interface $x_{I}(t)$ au cours du temps comparée à
+la solution analytique $x_{I}^{\text{ref}}(t)=\varepsilon\sqrt{t}$.\label{fig:Position-de-l'interface-1}}
+
+\end{figure}
+
+\begin{figure}
+\begin{centering}
+\includegraphics[height=7cm]{images/compo_interface_5dt}\includegraphics[height=7cm]{images/compo_interface_100dt}
+\par\end{centering}
+\begin{centering}
+\includegraphics[height=7cm]{images/erreur_compo_5dt}\includegraphics[height=7cm]{images/erreur_compo_100dt}
+\par\end{centering}
+\caption[Profil de composition à l'interface pour un cas de diffusion ternaire.]{En haut : Profil de composition à l'interface pour un cas de diffusion
+ternaire en comparaison avec le profil analytique interpolé aux temps
+$500\delta t$ et $10000\delta t$. En bas : Erreur relative des résultats
+de simulations aux mêmes instants. L'erreur est concentrée au sein
+de l'interface, montrant l'impact de l'interface diffuse en comparaison
+à une solution analytique à interface raide.\label{fig:Profil-de-composition}}
+\end{figure}
+
+La Fig. \ref{fig:Profil-de-composition} présente les profils de composition
+des composants $A$ et $B$ à travers l’interface entre les deux phases
+pour deux instants différents, ainsi que l'erreur relative associée
+définie par la relation :
+\begin{equation}
+\begin{aligned}E_{\text{rel},\alpha}=\frac{|c_{\alpha}^{\text{ref}}(x)-c_{\alpha}^{\text{simu}}(x)|}{c_{\alpha}^{\text{ref}}(x)}, &  & \alpha=A,\ B\end{aligned}
+\end{equation}
+Les résultats issus de la simulation sont comparés à la solution analytique
+interpolée. Le premier instant analysé correspond au début de la simulation,
+à $500\delta t$. À ce stade, le profil issu de la simulation est
+en très bon accord avec la solution analytique, avec une erreur relative
+d’environ 5$\%$ localisée autour de l’interface. Le second instant
+correspond à $10000\delta t$, où l'on observe un écart plus marqué
+entre la simulation et la solution analytique. Cet écart provient
+de la comparaison entre une solution analytique à interface raide
+et une simulation à champ de phase, dont l'épaisseur d'interface peut
+impacter la résolution des champs au sein de l'interface. Pour cette
+raison, l'erreur augmente au cours du temps lors de la simulation
+au niveau de l'interface. On remarque cependant que les résultats
+de simulation et la solution analytique se recouvrent lorsque l'on
+s'éloigne de l'interface, avec une erreur qui diminue considérablement.
+
+\subsection{Validation des équations de Navier-Stokes}
+
+Nous étudions à présent la résolution des équations de Navier-Stokes
+sur deux cas tests analytiques classiques, afin de valider la capacité
+du modèle à résoudre correctement chacune des deux grandeurs inconnues
+: la vitesse $\boldsymbol{u}$, à travers l’étude du cas du double
+Poiseuille et la pression $p$, à travers l'étude de la loi de Laplace.
+
+\subsubsection{Étude d'un écoulement double Poiseuille}
+
+Afin de valider la résolution de l’équation de Navier-Stokes dans
+le cadre diphasique, nous considérons un cas test classique d’écoulement
+de Poiseuille, étendu ici à deux fluides visqueux superposés de viscosités
+différentes. Ce cas présente une interface plane horizontale à $y=0$,
+séparant deux phases de masse volumique, de viscosités dynamique et
+cinématique $\rho_{1,\ }\eta_{1},\ \nu_{1}$ (pour $y>0$) et $\rho_{0,\ }\eta_{0},\ \nu_{0}$
+(pour $y<0$), dont on peut observer un schéma en Fig. \ref{fig:double_poiseuille-2}.
+
+\begin{figure}[h]
+\begin{centering}
+\includegraphics[height=6cm]{images/double_poiseuille_schema}
+\par\end{centering}
+\caption{Schéma du double Poiseuille et du profil de vitesse induit. \label{fig:double_poiseuille-2}}
+\end{figure}
+
+Le système est soumis à une force volumique constante $\boldsymbol{F}=F\boldsymbol{e}_{x}$
+où :
+\begin{equation}
+\boldsymbol{F}=\frac{u_{c}(\eta_{0}+\eta_{1})}{h^{2}}\boldsymbol{e}_{x},
+\end{equation}
+avec $u_{c}$ une vitesse caractéristique choisie et $h$ la demi-hauteur
+du canal. Ce choix de forçage permet de contrôler l’amplitude de la
+solution en imposant la vitesse à l'interface entre les phases.
+
+L’écoulement est supposé incompressible, stationnaire et sans inertie
+(régime de Stokes). Dans chaque phase, l’équation gouvernante devient
+alors :
+\begin{equation}
+\begin{aligned}\eta_{\pi}\frac{d^{2}u_{x}}{dy^{2}}=F, &  & \text{avec }\text{\ensuremath{\eta_{\pi}=\rho_{\pi}\nu_{\pi}}}\text{ pour }\pi=0,1\end{aligned}
+\end{equation}
+dont la solution est un polynôme de degré deux. Les constantes d’intégration
+sont déterminées en imposant les conditions suivantes :
+\begin{itemize}
+\item continuité de la vitesse à l'interface : $u_{x}^{+}(0)=u_{x}^{-}(0)$,
+\item continuité du tenseur de cisaillement à l'interface : $\eta_{1}\frac{du_{x}}{dy}|_{y=0^{+}}=\eta_{0}\frac{du_{x}}{dy}|_{y=0^{-}}$,
+\item conditions de non-glissement sur les parois : $u_{x}(h)=u_{x}(-h)=0.$
+\end{itemize}
+On obtient ainsi le profil analytique de vitesse \cite{zu_2013} :
+\begin{equation}
+u_{x}(y)=\begin{cases}
+\frac{(\eta_{0}+\eta_{1})u_{c}}{2\eta_{1}}\Bigg(-\frac{y{^{2}}}{h{^{2}}}+\frac{y}{h}\frac{\eta_{0}-\eta_{1}}{\eta_{0}+\eta_{1}}+\frac{2\eta_{1}}{\eta_{0}+\eta_{1}}\Bigg), & 0<y\leq h\\
+\frac{(\eta_{0}+\eta_{1})u_{c}}{2\eta_{0}}\Bigg(-\frac{y{^{2}}}{h{^{2}}}+\frac{y}{h}\frac{\eta_{0}-\eta_{1}}{\eta_{0}+\eta_{1}}+\frac{2\eta_{0}}{\eta_{0}+\eta_{1}}\Bigg), & -h\leq y<0.
+\end{cases}
+\end{equation}
+
+Ce profil est continu en vitesse et en contrainte visqueuse et présente
+une dissymétrie dès que $\nu_{0}\neq\nu_{1}$. On remarque que les
+différentes conditions sont respectées :
+\begin{itemize}
+\item $u_{x}^{+}(0)=u_{x}^{-}(0)=u_{c},$
+\item $\eta_{1}\frac{du_{x}}{dy}|_{y=0^{+}}=\eta_{0}\frac{du_{x}}{dy}|_{y=0^{-}}=\frac{u_{c}}{2h}(\eta_{0}-\eta_{1}),$
+\item $u_{x}(h)=u_{x}(-h)=0,$
+\end{itemize}
+et que si l'on impose $\nu_{0}=\nu_{1}$, on retrouve la vitesse d'un
+écoulement de Poiseuille monophasique :
+\begin{equation}
+u_{x}(y)=u_{c}\Big(1-\frac{y^{2}}{h^{2}}\Big).
+\end{equation}
+Cette solution constitue une référence analytique pour l’évaluation
+de la précision numérique dans un contexte diphasique à viscosités
+contrastées. On retrouve les paramètres de simulation en Table \ref{tab:double_poiseuille-1}.
+Deux cas sont considérés, avec des masses volumiques égales dans chaque
+phase $\rho_{0}=\rho_{1}=\rho$, mais avec deux rapports de viscosité
+différents $\nu_{0}/\nu_{1}=2$ et $\nu_{0}/\nu_{1}=100$. 
+
+\begin{table}[h]
+\begin{centering}
+\begin{tabular}{c|c|c}
+\hline 
+Domaine $L_{x}\times L_{y}$ & $[0,30]\times[-50,50]$ & $[0,30]\times[-50,50]$\tabularnewline
+Maillage $N_{x}\times N_{y}$ & $30\times100$ & $30\times100$\tabularnewline
+$h$ & $50$ & $50$\tabularnewline
+$\delta t$ & $0.1$ & $0.1$\tabularnewline
+$W$ & $4\delta x$ & $4\delta x$\tabularnewline
+$\rho_{1}$ & $1$ & $1$\tabularnewline
+$\rho_{0}$ & $1$ & $1$\tabularnewline
+$\nu_{1}$ & $1$ & $0.1$\tabularnewline
+$\nu_{0}$ & $2$ & $10$\tabularnewline
+$u_{c}$ & $1$ & $1$\tabularnewline
+Re$_{1}$ & $50$ & $500$\tabularnewline
+Re$_{0}$ & $25$ & $50$\tabularnewline
+\end{tabular}
+\par\end{centering}
+\caption{Paramètres utilisés pour la simulation du double Poiseuille\label{tab:double_poiseuille-1}}
+\end{table}
+
+On définit également un nombre sans dimension qui permet de définir
+l'écoulement et notamment le rapport entre les forces inertielles
+et la viscosité, c'est le nombre de Reynolds : $\text{Re}_{\pi}=\frac{u_{c}h}{\nu_{\pi}}$.
+Le système est considéré à masse volumique constante entre les phases
+$\rho_{0}=\rho_{1}$. Les résultats de la simulation pour les deux
+rapports de viscosité sont observables en Figure \ref{fig:double_poiseuille-1-1}.
+En abscisse on retrouve la vitesse de l'écoulement et en ordonnée
+la section de passage. Pour les deux cas différents, deux simulations
+sont montrées, dont la différence est l'interpolation de la viscosité
+: harmonique ou linéaire. Les deux interpolations sont définies par
+les relations :
+\begin{equation}
+\begin{aligned}\eta_{\text{linéaire}}(\phi) & =(1-\phi)\eta_{0}+\phi\eta_{1},\\
+\eta_{\text{harmonique}}(\phi) & =\frac{\eta_{0}\eta_{1}}{\eta_{1}(1-\phi)+\eta_{0}\phi}.
+\end{aligned}
+\end{equation}
+
+\begin{figure}[h]
+\begin{centering}
+\includegraphics[height=7cm]{images/poiseuille_nu2}\includegraphics[height=7cm]{images/nu100_linear_harmonic_color}
+\par\end{centering}
+\caption[Profil de vitesse obtenu pour les simulations de double Poiseuille.]{Profil de vitesse obtenu pour deux rapports de viscosité cinématique
+différents, en comparant deux schémas d’interpolation de la viscosité
+: linéaire et harmonique. Pour un faible contraste de viscosité (à
+gauche $\nu_{0}/\nu_{1}=2$), les deux interpolations reproduisent
+correctement le profil attendu. Lorsque le rapport de viscosité augmente
+(à droite $\nu_{0}/\nu_{1}=100$), des écarts significatifs apparaissent,
+montrant les limites de l’interpolation linéaire et la meilleure précision
+de l’interpolation harmonique pour capturer les contraintes visqueuses
+à l’interface pour un rapport de viscosité important. \label{fig:double_poiseuille-1-1}}
+\end{figure}
+
+Le premier cas, à faible rapport de viscosité, présente une faible
+influence de l'interpolation sur les résultats, très proches de la
+solution analytique. En revanche, pour un rapport de viscosité plus
+important, on remarque un écart considérable entre les résultats avec
+interpolation linéaire et harmonique, cette dernière donnant des résultats
+superposés à la solution analytique. C'est ce qu'a introduit Zu en
+2013 \cite{zu_2013}. En effet, l'interpolation harmonique permet
+de conserver la contrainte visqueuse $\eta(\phi)\frac{du_{x}}{dy}$
+où l'on a défini $\eta(\phi)=\rho\nu(\phi)$ la viscosité dynamique
+interpolée. En Fig. \ref{fig:Contrainte-visqueuse} est représentée
+cette contrainte visqueuse à l'interface pour les deux interpolations
+différentes. 
+
+\begin{figure}[h]
+\begin{centering}
+\includegraphics[height=7cm]{images/interpolation_nu2}\includegraphics[height=7cm]{images/contrainte_harm_lin}
+\par\end{centering}
+\caption[Contrainte visqueuse à l’interface pour deux interpolations de la
+viscosité.]{Contrainte visqueuse à l’interface pour deux interpolations de la
+viscosité pour les deux différents rapports de viscosité cinématique.
+À faible rapport, ($\nu_{0}/\nu_{1}=2$ à gauche), les deux interpolations
+reproduisent correctement la continuité de la contrainte visqueuse.
+Pour des rapports de viscosité plus importants ($\nu_{0}/\nu_{1}=100$
+à droite), l’interpolation linéaire induit une discontinuité et une
+surestimation de la contrainte, contrairement à l’interpolation harmonique
+qui assure sa continuité, conforme aux conditions physiques à l’interface.\label{fig:Contrainte-visqueuse}}
+\end{figure}
+
+On observe que l’interpolation linéaire de la viscosité conduit à
+une discontinuité nette de la contrainte visqueuse au niveau de l’interface
+entre les deux phases, ainsi qu’à une surestimation significative
+de sa valeur. En revanche, l’interpolation harmonique respecte la
+continuité physique de la contrainte visqueuse imposée par les conditions
+aux interfaces. Pour cette raison, l'interpolation harmonique sera
+utilisée dans la suite du manuscrit. 
+
+Les validations sont ici réalisées pour des masses volumiques égales
+dans chaque phase. Cependant, différentes études montrent la validité
+de la méthode de Boltzmann sur réseau pour des ratios de masse volumique
+différents de 1. Il est notamment montré l'importance d'utiliser un
+schéma de collision plus complexe pour les ratios importants, notamment
+l'opérateur de collision MRT \cite{ba_2016,leclaire_2016,fakhari_2017}.
+
+\subsubsection{Étude de la loi de Laplace}
+
+Afin d'étudier la validité de la résolution du champ de pression,
+nous étudions la loi de Laplace, qui relie la pression capillaire
+$\Delta p$ à la tension de surface $\sigma$ et à la courbure $\kappa$
+de l'interface :
+\begin{equation}
+\Delta p=p_{\text{in}}-p_{\text{out}}=\sigma\kappa.
+\end{equation}
+Dans notre configuration, on considère une goutte circulaire (2D)
+en équilibre dans un fluide environnant. La pression est plus élevée
+à l'intérieur de la goutte en raison de la concentration des particules
+de fluides au sein de cette dernière. Pour une goutte en deux dimensions,
+la différence de pression est liée au rayon de courbure selon :
+\begin{equation}
+\Delta p=\frac{\sigma}{R}.
+\end{equation}
+Les simulations permettent de quantifier la pression interfaciale
+obtenue numériquement et de la comparer à la solution analytique,
+en faisant varier le rayon. Les paramètres sont résumés en Table \ref{tab:Param_laplace}. 
+
+\begin{table}[h]
+\begin{centering}
+\begin{tabular}{c|c}
+\hline 
+Domaine $L_{x}\times L_{y}$ & $200\times200$\tabularnewline
+Maillage $N_{x}\times N_{y}$ & $200\times200$\tabularnewline
+$\delta t$ & $0.1$\tabularnewline
+$W$ & $6\delta x$\tabularnewline
+$\sigma$ & $[1,10]$\tabularnewline
+$R$ & $[10,13,20,30,60]$\tabularnewline
+\end{tabular}
+\par\end{centering}
+\caption[Paramètres de simulation pour la loi de Laplace.]{Paramètres de simulation pour la loi de Laplace.\label{tab:Param_laplace}}
+\end{table}
+
+Les conditions aux bords sont périodiques dans tout le domaine. Les
+résultats de simulation sont visibles en Fig \ref{fig:laplace}.
+
+\begin{figure}[h]
+\begin{centering}
+\includegraphics[height=7cm]{images/laplace_sigma1_sigma10}
+\par\end{centering}
+\caption[Simulation de la loi de Laplace pour deux valeurs de $\sigma$ différentes.]{Simulation de la loi de Laplace pour deux valeurs de $\sigma$ différentes.
+En noir sont tracées les droites théoriques $\Delta p=\frac{\sigma}{R}$.\label{fig:laplace}}
+\end{figure}
+
+On peut observer la concordance entre les résultats de simulation
+et la solution analytique pour les deux valeurs de tension de surface
+: $\sigma=1$ et $\sigma=10$.
+
+Dans cette section, nous avons validé les différentes composantes
+du modèle numérique utilisé en confrontant les résultats de simulation
+à des solutions analytiques établies. Tout d’abord, l’évolution de
+la composition a été étudiée avec le problème de Stefan, illustrant
+la capacité du modèle à capturer fidèlement la dynamique de changement
+de phase avec une interface diffuse, en reproduisant les bons champs
+de composition à l'interface. Ensuite, les équations de Navier-Stokes
+ont été testées dans deux cas de référence : l’écoulement de Poiseuille
+à viscosité variable et la loi de Laplace. L’étude du double Poiseuille
+a mis en évidence l’importance du choix de schéma d’interpolation
+pour la viscosité, avec une meilleure précision obtenue par l’interpolation
+harmonique, notamment en présence de forts contrastes de viscosité.
+Enfin, la loi de Laplace a permis de vérifier la cohérence entre la
+courbure de l’interface et la résolution du champ de pression, validant
+ainsi la prise en compte correcte de la tension de surface dans le
+schéma numérique ainsi que dans la méthode à champ de phase.
+
+Ces résultats permettent de confirmer la bonne résolution des différentes
+équations, à la fois à travers la simulation de phénomènes diffusifs
+avec suivi d'interface, mais également à travers des phénomènes hydrodynamiques.
+
+\newpage
+
+\section{Adaptation des schémas numériques LBM}
+
+Après validation des équations développées, l’attention se porte désormais
+sur les instabilités observées dans le couplage au paysage thermodynamique,
+telles que rapportées dans la thèse de Verdier \cite{verdier_2022},
+en particulier celles associées aux matrices hessiennes des potentiels
+paraboloïdaux $K_{\pi}$.
+
+\subsection{Introduction d'un paramètre numérique de stabilité}
+
+L'introduction de paramètres non diagonaux dans les matrices $\bar{\boldsymbol{K}}_{\pi}$
+entraîne des instabilités numériques ne permettant pas de résoudre
+le système d'équations. Une des solutions pouvant régler ce problème
+est d'augmenter le taux de collision des équations de compositions,
+qui est directement lié à la stabilité du calcul lors de l'étape de
+collision. Ce taux de collision est, comme écrit précédemment, proportionnel
+au pas de temps et inversement proportionnel au pas d'espace au carré
+:
+\begin{equation}
+\tau_{\alpha}=\frac{\bar{M}_{\alpha}(\phi)}{\delta tc_{s}^{2}}+\frac{1}{2}=3\frac{\delta t}{\delta x^{2}}\bar{M}_{\alpha}(\phi)+\frac{1}{2}.
+\end{equation}
+Ainsi, augmenter le taux de collisions nécessite soit d'augmenter
+le pas de temps, soit de diminuer le pas d'espace, menant à un réseau
+davantage raffiné. Outre le fait que ces options augmentent le coût
+de calcul (spécifiquement pour le raffinement), les pas de temps et
+d'espace sont directement liés à la condition de nombre de Mach faible
+dans la méthode de Boltzmann sur réseau :
+\begin{equation}
+\text{Ma}=\frac{u}{c_{s}}\ll1.
+\end{equation}
+Or, la vitesse $c_{s}$ est proportionnelle à $\delta x/\delta t$.
+Ainsi, augmenter $\delta t$ ou diminuer $\delta x$ diminue la vitesse,
+et pourrait compromettre la condition de Mach faible. Une solution
+est de conserver ce rapport constant. Cela nécessite donc de raffiner
+nécessairement le maillage, et donc d'augmenter le coût et le temps
+de calcul. On propose ici une alternative à ces options, permettant
+d'augmenter le taux de collisions artificiellement, tout en conservant
+l'équation de composition cohérente, et sans changer les paramètres
+de discrétisation. L'astuce consiste à introduire un paramètre $\gamma$
+dans l'équation de composition :
+\begin{equation}
+\partial_{t}\gamma c\alpha+\nabla\cdot\gamma\boldsymbol{u}c_{\alpha}=\nabla\cdot\gamma\sum_{\alpha,\beta}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta}.
+\end{equation}
+Ici, toute l'équation a été multipliée par le paramètre $\gamma$.
+Cette équation n'est pas physique, mais permet d’illustrer la méthode
+numérique modifiée. D'après les règles de fonctions d'équilibre précédemment
+introduites, cela nécessite de modifier la fonction d'équilibre pour
+retrouver les bonnes grandeurs macroscopiques pour les différents
+moments :
+\begin{itemize}
+\item Le moment d'ordre 0 donne directement la composition multipliée par
+$\gamma$ :
+\begin{equation}
+\sum_{i}a_{i}^{\text{eq}}=\gamma c_{A}.
+\end{equation}
+\item Le moment d'ordre 1 est lié à l'advection multipliée par $\gamma$
+:
+\begin{equation}
+\sum_{i}\xi_{i\alpha}a_{i}=\gamma u_{\alpha}c_{A}.
+\end{equation}
+\item Le moment d'ordre 2 restitue le potentiel chimique multiplié par $\gamma$
+:
+\begin{equation}
+\sum_{i}\xi_{i\alpha}\xi_{i\beta}a_{i}=\gamma c_{s}^{2}\bar{\mu}_{A}\delta_{\alpha\beta}.
+\end{equation}
+\end{itemize}
+Cependant, il est également possible de ne pas prendre en compte le
+paramètre $\gamma$ dans le moment d'ordre 2 (le potentiel chimique),
+mais de considérer une nouvelle mobilité $\bar{\boldsymbol{M}}^{\prime}(\phi)=\gamma\bar{\boldsymbol{M}}(\phi)$.
+Dans ce cas, les développements (dont les règles simples ont été introduites
+dans le chapitre précédent) permettent de remonter à l'équation suivante
+:
+\begin{equation}
+\begin{aligned}\frac{\partial\gamma c_{\alpha}}{\partial t}+\nabla\cdot\gamma c_{\alpha}\boldsymbol{u} & =\nabla\cdot(c_{s}^{2}(\tau\delta t-\frac{\delta t}{2})(\nabla\mu_{\alpha}),\\
+\bar{M}_{\alpha}^{\prime}(\phi) & =c_{s}^{2}(\tau\delta t+\frac{\delta t}{2}).
+\end{aligned}
+\end{equation}
+Cette relation entre la mobilité et le taux de collision permet alors
+de définir le nouveau taux de collision, qui fait intervenir le paramètre
+$\gamma$ :
+\begin{equation}
+\begin{aligned}\gamma\bar{M}_{\alpha}(\phi)= & c_{s}^{2}(\tau\delta t+\frac{\delta t}{2}),\\
+\tau= & \frac{\gamma\bar{M}_{\alpha}(\phi)}{c_{s}^{2}}+\frac{1}{2}.
+\end{aligned}
+\end{equation}
+En revanche, cette méthode nécessite de modifier les relations entre
+la fonction d'équilibre et les grandeurs macroscopiques. En effet,
+les moments d'ordre 0 et 1 doivent conserver le paramètre $\gamma$,
+tandis que le moment d'ordre 2, par la modification du taux de collision,
+ne doit correspondre qu'au potentiel chimique.
+
+On définit comme nouvelle fonction de distribution (on l'écrit pour
+le composant $A$, mais est analogue pour le composant $B$) :
+\begin{equation}
+a_{i}^{eq}=\begin{cases}
+\gamma c_{A}-(1-w_{0})\bar{\mu}_{A} & i=0\\
+w_{i}\big(\bar{\mu}_{A}+\gamma c_{A}\frac{\xi_{i\alpha}u_{\alpha}}{c_{s}^{2}}\big) & i\ne0.
+\end{cases}
+\end{equation}
+
+Cette fonction assure les conditions suivantes : 
+\begin{itemize}
+\item Le moment d'ordre 0 donne directement la composition multipliée par
+$\gamma$ :
+\begin{equation}
+\sum_{i}a_{i}^{\text{eq}}=\gamma c_{A}.
+\end{equation}
+\item Le moment d'ordre 1 est lié à l'advection multipliée par $\gamma$
+:
+\begin{equation}
+\sum_{i}\xi_{i\alpha}a_{i}=\gamma u_{\alpha}c_{A}.
+\end{equation}
+\item Le moment d'ordre 2 restitue le potentiel chimique :
+\begin{equation}
+\sum_{i}\xi_{i\alpha}\xi_{i\beta}a_{i}=c_{s}^{2}\bar{\mu}_{A}\delta_{\alpha\beta}.
+\end{equation}
+\end{itemize}
+Afin de récupérer la composition (ou le terme d’advection), il suffit
+de diviser le moment d'ordre 0 (ou le moment d'ordre 1) par $\gamma$.
+De cette manière, le paramètre $\gamma$ intervient dans le taux de
+collision mais n'impacte pas le reste de la physique, étant donné
+que les grandeurs macroscopiques sont correctement récupérées. 
+
+Nous allons désormais étudier l'influence du paramètre introduit sur
+la résolution des équations de composition.
+
+\subsection{Estimation de l'erreur créée par la modification du schéma numérique}
+
+Afin d'étudier l'erreur éventuellement introduite en raison du paramètre
+numérique $\gamma$, nous reprenons le cas de Stefan précédemment
+introduit. En effet, ce cas permet d'étudier la diffusion des composants
+mais également le champ de composition à l'interface. Les paramètres
+présentés en Table \ref{tab:Param_stefan} sont utilisés à nouveau,
+mais en faisant varier la valeur de $\gamma$ sur une plage allant
+de 1 à 15. Il est important de noter que nous avons ici conservé les
+matrices identités et diagonales, en raison de la solution analytique,
+valable seulement pour des matrices diagonales. Nous ne connaissons
+donc pas l'erreur éventuelle créée par le paramètre $\gamma$ en présence
+de termes non-diagonaux.
+
+En Fig. \ref{fig:Position-de-l'interface-2} est représentée l'évolution
+de la position de l'interface $x_{I}$ au cours du temps en fonction
+du coefficient $\gamma$, pour des valeurs allant de $\gamma=1$ à
+$\gamma=15$. On remarque que le front de diffusion varie très peu
+avec l'augmentation de $\gamma$, suivant la solution analytique au
+cours du temps (Eq \ref{eq:sol_anal_stefan}). 
+
+\begin{figure}[h]
+\begin{centering}
+\includegraphics[height=7cm]{/home/catB/cm270055/These/écrits/manuscrit_remanie/images/front_diffusion_gamma}
+\par\end{centering}
+\caption[Étude de l'impact du paramètre $\gamma$ sur un cas de diffusion.]{Position de l'interface au cours du temps pour différents $\gamma$
+en comparaison à la solution analytique. \label{fig:Position-de-l'interface-2}}
+\end{figure}
+
+Afin d'étudier de manière plus quantitative l'erreur liée au paramètre
+$\gamma$, on introduit l'erreur $\text{L}_{2}$ sur la position de
+l'interface de front de diffusion au cours du temps pour les différentes
+valeurs de $\gamma$ en comparaison au cas de référence numérique
+$\gamma=1$ :
+\begin{equation}
+\text{L}_{2}(\gamma)=\Bigg[\sum_{t}\big(x_{\text{I}}(t,1)-x_{\text{I}}(t,\gamma)\big)^{2}\Bigg]^{1/2}.
+\end{equation}
+L'erreur en fonction de $\gamma$ est visible en Fig. \ref{fig:Erreur}.
+On observe que l'erreur induite est proportionnelle à $\gamma^{2}$
+avec un coefficient de l'ordre de $10^{-6}$. 
+
+\begin{figure}
+\begin{centering}
+\includegraphics[height=7.5cm]{/home/catB/cm270055/These/écrits/manuscrit_remanie/images/error_gamma}
+\par\end{centering}
+\caption[Erreur créée par le paramètre $\gamma$.]{Erreur créée par le paramètre $\gamma$ sur la position de l’interface
+au cours du temps par rapport à la simulation $\gamma=1$. L'erreur
+est proportionnelle à $\gamma^{2}$ avec un coefficient de l'ordre
+de 10$^{-6}$.\label{fig:Erreur}}
+\end{figure}
+
+Cette erreur permet de déterminer les erreurs cumulées sur le temps
+de simulation. Afin de connaître l'erreur sur chaque point de simulation
+au cours du temps, sont tracées en Fig. \ref{fig:absolue_relative}
+les erreurs relatives entre la solution analytique et la position
+de l'interface à chaque instant de la simulation, pour les différentes
+valeurs de $\gamma$. Ces erreurs sont définies par les relations
+suivantes :
+\begin{equation}
+\begin{aligned}E_{\text{rel}}(\gamma,t) & =\frac{x_{I}^{\text{ref}}(t)-x_{I}(\gamma,t)}{x_{I}^{\text{ref}}(t)}\end{aligned}
+.
+\end{equation}
+
+\begin{figure}
+\begin{centering}
+\includegraphics[height=7.5cm]{images/erreur_relative_gamma}
+\par\end{centering}
+\caption[Erreur relative et absolue.]{Erreurs relatives créées par le paramètre $\gamma$ sur la position
+de l’interface au cours du temps. \label{fig:absolue_relative} Les
+oscillations proviennent de la discrétisation de l'espace et du passage
+de l'interface d'une maille à la suivante. Les erreurs sont plus importantes
+pour des $\gamma$ élevées, mais restent cependant sous la barre des
+2$\%$ sur toute la durée de la simulation.}
+\end{figure}
+
+Les oscillations observées dans les résultats proviennent du maillage.
+En effet, le déplacement de l’interface d’une maille à l’autre s’effectue
+de manière discrète, ce qui introduit des discontinuités locales.
+Un raffinement du maillage permettrait probablement de réduire ces
+oscillations, en rendant le passage de l’interface d’une cellule à
+l’autre plus progressif. Les erreurs relatives montrent une surestimation
+au début de la simulation, possiblement liée à l’étape d’initialisation.
+Par la suite, ces erreurs diminuent pour atteindre des valeurs inférieures
+à 1$\%$ pour l’ensemble des valeurs du paramètre $\gamma$, ce qui
+confirme son impact négligeable sur les résultats dans les conditions
+considérées. Il convient toutefois de souligner à nouveau que ces
+simulations ont été réalisées avec des matrices identité, ne permettant
+pas encore de quantifier l’influence du paramètre $\gamma$ dans des
+configurations plus générales, notamment celles impliquant des matrices
+hessiennes non diagonales qui seront étudiées ultérieurement.
+
+En Fig. \ref{fig:compo_interface_gamma} sont représentés les champs
+de composition à l'interface pour les deux instants $500\delta t$
+et $10000\delta t$. Les erreurs relatives associées à chaque instant
+sont visibles en Fig. \ref{fig:erreur_compo_gamma}. Ici, seulement
+l'erreur sur le composant $A$ est représentée pour les deux valeurs
+de $\gamma$, afin de ne pas surcharger le graphique. On remarque
+un comportement similaire pour les deux valeurs de $\gamma$, avec
+une erreur relative de quelques pourcents supérieurs pour $\gamma=10$,
+principalement au sein de l'interface, traduisant à nouveau l'impact
+de l'interface diffuse dans la résolution du champ de composition.
+
+\begin{figure}
+\begin{centering}
+\includegraphics[height=7cm]{images/compo_interface_gamma_5dt}\includegraphics[height=7cm]{images/compo_interface_gamma_100dt}
+\par\end{centering}
+\caption[Étude de l'impact du paramètre $\gamma$ sur un cas de diffusion.]{Champ de composition à l'interface pour deux instants (à gauche :
+$500\delta t$, à droite : $10000\delta t$) et pour deux valeurs
+de $\gamma$ différentes ($\gamma=1$ représenté par des cercles,
+$\gamma=10$ par des triangles). Les deux instants montrent la faible
+influence du paramètre $\gamma$ sur la résolution du champ de composition
+en dehors mais également au sein de l'interface.\label{fig:compo_interface_gamma}}
+\end{figure}
+
+\begin{figure}
+\begin{centering}
+\includegraphics[height=7cm]{images/erreur_compo_gamma_5dt}\includegraphics[height=7cm]{images/erreur_compo_gamma_100dt}
+\par\end{centering}
+\caption[Étude de l'impact du paramètre $\gamma$ sur un cas de diffusion.]{Erreur relative des simulations du champ de composition $c_{A}$
+aux abords et au sein de l'interface, pour deux instants différents
+(à gauche : $500\delta t$, à droite : $10000\delta t$) et deux valeurs
+de $\gamma$ différentes ($\gamma=1$ représenté par des cercles bleus,
+$\gamma=10$ par des triangles rouges). Dans les deux figures, les
+erreurs se concentrent au sein de l'interface, avec des écarts de
+quelques pourcents entre les erreurs de simulation pour $\gamma=1$
+et $\gamma=10$. \label{fig:erreur_compo_gamma}}
+\end{figure}
+
+
+\section{Conclusion du chapitre}
+
+Dans ce chapitre, nous avons premièrement introduit les paramètres
+thermodynamiques importants dans les verres nucléaires et en particulier
+dans le cas d'un système ternaire. Ces paramètres, notamment les matrices
+hessiennes et les compositions d'équilibres, proviennent des bases
+de données thermodynamiques, et ont une signification physique importante
+: les compositions d'équilibres représentent l'état final des phases
+à partir d'une composition initiale globale, et les matrices hessiennes
+permettent de faire une approximation des énergies libres proche de
+l'équilibre, influençant le comportement du système. 
+
+Nous avons également introduit le modèle à champ de phase utilisé
+pour représenter le système du verre, notamment à travers la formulation
+grand potentiel, permettant de représenter le système non pas par
+les paraboloïdes d'énergies libres, mais par les fonctions grand potentiel
+faisant intervenir le potentiel chimique, moteur des transferts de
+composition aux interfaces.
+
+Ce chapitre a également servi à introduire le schéma numérique basé
+sur une méthode de Boltzmann sur réseau, en montrant en particulier
+le lien entre les équations continues et les fonctions d'équilibre.
+
+La validité de ce schéma a été étudiée sur différents cas de validation
+en comparaison à des solutions analytiques connues, pour les équations
+de composition mais également pour les équations de Navier-Stokes.
+Ces validations ont traduit la bonne prise en compte des phénomènes
+diffusifs et hydrodynamiques.
+
+Enfin, un schéma numérique modifié a été proposé afin de rendre possible
+les simulations avec des matrices hessiennes non diagonales, à travers
+l'introduction d'un paramètre numérique de stabilité. Ce schéma permet
+d'augmenter la stabilité sans augmenter le coût de calcul. L'erreur
+introduite par ce paramètre a été estimée sur un cas simple de diffusion,
+seulement pour des matrices diagonales.
+\end{document}

@@ -1,0 +1,212 @@
+%% LyX 2.3.4.2 created this file.  For more info, see http://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[french,12pt,a4paper,noindentafter,openright,twoside]{report}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{verbose,bmargin=3cm}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage[authoryear]{natbib}
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+
+\usepackage{csquotes}
+
+
+
+\usepackage{calc}
+\usepackage{xfp}
+\newlength{\myTextHeight}
+\setlength{\myTextHeight}{\paperheight*\real{0.7}}
+
+\newlength{\myTextWidth}
+\setlength{\myTextWidth}{\myTextHeight*\ratio{\paperwidth}{\paperheight}}
+
+\newlength{\myVmargin}
+
+\setlength{\myVmargin}{\paperheight-\myTextHeight}
+
+\newlength{\myHmargin}
+
+\setlength{\myHmargin}{\paperwidth-\myTextWidth}
+
+
+
+\newlength{\myTopmargin}
+\newlength{\myBotmargin}
+\setlength{\myTopmargin}{\myVmargin*\real{0.5}}
+\setlength{\myBotmargin}{\myVmargin*\real{0.5}}
+
+\newlength{\myOuterMargin}
+\newlength{\myInnerMargin}
+
+\setlength{\myOuterMargin}{\myHmargin*\real{0.4}}
+\setlength{\myInnerMargin}{\myHmargin*\real{0.6}}
+
+\usepackage[]{geometry}
+\geometry{verbose,top=\myTopmargin,bottom=\myBotmargin,outer=2.2cm,inner=2.8cm, marginparsep=0.1cm, marginparwidth=1.9cm, headheight=28pt}
+\savegeometry{default}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%% calc char count per line
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\edef\charcount{\fpeval{\myTextWidth/1ex}} % line length divided by char length for total chars
+\edef\spaces{\fpeval{(\charcount+1)/(4.8+1)}} % calc spaces between words using average word length (4.8 in french)
+\edef\wordchars{\fpeval{\charcount-\spaces}} % average letters per line. should not be higher than 80
+
+
+\newenvironment{dummyenv}[0]{}{}
+\newcommand{\dummycmd}[1]{} 
+\input{UPSthesis_preamble.tex}
+
+
+
+
+\AfterPackage{refstyle}{%
+\IfPackageLoadedTF{refstyle}{%
+\newref{sec}{name = \RSsectxt}%
+}{}
+}
+
+\AfterPackage{babel}{%
+\usepackage{listings}
+\lstset{frameround=fttt,language=C++,numbers=left,breaklines=true}
+\usepackage[font=small]{caption}
+
+\captionsetup{width=.9\textwidth}
+}
+
+\usepackage{changepage}
+\newlength{\offsetpage}
+\setlength{\offsetpage}{1.25in}
+\newenvironment{widepage}{%
+\begin{adjustwidth}{-\offsetpage}{-\offsetpage}%
+\addtolength{\textwidth}{2\offsetpage}%
+\begin{center}%
+}%
+{%
+\end{center}%
+\end{adjustwidth}%
+}
+
+\makeatother
+
+\usepackage{babel}
+\makeatletter
+\addto\extrasfrench{%
+   \providecommand{\og}{\leavevmode\flqq~}%
+   \providecommand{\fg}{\ifdim\lastskip>\z@\unskip\fi~\frqq}%
+}
+
+\makeatother
+\begin{document}
+\addcontentsline{toc}{chapter}{Introduction générale}
+
+\chapter*{Introduction générale}
+
+Le Commissariat à l’Énergie Atomique et aux Énergies Alternatives
+(CEA) mène des recherches dans le domaine du traitement des déchets
+nucléaires depuis les années 1950, notamment par le développement
+des premières maquettes de vitrification, qui ont permis par la suite
+l’industrialisation du procédé. L'une des problématiques principales
+persistantes est de réduire la quantité de colis vitrifiés à entreposer.
+Cette diminution nécessite une augmentation de la capacité de charge
+en déchets nucléaires de ces colis. Ainsi, les travaux actuels visent
+à optimiser la capacité de confinement du verre. Toutefois, l’augmentation
+de la teneur en déchets peut, sous certaines conditions de composition
+et de température, entraîner une séparation de phase liquide/liquide,
+menant à un verre hétérogène, composé d'une phase goutte et une phase
+matrice. L'évolution de ces phases au cours du temps entraîne une
+réorganisation de la composition via des mécanismes thermodynamiques
+comme le mûrissement d'Ostwald. Ce phénomène entraîne notamment une
+augmentation du rayon moyen des gouttes, accompagnée d'un enrichissement
+en déchets nucléaires en leur sein. Les effets hydrodynamiques sur
+ces gouttes liquides peuvent également impacter l'évolution de la
+répartition des phases. Cela a pour conséquence de créer des amas
+liquides riches en déchets nucléaires entraînant une phase cristalline
+résiduelle, et donc une microstructure finale hétérogène avec une
+répartition inconnue des gouttes. De plus, le transfert de masse dans
+le système peut entraîner une variation de masse volumique au cours
+du temps au sein des différentes phases, menant à des écoulements
+induits modifiant également cette microstructure.
+
+Ce travail de thèse s'inscrit dans le projet SIVIT du CEA. Ce projet
+de recherche se situe à l’interface de plusieurs disciplines : physique,
+chimie, science des matériaux et modélisation numérique. Il réunit
+expérimentateurs, chimistes, thermodynamiciens et numériciens, qui
+collaborent à l’élaboration de cette nouvelle formulation de verre,
+dont la concentration en déchets nucléaires est augmentée, et dont
+il est nécessaire d'étudier et de prédire la microstructure finale.
+Cette thèse se concentre principalement sur les aspects liés à la
+modélisation et à la simulation numérique pour la prédiction de la
+répartition des différentes phases au sein du colis vitrifié.
+
+Verdier et al. \cite{verdier_2022,Verdier_2024} ont réalisé une étude
+sur un système simplifié en considérant la séparation de phase d'un
+verre à trois composants. Ils ont développé et validé un modèle à
+champ de phase basé sur une méthode grand potentiel couplant à la
+fois la thermodynamique et l'hydrodynamique. Ils ont utilisé une méthode
+de Boltzmann sur réseau pour résoudre le système d'équation défini
+par ce modèle. Ceci leur a permis de simuler numériquement le mûrissement
+d'Ostwald induit par la thermodynamique dans un système à trois composants,
+couplé aux phénomènes hydrodynamiques, notamment la sédimentation. 
+
+Toutefois, ils ont limité leurs travaux à quelques systèmes modèles
+simples qui étaient déjà étudiés dans la littérature (\cite{maugis_1997,heulens_2011}),
+et n'ont pas pu représenter le comportement thermodynamique et hydrodynamique
+des verres réels. En effet, construire un modèle à champ de phase
+est une tâche difficile, car il s'agit d'un formalisme qui doit rendre
+compte à la fois des propriétés thermodynamiques du matériau, mais
+également des dynamiques d'évolution du système. Dans ce contexte,
+une première approche basée sur un modèle simplifié est nécessaire.
+Cette première approche simplificatrice permet de déterminer la possibilité
+d'étudier un système ternaire arbitraire, et d'identifier les principaux
+comportements attendus. Cependant, utiliser ce modèle sur une substance
+réelle est une étape complexe. En effet, il devient nécessaire d'intégrer
+de nombreux paramètres physiques, tels que les coefficients de diffusion,
+les viscosités, mais également les valeurs thermodynamiques propres
+au matériau.
+
+C'est ce qui justifie cette étude. Elle consiste à adapter les modèles
+existants à un système réel de verre de vitrification nucléaire hétérogène
+afin d'en étudier le comportement à haute température lors de la séparation
+de phase. Les difficultés de ce travail sont notamment liées à la
+disparité des échelles d'espace et de temps des différents phénomènes
+physiques intervenant dans le système verrier, faisant intervenir
+des coefficients dont les ordres de grandeurs peuvent différer. Ces
+différentes échelles imposent une adaptation spécifique de la résolution
+numérique afin de capturer l'ensemble de la dynamique. Un travail
+technique, mais également une compréhension des phénomènes en jeu
+menant à ces disparités, sont nécessaires afin d'obtenir des résultats
+complets montrant l'évolution de la dynamique au sein du système aux
+différentes échelles. 
+
+L'objectif du Chapitre \ref{chap:=0000C9tat-de-l'art} est d'introduire
+les éléments bibliographiques du cadre de la thèse. Premièrement,
+le contexte des verres de vitrification nucléaire est posé. Par la
+suite, les méthodes utilisées sont introduites : la méthode à champ
+de phase pour la modélisation du système, et la méthode de Boltzmann
+sur réseau pour la résolution du système d'équation.
+
+L'objectif du Chapitre \ref{chap:chapitre1} est de rappeler le modèle
+mathématique développé dans la littérature et de l'adapter à la prise
+en compte des paramètres thermodynamiques et hydrodynamiques cohérents
+avec le système verrier.
+
+L'objectif du Chapitre \ref{chap:chapitre2} est de présenter les
+résultats des simulations numériques montrant l'impact des phénomènes
+thermodynamiques et hydrodynamiques sur l'évolution des phases séparées,
+notamment en fonction de la quantité de déchets insérée.
+
+L'objectif du Chapitre \ref{chap:chapitre3} est de présenter un travail
+d'ouverture sur la prise en compte de la variation de masse volumique
+au sein du système. Pour des questions de simplification, cette première
+étape a consisté à étudier à un système liquide/solide de croissance
+cristalline.
+
+Enfin, les conclusions de ce travail sont exposées, accompagnées de
+perspectives permettant d’envisager de nouvelles pistes de recherche.
+\end{document}

@@ -111,17 +111,29 @@ Le Commissariat à l’Énergie Atomique et aux Énergies Alternatives (CEA)
  mène des recherches dans le domaine du traitement des déchets nucléaires
  depuis les années 1950, notamment par le développement des premières maquettes
  de vitrification, qui ont permis par la suite l’industrialisation du procédé.
- Les travaux actuels visent à optimiser la capacité de confinement du verre
- afin de réduire le volume final de colis à entreposer.
+ L'une des problématiques principales persistantes est de réduire la quantité
+ de colis vitrifiés à entreposer.
+ Cette diminution nécessite une augmentation de la capacité de charge en
+ déchets nucléaires de ces colis.
+ Ainsi, les travaux actuels visent à optimiser la capacité de confinement
+ du verre.
  Toutefois, l’augmentation de la teneur en déchets peut, sous certaines
- conditions, induire une séparation de phase liquide-liquide, modifiant
- ainsi la microstructure finale du verre.
- Ceci a pour conséquence de créer des amas liquides riches en déchets nucléaires
+ conditions de composition et de température, entraîner une séparation de
+ phase liquide/liquide, menant à un verre hétérogène, composé d'une phase
+ goutte et une phase matrice.
+ L'évolution de ces phases au cours du temps entraîne une réorganisation
+ de la composition via des mécanismes thermodynamiques comme le mûrissement
+ d'Ostwald.
+ Ce phénomène entraîne notamment une augmentation du rayon moyen des gouttes,
+ accompagnée d'un enrichissement en déchets nucléaires en leur sein.
+ Les effets hydrodynamiques sur ces gouttes liquides peuvent également impacter
+ l'évolution de la répartition des phases.
+ Cela a pour conséquence de créer des amas liquides riches en déchets nucléaires
  entraînant une phase cristalline résiduelle, et donc une microstructure
- du verre final hétérogène et une répartition des phases molybdiques inconnue.
+ finale hétérogène avec une répartition inconnue des gouttes.
  De plus, le transfert de masse dans le système peut entraîner une variation
  de masse volumique au cours du temps au sein des différentes phases, menant
- à des écoulements induits et une modification de la microstructure du verre.
+ à des écoulements induits modifiant également cette microstructure.
 \end_layout
 
 \begin_layout Standard
@@ -129,10 +141,12 @@ Ce travail de thèse s'inscrit dans le projet SIVIT du CEA.
  Ce projet de recherche se situe à l’interface de plusieurs disciplines
  : physique, chimie, science des matériaux et modélisation numérique.
  Il réunit expérimentateurs, chimistes, thermodynamiciens et numériciens,
- qui collaborent à l’élaboration de cette nouvelle formulation de verre.
+ qui collaborent à l’élaboration de cette nouvelle formulation de verre,
+ dont la concentration en déchets nucléaires est augmentée, et dont il est
+ nécessaire d'étudier et de prédire la microstructure finale.
  Cette thèse se concentre principalement sur les aspects liés à la modélisation
- et à la simulation numérique pour l'amélioration de la formulation des
- verres nucléaires.
+ et à la simulation numérique pour la prédiction de la répartition des différent
+es phases au sein du colis vitrifié.
 \end_layout
 
 \begin_layout Standard
@@ -153,22 +167,62 @@ cite{verdier_2022,Verdier_2024}
  ont réalisé une étude sur un système simplifié en considérant la séparation
  de phase d'un verre à trois composants.
  Ils ont développé et validé un modèle à champ de phase basé sur une méthode
- de grand potentiel couplant à la fois la thermodynamique et l'hydrodynamique.
+ grand potentiel couplant à la fois la thermodynamique et l'hydrodynamique.
  Ils ont utilisé une méthode de Boltzmann sur réseau pour résoudre le système
  d'équation défini par ce modèle.
  Ceci leur a permis de simuler numériquement le mûrissement d'Ostwald induit
- par la thermodynamique dans un système à trois composants en retrouvant
- la loi d'Ostwald classique à ce phénomène.
- Toutefois, ils n'ont travaillé que sur des paramètres arbitraires, ne permettan
-t pas de représenter le comportement thermodynamique et hydrodynamique réel
- des verres.
+ par la thermodynamique dans un système à trois composants, couplé aux phénomène
+s hydrodynamiques, notamment la sédimentation.
+ 
+\end_layout
+
+\begin_layout Standard
+Toutefois, ils ont limité leurs travaux à quelques systèmes modèles simples
+ qui étaient déjà étudiés dans la littérature (
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{maugis_1997,heulens_2011}
+\end_layout
+
+\end_inset
+
+), et n'ont pas pu représenter le comportement thermodynamique et hydrodynamique
+ des verres réels.
+ En effet, construire un modèle à champ de phase est une tâche difficile,
+ car il s'agit d'un formalisme qui doit rendre compte à la fois des propriétés
+ thermodynamiques du matériau, mais également des dynamiques d'évolution
+ du système.
+ Dans ce contexte, une première approche basée sur un modèle simplifié est
+ nécessaire.
+ Cette première approche simplificatrice permet de déterminer la possibilité
+ d'étudier un système ternaire arbitraire, et d'identifier les principaux
+ comportements attendus.
+ Cependant, utiliser ce modèle sur une substance réelle est une étape complexe.
+ En effet, il devient nécessaire d'intégrer de nombreux paramètres physiques,
+ tels que les coefficients de diffusion, les viscosités, mais également
+ les valeurs thermodynamiques propres au matériau.
 \end_layout
 
 \begin_layout Standard
 C'est ce qui justifie cette étude.
  Elle consiste à adapter les modèles existants à un système réel de verre
- de vitrification nucléaire afin d'en étudier le comportement à haute températur
-e lors de séparation de phase.
+ de vitrification nucléaire hétérogène afin d'en étudier le comportement
+ à haute température lors de la séparation de phase.
+ Les difficultés de ce travail sont notamment liées à la disparité des échelles
+ d'espace et de temps des différents phénomènes physiques intervenant dans
+ le système verrier, faisant intervenir des coefficients dont les ordres
+ de grandeurs peuvent différer.
+ Ces différentes échelles imposent une adaptation spécifique de la résolution
+ numérique afin de capturer l'ensemble de la dynamique.
+ Un travail technique, mais également une compréhension des phénomènes en
+ jeu menant à ces disparités, sont nécessaires afin d'obtenir des résultats
+ complets montrant l'évolution de la dynamique au sein du système aux différente
+s échelles.
  
 \end_layout
 
@@ -183,10 +237,10 @@ noprefix "false"
 
 \end_inset
 
- a été d'introduire les éléments bibliographiques du cadre de la thèse.
+ est d'introduire les éléments bibliographiques du cadre de la thèse.
  Premièrement, le contexte des verres de vitrification nucléaire est posé.
- Par la suite, les méthodes utilisés sont introduites : la méthode à champ
- de phase pour la modélisation du système, et la méthode de Boltzmann sur
+ Par la suite, les méthodes utilisées sont introduites : la méthode à champ
+ de phase pour la modélisation du système et la méthode de Boltzmann sur
  réseau pour la résolution du système d'équation.
 \end_layout
 
@@ -201,9 +255,9 @@ noprefix "false"
 
 \end_inset
 
- a été de rappeler le modèle mathématique développé dans la littérature
- et de l'adapter à la prise en compte des paramètres thermodynamiques et
- hydrodynamiques cohérents avec le système verrier.
+ est de rappeler le modèle mathématique développé dans la littérature et
+ de l'adapter à la prise en compte des paramètres thermodynamiques et hydrodynam
+iques cohérents avec le système verrier.
 \end_layout
 
 \begin_layout Standard
@@ -217,9 +271,9 @@ noprefix "false"
 
 \end_inset
 
- a été de réaliser des simulations numériques montrant l'impact des phénomènes
- thermodynamiques et hydrodynamiques, notamment en fonction de la quantité
- de déchets insérée.
+ est de présenter les résultats des simulations numériques montrant l'impact
+ des phénomènes thermodynamiques et hydrodynamiques sur l'évolution des
+ phases séparées, notamment en fonction de la quantité de déchets insérée.
 \end_layout
 
 \begin_layout Standard
@@ -233,7 +287,7 @@ noprefix "false"
 
 \end_inset
 
- a été de réaliser un travail d'ouverture sur la prise en compte de la variation
+ est de présenter un travail d'ouverture sur la prise en compte de la variation
  de masse volumique au sein du système.
  Pour des questions de simplification, cette première étape a consisté à
  étudier à un système liquide/solide de croissance cristalline.

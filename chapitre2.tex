@@ -1,0 +1,1795 @@
+%% LyX 2.3.4.2 created this file.  For more info, see http://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[french,12pt,a4paper,noindentafter,openright,twoside]{report}
+\usepackage[T1]{fontenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[authoryear]{natbib}
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+%% Because html converters don't know tabularnewline
+\providecommand{\tabularnewline}{\\}
+%% A simple dot to overcome graphicx limitations
+\newcommand{\lyxdot}{.}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+
+\usepackage{csquotes}
+
+
+
+\usepackage{calc}
+\usepackage{xfp}
+\newlength{\myTextHeight}
+\setlength{\myTextHeight}{\paperheight*\real{0.7}}
+
+\newlength{\myTextWidth}
+\setlength{\myTextWidth}{\myTextHeight*\ratio{\paperwidth}{\paperheight}}
+
+\newlength{\myVmargin}
+
+\setlength{\myVmargin}{\paperheight-\myTextHeight}
+
+\newlength{\myHmargin}
+
+\setlength{\myHmargin}{\paperwidth-\myTextWidth}
+
+
+
+\newlength{\myTopmargin}
+\newlength{\myBotmargin}
+\setlength{\myTopmargin}{\myVmargin*\real{0.5}}
+\setlength{\myBotmargin}{\myVmargin*\real{0.5}}
+
+\newlength{\myOuterMargin}
+\newlength{\myInnerMargin}
+
+\setlength{\myOuterMargin}{\myHmargin*\real{0.4}}
+\setlength{\myInnerMargin}{\myHmargin*\real{0.6}}
+
+\usepackage[]{geometry}
+\geometry{verbose,top=\myTopmargin,bottom=\myBotmargin,outer=2.2cm,inner=2.8cm, marginparsep=0.1cm, marginparwidth=1.9cm, headheight=28pt}
+\savegeometry{default}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%% calc char count per line
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\edef\charcount{\fpeval{\myTextWidth/1ex}} % line length divided by char length for total chars
+\edef\spaces{\fpeval{(\charcount+1)/(4.8+1)}} % calc spaces between words using average word length (4.8 in french)
+\edef\wordchars{\fpeval{\charcount-\spaces}} % average letters per line. should not be higher than 80
+
+
+\newenvironment{dummyenv}[0]{}{}
+\newcommand{\dummycmd}[1]{} 
+\input{UPSthesis_preamble.tex}
+
+
+
+
+\AfterPackage{refstyle}{%
+\IfPackageLoadedTF{refstyle}{%
+\newref{sec}{name = \RSsectxt}%
+}{}
+}
+
+\AfterPackage{babel}{%
+\usepackage{listings}
+\lstset{frameround=fttt,language=C++,numbers=left,breaklines=true}
+\usepackage[font=small]{caption}
+
+\captionsetup{width=.9\textwidth}
+}
+
+\usepackage{changepage}
+\newlength{\offsetpage}
+\setlength{\offsetpage}{1.25in}
+\newenvironment{widepage}{%
+\begin{adjustwidth}{-\offsetpage}{-\offsetpage}%
+\addtolength{\textwidth}{2\offsetpage}%
+\begin{center}%
+}%
+{%
+\end{center}%
+\end{adjustwidth}%
+}
+
+\makeatother
+
+\usepackage{babel}
+\makeatletter
+\addto\extrasfrench{%
+   \providecommand{\og}{\leavevmode\flqq~}%
+   \providecommand{\fg}{\ifdim\lastskip>\z@\unskip\fi~\frqq}%
+}
+
+\makeatother
+\begin{document}
+
+\chapter{Étude de l'impact de la quantité de déchets sur la dynamique\label{chap:chapitre2}}
+
+Le chapitre précédent a permis d'introduire le modèle physique utilisé
+pour représenter un système ternaire adapté à des verres nucléaires,
+notamment à travers la prise en compte des grandeurs thermodynamiques
+pertinentes. Une modification du schéma numérique a été proposée afin
+d'augmenter la stabilité tout en évitant l'augmentation du coût de
+calcul. Ce chapitre a pour objectif de montrer les résultats de simulation
+des phénomènes physiques importants au sein du système liquide en
+prenant en compte les paramètres thermodynamiques et hydrodynamiques
+cohérents avec les conditions réelles. Pour commencer, une discussion
+sur les échelles des phénomènes physiques est menée, permettant de
+définir deux régimes pertinents. Les résultats de simulation portant
+sur les deux régimes différents sont ensuite présentés.
+
+\section{Séparation des effets physiques}
+
+L'évolution de la phase dispersée est régie par deux phénomènes physiques
+majeurs se produisant à des échelles de temps très différentes. Le
+premier phénomène est lié à un déséquilibre thermodynamique, qui engendre
+des flux de compositions entre les phases, mais également entre les
+gouttes, en fonction de leur rayon. La composition tend progressivement
+à se réorganiser pour atteindre l’équilibre, ce qui conduit à la disparition
+des petites gouttelettes au profit des plus grosses, jusqu’à homogénéisation
+du potentiel chimique dans tout le domaine, signifiant l'équilibre
+thermodynamique. Ce phénomène, dominé par le coefficient de diffusion
+chimique $D$ et la tension de surface $\sigma$, est le mûrissement
+d’Ostwald.
+
+Le second phénomène résulte de la différence de masse volumique entre
+les phases, entraînant la sédimentation des gouttelettes sous l'effet
+de la gravité. Il est principalement gouverné par la viscosité du
+milieu $\nu$, et particulièrement la viscosité cinématique de la
+phase matrice (phase 0) $\nu_{0}$. 
+
+Si l'on prend des ordres de grandeurs représentatifs des verres autour
+de 1000 degrés Celsius, le coefficient de diffusion est de l'ordre
+de $10^{-12}$ m$^{2}$/s \cite{pablo_2017,pablo_these_2017}, tandis
+que la viscosité cinématique est de l'ordre de $0.1$ m$^{2}$/s.
+Ces deux paramètres caractéristiques diffèrent de plusieurs ordres
+de grandeur, ce qui implique que les phénomènes en jeu se manifestent
+sur des échelles de temps bien distinctes.
+
+Nous nous appuyons donc sur une compréhension bien établie dans la
+littérature, selon laquelle l’évolution de la séparation de phases
+liquide--liquide peut être divisée en deux régimes distincts \cite{siggia_1979}
+: un premier régime dominé par la diffusion, typiquement observé à
+petite échelle, suivi d’un régime hydrodynamique à plus grande échelle,
+où les écoulements fluides deviennent le principal moteur de l'évolution
+du système.
+
+Pour séparer ces deux régimes, nous introduisons le nombre de Péclet,
+qui quantifie l’influence relative des effets d’advection et de diffusion
+: 
+\begin{equation}
+\text{Pe}=\frac{UR}{D},
+\end{equation}
+où $U$ est la vitesse des gouttelettes, $R$ leur rayon moyen, et
+$D$ le coefficient de diffusion chimique. En raison de la forte viscosité
+du verre fondu, l’hypothèse de Stokes peut être utilisée afin d'estimer
+la vitesse des gouttelettes de masse volumique $\rho_{1}$ et de viscosité
+dynamique $\eta_{1}$ dans un fluide environnant de masse volumique
+$\rho_{0}$ et de viscosité dynamique $\eta_{0}$ sous l'effet de
+la gravité $g$ : 
+\begin{equation}
+U=\frac{2}{9}\frac{R^{2}(\rho_{1}-\rho_{0})g}{\eta_{0}}.\label{eq:vitesse_stokes}
+\end{equation}
+En substituant cette expression dans celle du nombre de Péclet, on
+obtient $\text{Pe}\propto R^{3}$, ce qui montre que la taille des
+gouttelettes influence fortement leur dynamique. La masse volumique
+d'un verre SiO$_{2}$-Na$_{2}$O est de l'ordre de grandeur de 3000
+kg/m$^{3}$ \cite{fluegel_2008}. La phase matrice étant principalement
+constituée de ces deux éléments, on définit la masse volumique caractéristique
+$\rho_{0}=3000$ kg/m$^{3}$. Le molybdène étant un élément lourd,
+sa forte concentration dans la phase gouttes augmente la masse volumique.
+On suppose alors une masse volumique dans la phase 1 de l'ordre de
+$\rho_{1}=$ 4000 kg/m$^{3}$. En considérant de petites particules
+correspondant au début de la séparation de phase, typiquement de l'ordre
+de la dizaine de nanomètres $R=25$ nm, et en utilisant les valeurs
+$\rho_{1}-\rho_{0}=1000$ kg/m$^{3}$, $g=9{,}81$ m/s$^{2}$ et $\eta_{0}=1000$
+kg/(m.s), on obtient une vitesse terminale de Stokes de l’ordre de
+$U\approx10^{-15}$ m/s. En substituant dans l’expression du nombre
+de Péclet : 
+\begin{equation}
+\text{Pe}=\frac{UR}{D}=\frac{1\times10^{-15}\times25\times10^{-9}}{1\times10^{-12}}\approx10^{-12}.
+\end{equation}
+Cette valeur extrêmement faible confirme qu’à cette échelle, le transport
+est entièrement dominé par la diffusion, les effets hydrodynamiques
+étant négligeables. Pour des gouttelettes à l’échelle nanométrique,
+le transport de masse est donc exclusivement gouverné par la diffusion
+des espèces chimiques. Lors du processus de mûrissement d’Ostwald,
+le rayon moyen des gouttelettes augmente progressivement jusqu’à atteindre
+l’équilibre chimique, c'est-à-dire que les deux phases sont à leur
+composition d'équilibre. En réalité, un parfait équilibre n'est jamais
+atteint, mais l'on suppose que le système en est suffisamment proche
+pour que les variations de volume soient négligeables par rapport
+au rayon des gouttes.
+
+Les effets hydrodynamiques deviennent significatifs lorsque le nombre
+de Péclet dépasse 1, marquant ainsi une transition vers un régime
+où la diffusion devient négligeable. Pour un rayon de gouttelette
+de $R=250\ \mu$m, la vitesse terminale correspondante est d’environ
+$U\approx10^{-7}$ m/s, ce qui donne un nombre de Péclet $\text{Pe}(R)\approx10$,
+confirmant la prédominance du transport hydrodynamique sur la diffusion.
+
+On peut ainsi distinguer deux régimes physiques bien définis : un
+régime diffusif pour les gouttelettes de taille de l'ordre de quelques
+nanomètres et un régime hydrodynamique pour les gouttelettes approchant
+le millimètre. Dans la section suivante, nous présentons des simulations
+correspondant à chacun de ces deux régimes, en utilisant des paramètres
+réalistes afin de développer un modèle représentatif du comportement
+des verres de confinements nucléaire.
+
+Il est important de noter que notre volonté est d'étudier les deux
+régimes extrêmes impactant la microstructure du verre. Dans ces deux
+régimes, les ordres de grandeurs des paramètres importants (coefficients
+de diffusions dans le premier régime ou bien masse volumique, viscosité
+dans le second régime) sont supposés proches d'une phase à l'autre.
+Ainsi, l'optimum de résolution numérique est l'opérateur de collision
+BGK, parfaitement adapté dans ces deux régimes extrêmes, et moins
+coûteux numériquement.
+
+\section{Estimation de la quantité de phase en régime diffusif}
+
+Cette partie a pour objectif de présenter les paramètres de simulation
+et les résultats pour le régime diffusif, où le phénomène dominant
+est le mûrissement d'Ostwald. Tout d'abord, l'adimensionnement utilisé
+pour les simulations numériques est présenté. Par la suite, on montre
+les résultats de simulation permettant de conclure sur la dynamique
+d'évolution dans le régime diffusif.
+
+\subsection{Adimensionnement}
+
+Dans le code LBM\_Saclay, les simulations sont réalisées avec des
+paramètres adimensionnés. Pour les redimensionner, on utilise des
+échelles pour les trois unités qui représentent l'ensemble des paramètres
+physiques, à savoir l'échelle de temps $T_{\text{scale}}$, l'échelle
+de longueur $L_{\text{scale}}$ et l'échelle de masse $M_{\text{scale}}$. 
+
+\textbf{Échelle de longueur}
+
+L'échelle de longueur est définie comme le rapport entre une longueur
+dimensionnée $L$, et une longueur sans dimension $L^{*}$ :
+\begin{equation}
+\begin{aligned}L & =L^{*}\times L_{\text{scale}},\\
+L^{*} & =\frac{L}{L_{\text{scale}}}.
+\end{aligned}
+\label{eq:dim_adim_longueur}
+\end{equation}
+On suppose que les grains initiaux sont d'environ $\langle R\rangle=25$
+nm de diamètre, avec une distribution aléatoire entre $[\langle R\rangle-\delta R,\langle R\rangle+\delta R]$
+avec $\delta R=10$ nm. L'échelle de longueur est définie par le rayon
+moyen $L_{\text{scale}}=\langle R\rangle=25$ nm. Le rayon moyen adimensionné
+$\langle R^{*}\rangle$ s'obtient ainsi à partir de la relation suivante
+:
+\begin{equation}
+\langle R^{*}\rangle=\frac{\langle R\rangle}{L_{\text{scale}}}.
+\end{equation}
+Ce choix d'échelle de longueur impose ainsi un rayon moyen adimensionné
+$\langle R^{*}\rangle=1$ dans les simulations. Le passage d'une longueur
+dimensionnée à une longueur adimensionnée utilisée dans le code a
+lieu à travers cette échelle de longueur. Par exemple, pour une simulation
+2D, le choix du domaine de simulation est de l'ordre d'une centaine
+de gouttes afin d'en représenter une quantité suffisante. Ici, on
+choisit $L_{x}=L_{y}=250\times\langle R\rangle=6250$ nm, ce qui impose
+la longueur sans dimension du domaine (Eq. \ref{eq:dim_adim_longueur})
+: 
+\begin{equation}
+L_{x}^{*}=L_{y}^{*}=\frac{L_{x}}{L_{\text{scale}}}=250.
+\end{equation}
+
+\newpage
+
+\textbf{Échelle de temps}
+
+Pour l'échelle de temps, on utilise le taux de collision $\tau_{\phi}$
+que l'on impose afin d'assurer la stabilité (ici, on impose $\tau_{\phi}=1$
+afin d'assurer la stabilité \cite{kruger}). On impose également $\delta x^{*}$
+et $\delta t^{*}$ qui sont les valeurs numériques, c'est-à-dire adimensionnées,
+du pas d'espace et du pas de temps. On peut alors remonter à la valeur
+de la mobilité adimensionnée $M_{\phi}^{*}$ à travers l'expression
+reliant le taux de collision à la mobilité pour l'équation d'interface
+:
+\begin{equation}
+M_{\phi}^{*}=\frac{1}{3}\big(\tau_{\phi}-\frac{1}{2}\big)\frac{\delta x^{*2}}{\delta t^{*}}.
+\end{equation}
+Or, la mobilité à la dimension d'un coefficient de diffusion, c'est-à-dire
+$L^{2}T^{-1}$. La valeur adimensionnée est nécessairement divisée
+par une échelle de longueur au carré et multipliée par une échelle
+de temps afin de n'avoir aucune dimension. En sachant la valeur dimensionnée
+de ce paramètre, on peut écrire la relation entre les deux, faisant
+intervenir l'échelle de longueur précédemment introduite ainsi qu'une
+échelle de temps $T_{\text{scale}}$ :
+\begin{equation}
+M_{\phi}^{*}=M_{\phi}\times\frac{T_{\text{scale}}}{L_{\text{scale}}^{2}},
+\end{equation}
+qui permet alors de définir l'échelle de temps de la manière suivante
+:
+\begin{equation}
+T_{\text{scale}}=\frac{M_{\phi}^{*}}{M_{\phi}}L_{\text{scale}}^{2}.
+\end{equation}
+De la même manière que l'échelle de longueur (Eq \ref{eq:dim_adim_longueur}),
+elle permet de passer des temps adimensionnés au temps dimensionnés
+:
+\begin{equation}
+T=T^{*}\times T_{\text{scale}}.
+\end{equation}
+Par exemple, on peut remonter au pas de temps $\delta t$ à l'aide
+de la relation $\delta t=\delta t^{*}\times T_{\text{scale}}$. Il
+est intéressant de noter qu'en raison de la séparation des effets
+physiques, le coefficient de diffusion est l'unique paramètre physique
+dépendant du temps (étant donné que l'on a découplé les effets hydrodynamiques
+qui font apparaître des paramètres avec une dimension temporelle comme
+la viscosité, la gravité, etc.). Ainsi, changer le coefficient de
+diffusion revient à changer l'échelle de temps des simulations. Les
+mobilités $\bar{M}_{\alpha}(\phi)$ sont également adimensionnées
+grâce à l'échelle de temps et l'échelle de longueur :
+\begin{equation}
+\bar{M}_{\alpha}^{*}(\phi)=\bar{M}_{\alpha}(\phi)\frac{T_{\text{scale}}}{L_{\text{scale}}^{2}}
+\end{equation}
+Le découplage entraîne également un découplage avec tous les paramètres
+dépendants de l'échelle de masse, il n'est donc pas nécessaire de
+s'y intéresser dans le cas purement diffusif. En revanche, la tension
+de surface est un paramètre primordial dans le mûrissement d'Ostwald,
+véritable moteur en raison de la loi de Gibbs-Thomson. Afin d'adimensionner
+ce paramètre, on utilise l'échelle d'énergie $k$ définie dans le
+chapitre précédent. La dimension de la tension de surface est une
+force par unité de longueur tandis que la dimension de l'énergie de
+référence $k$ est d'une énergie par unité de volume. Le rapport de
+ces deux grandeurs $\sigma$ et $k$ correspond à une longueur :
+\begin{equation}
+\Big[\frac{\sigma}{k}\Big]=L.
+\end{equation}
+En utilisant l'échelle de longueur $L_{\text{scale}}$, on obtient
+une valeur de la tension de surface adimensionnée à travers la relation
+suivante :
+
+\begin{equation}
+\sigma^{*}=\frac{\sigma}{kL_{\text{scale}}}.
+\end{equation}
+
+
+\subsection{Initialisation des phases}
+
+L’état initial correspond à un régime pré-séparé, dans lequel des
+gouttelettes enrichies en oxyde de molybdène sont dispersées dans
+une matrice silicatée. Étant donnée une fraction volumique $s$ pour
+la phase 1 (les gouttelettes), la contrainte suivante doit être respectée
+entre la composition initiale (composition globale) et les compositions
+d'équilibre :
+\begin{equation}
+c_{\text{ini}}^{\alpha}=(1-s)c_{0}^{\alpha,\text{eq}}+sc_{1}^{\alpha,\text{eq}}.
+\end{equation}
+Afin de déplacer la composition en dehors de l’état d’équilibre, la
+quantité suivante est ajoutée à la phase matrice :
+\begin{equation}
+-\delta(c_{\alpha,0}^{\text{eq}}-c_{\alpha,1}^{\text{eq}}),
+\end{equation}
+où $\delta>0$ représente une sursaturation qui place le système à
+l’intérieur de la lacune de miscibilité, tandis que $\delta<0$ correspond
+à un déplacement hors de ce domaine. Dans le cadre de cette étude,
+nous nous intéressons à la séparation de phases, il est donc nécessaire
+de s’assurer que $\delta>0$ dans les simulations. Autrement, les
+gouttes pourraient disparaître avant que le régime de croissance se
+mette en place. Le paramètre $\delta$ correspond à un décalage de
+la composition le long de la conode. La composition initiale devient
+alors :
+\begin{equation}
+c_{\text{ini}}^{\alpha}=(1-s)(c_{\alpha,0}^{\text{eq}}-\delta(c_{\alpha,0}^{\text{eq}}-c_{\alpha,1}^{\text{eq}}))+sc_{\alpha,1}^{\text{eq}}.
+\end{equation}
+Cette relation permet d’exprimer la sursaturation $\delta$, qui doit
+être strictement positive :
+\begin{equation}
+\delta=\frac{1}{1-s}\left(\frac{c_{\alpha,0}^{\text{eq}}-c_{\alpha}^{\text{ini}}}{c_{\alpha,0}^{\text{eq}}-c_{\alpha,1}^{\text{eq}}}-s\right).\label{eq:delta_vs_s}
+\end{equation}
+Les simulations sont initialisées avec une distribution aléatoire
+uniforme des rayons des gouttelettes, centrée autour de la valeur
+moyenne $\langle R^{*}\rangle$ et avec une variation de rayon comprise
+entre $\langle R\rangle+\delta R$ et $\langle R\rangle-\delta R$
+(voir Table \ref{tab:param_adim_dim}). Les positions spatiales des
+gouttelettes sont également assignées aléatoirement selon une loi
+uniforme. Les gouttelettes sont ajoutées jusqu’à atteindre la fraction
+volumique $s$ souhaitée.
+
+Le profil d’interface est imposé pour chaque gouttelette de centre
+$\boldsymbol{x}_{\text{d}}$ et de rayon $R_{\text{d}}$ selon :
+\begin{equation}
+\phi^{\text{eq}}(\mathbf{x})=\frac{1}{2}\left(1+\text{tanh}\left(-2\frac{|\mathbf{x}-\mathbf{x}_{\text{d}}|-R_{\text{d}}}{W}\right)\right).
+\end{equation}
+Finalement, la composition est initialisée dans chaque phase à l’aide
+de la sursaturation précédemment définie :
+\begin{equation}
+c_{\alpha}(\mathbf{x})=\begin{cases}
+(1-\delta)c_{\alpha,0}^{\text{eq}}+\delta c_{\alpha,1}^{\text{eq}} & \text{si }\varphi(\mathbf{x})<\frac{1}{2},\\
+c_{\alpha,1}^{\text{eq}} & \text{si }\varphi(\mathbf{x})\geq\frac{1}{2}.
+\end{cases}
+\end{equation}
+Les potentiels chimiques sont quant à eux initialisés à 0.
+
+\subsection{Paramètres de simulation}
+
+\textbf{Paramètres thermodynamiques}
+
+Les paramètres thermodynamiques de simulation sont résumés en Table
+\ref{tab:param_thermo}. Les matrices $\bar{\boldsymbol{K}}_{\pi}$
+(adimensionnées par l'énergie de référence $k$) et les compositions
+d'équilibres $c_{\alpha,\pi}^{\text{eq}}$ sont obtenues par les bases
+de données thermodynamiques à 1173K. Cette température est choisie
+de sorte à se trouver en dessous de la température critique permettant
+d'observer deux phases différentes \cite{schuller_2023}.
+
+\begin{table}
+\begin{centering}
+\begin{tabular}{|c|c|c|c|}
+\hline 
+MoO$_{3}$ (\%mol) & 1.5 & 2 & 3\tabularnewline
+\hline 
+\hline 
+$T$ (K) & 1173 & 1173 & 1173\tabularnewline
+\hline 
+$c_{\alpha,\text{ini}}$ (\%mol) & (59.1,39.4) & (58.8,39.2) & (58.2,38.8)\tabularnewline
+\hline 
+$c_{\alpha,0}^{\text{eq}}$ (\%mol) & (60.0056,39.2136) & (60.3498,38.876) & (61.0548,38.1839)\tabularnewline
+\hline 
+$c_{\alpha,1}^{\text{eq}}$ (\%mol) & (2.3910,51.0693) & (2.2844,51.0151) & (2.0803,50.9110)\tabularnewline
+\hline 
+$\bar{\boldsymbol{K}}_{0}$ & (1.34205,1.9431,1.6123) & (1.4705,1.9490,1.6757) & (2.3345,3.0121,2.6463)\tabularnewline
+\hline 
+$\bar{\boldsymbol{K}}_{1}$ & (6.4636,22.7486,-9.8138) & (6.9739,30.2869,-12.6910) & (10.4042,44.4530,-21.0754)\tabularnewline
+\hline 
+$k$ ($J$/m$^{3}$) & 944640 & 888015 & 584767\tabularnewline
+\hline 
+$s$ & 0.015 & 0.025 & 0.045\tabularnewline
+\hline 
+$\delta$ & 0.0007 & 0.0017 & 0.0036\tabularnewline
+\hline 
+$\gamma$ & 15 & 20 & 25\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption[Paramètres utilisés dans les simulations du régime diffusif.]{Paramètres utilisés dans les simulations du régime diffusif. Les
+compositions initiales sont utilisées pour initialiser des phases
+séparées en respectant un état de sursaturation donné par la valeur
+de $\delta$, imposant la fraction de phase $s$. Les vecteurs compositions
+sont de la forme $(c_{A},c_{B})^{T}$, et les matrices sont de la
+forme $(\bar{K}_{\pi}^{AA},\bar{K}_{\pi}^{BB},\bar{K}_{\pi}^{AB})$.
+\label{tab:param_thermo}}
+
+\end{table}
+
+Avant de discuter plus en détail des paramètres choisis, nous allons
+discuter des matrices $\bar{\boldsymbol{K}}_{\pi}$ et leur lien avec
+le paysage thermodynamique, maintenant que nous avons des valeurs
+réelles.\\
+
+\textbf{Construction géométrique du paysage thermodynamique}
+
+Les matrices $\bar{\boldsymbol{K}}_{\pi}$ sont directement liées
+au paysage thermodynamique, défini par la valeur de l'énergie libre
+dans l'espace des compositions, comme nous l'avons introduit précédemment.
+En effet, les coefficients de ces matrices correspondent aux dérivées
+secondes des énergies libres proches de l'équilibre. Afin de mieux
+comprendre la signification physique de ces matrices, le lien avec
+le paysage thermodynamique est explicité. En particulier, nous présentons
+le lien entre les valeurs et vecteurs propres des matrices et le paysage
+thermodynamique.
+
+\begin{table}[h]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|}
+\hline 
+MoO$_{3}$ (\%mol) & 1.5 & 2 & 3\tabularnewline
+\hline 
+\hline 
+$(\lambda_{0}^{+},\lambda_{0}^{-})$ & (3.3152,0.04853) & (3.4024,0.0171) & (5.3412,0.0054)\tabularnewline
+\hline 
+$(\lambda_{1}^{+},\lambda_{1}^{-})$ & (27.358,1.8542) & (35.8622,1.3986) & (54.5211,0.3361)\tabularnewline
+\hline 
+$\boldsymbol{v}_{0\lambda^{+}}$ & (0.6481 , 0.7615) & (0.6552,0.7554) & (0.6607,0.7507)\tabularnewline
+$\boldsymbol{v}_{0\lambda^{-}}$ & (-0.7615 , 0.6481) & (-0.7554,0.6552) & (-0.7507,0.6607)\tabularnewline
+\hline 
+$\boldsymbol{v}_{1\lambda^{+}}$ & (-0.4251 , 0.9051)  & (-0.4022,0.9155) & (-0.4311,0.9023)\tabularnewline
+$\boldsymbol{v}_{1\lambda^{-}}$ & (-0.9051 , -0.4251) & (-0.9155,-0.4022) & (-0.9023,-0.4311)\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption[Valeurs propres et vecteurs propres des matrices hessiennes.]{\label{tab:valeur_propre_vecteur_propre}Valeurs propres et vecteurs
+propres des matrices hessiennes.}
+
+\end{table}
+
+Les valeurs propres et vecteurs propres des matrices $\bar{\boldsymbol{K}_{\pi}}$
+sont résumées en Table \ref{tab:valeur_propre_vecteur_propre}. On
+remarque que les valeurs propres sont positives pour tous les cas
+différents, assurant un minimum local stable aux points d'équilibres
+de chaque phase.
+
+Les demi-axes des ellipses sont inversement proportionnels aux valeurs
+propres et orientés selon la direction des vecteurs propres. Ces informations
+permettent de mieux comprendre la construction géométrique du paysage
+thermodynamique. Si l'on considère le cas à 1.5$\%$ de MoO$_{3}$,
+pour la phase 0 l'écart d'ordre de grandeurs entre les valeurs propres
+est assez important, menant à une ellipse étalée selon la direction
+du vecteur propre $\boldsymbol{v}_{0\lambda^{-}}$ associé à la petite
+valeur propre $\lambda_{0}^{-}$, et resserrée selon la direction
+du vecteur propre $\boldsymbol{v}_{0\lambda^{+}}$ associé à la grande
+valeur propre $\lambda_{0}^{+}$. Pour la phase 1, les ordres de grandeurs
+entre les valeurs propres sont plus proches, menant à une ellipse
+plus régulière selon les différentes directions des vecteurs propres.
+Le signe des vecteurs propres indique également l'orientation de l'ellipse.
+Les données de la Table \ref{tab:valeur_propre_vecteur_propre} permettent
+de lire plus simplement le paysage thermodynamique tracé en Fig. \ref{Paysage-thermodynamique-cas1},
+où l'on observe pour la phase 0 (point d'équilibre en haut du domaine)
+une ellipse plus étalée que celle de la phase 1 (point d'équilibre
+en bas du domaine). 
+
+\begin{figure}
+\begin{centering}
+\includegraphics[bb=60bp 0bp 330bp 312bp,clip,height=11cm]{images/paysage_thermo_correct}
+\par\end{centering}
+\caption[Énergie volumique pour 1.5$\%$ de MoO$_{3}$.]{Énergie volumique pour 1.5$\%$ de MoO$_{3}$ en fonction des compositions.
+Les ellipses correspondent aux ISO-valeurs de l'énergie libre, avec
+une valeur minimale autour des points d'équilibre. Le point d'équilibre
+de la phase 0 est visible en haut du paysage thermodynamique, avec
+une ellipse étalée selon une direction privilégiée en raison de la
+différence des valeurs propres. Le point d'équilibre de la phase 1
+visible en bas du paysage thermodynamique, avec une ellipse plus régulière.
+\label{Paysage-thermodynamique-cas1}}
+
+\end{figure}
+
+Afin de mieux comprendre la forme de ces ellipses, ces dernières sont
+tracées grâce aux valeurs propres et vecteurs propres en Fig. \ref{fig:zoom_ellipses}
+(l'échelle des ellipses est choisie de sorte à être graphiquement
+visible). On remarque que pour la phase 0 (figure de gauche), l'ellipse
+est étendue selon la direction du vecteur propre $\boldsymbol{v}_{0,\lambda^{-}}$
+associé à la valeur propre $\lambda_{0}^{-}$. En revanche, l'ellipse
+de la phase 1 est plus régulière en raison de la proximité des ordres
+de grandeurs des valeurs propres de la matrice $\bar{\boldsymbol{K}}_{1}$.
+Ce que l'on peut noter est qu'un faible demi axe d'une ellipse entraîne
+une diminution plus raide de l'énergie libre au sein de la paraboloïde,
+et donc correspond à une zone plus stable. En revanche, une ellipse
+étendue selon une direction correspond à une diminution lente de l'énergie
+(donc une courbure faible) et facilite les variations de composition
+selon cette direction. 
+
+\begin{figure}[h]
+\begin{centering}
+\includegraphics[bb=0bp 0bp 720bp 360bp,height=8cm]{images/zoom_ellipse}
+\par\end{centering}
+\caption[Zoom sur les ellipses de chaque phase.]{Zoom sur les ellipses de chaque phase (à une échelle rendue visible
+graphiquement). À gauche : ellipse de la phase 0 orientée selon les
+vecteurs propres. Plus la valeur propre est grande, plus la propagation
+selon le vecteur propre associé sera faible. La différence d'ordre
+de grandeur entre les valeurs propres pour la phase 0 entraîne une
+ellipse étendue selon une direction privilégiée. À droite : ellipse
+de la phase 1. Les ordres de grandeurs des valeurs propres étant plus
+proches, elle est plus régulière. Les deux ellipses sont centrées
+autour de leur point d'équilibre $(c_{\alpha,\pi}^{\text{eq}},c_{\beta,\pi}^{\text{eq}})$.\label{fig:zoom_ellipses}}
+
+\end{figure}
+
+Si les demi-axes sont orientés selon les directions $A$ et $B$,
+les paraboloïdes elliptiques respectent la forme suivante (on considère
+ici une seule des paraboloïdes, par exemple de la phase 0, pour se
+soulager des indices $0,1$) :
+\begin{equation}
+\Big(\frac{c_{A,\text{min}}}{d}\Big)^{2}+\Big(\frac{c_{B,\text{min}}}{e}\Big)^{2}
+\end{equation}
+où $d$ et $e$ sont les axes des ellipsoïdes. Pour une orientation
+arbitraire des axes, il est nécessaire de translater cette expression
+pour l'exprimer en fonction des compositions d'équilibres et considérer
+la rotation (où l'angle $\theta$ correspond à l'angle de rotation
+à l'axe $x$ dans l'espace des compositions, c'est-à-dire $c_{A}$)
+:
+\begin{equation}
+\frac{((c_{A}-c_{A}^{eq})\text{sin}(\theta)+(c_{B}-c_{B}^{eq})\text{cos}(\theta))^{2}}{e^{2}}+\frac{((c_{A}-c_{A}^{eq})\text{cos}(\theta)+(c_{B}-c_{B}^{eq})\text{sin}(\theta))^{2}}{d^{2}}
+\end{equation}
+
+Dans ce cas, les coefficients de la matrice $\boldsymbol{K}$ s'écrivent
+: 
+
+\begin{equation}
+\begin{aligned}K_{AA}= & 2\Big(\frac{\text{sin}^{2}(\theta)}{e^{2}}+\frac{\text{cos}^{2}(\theta)}{d^{2}}\Big)\\
+K_{AB}= & 2\text{sin}(\theta)\text{cos}(\theta)\Big(\frac{1}{d^{2}}-\frac{1}{e^{2}}\Big)\\
+K_{BB}= & 2\Big(\frac{\text{cos}^{2}(\theta)}{e^{2}}+\frac{\text{sin}^{2}(\theta)}{d^{2}}\Big)
+\end{aligned}
+\end{equation}
+Cette formulation est issue des travaux de thèse de Rasolofomanana
+\cite{mirantsoa_2023}. Dans ce cas, l'échelle d'énergie $k$ peut
+être réécrite de la manière suivante :
+\begin{equation}
+k=\lambda^{+}(\text{cos}\theta\Delta c_{A}+\text{sin}\theta\Delta c_{B})^{2}+\lambda^{-}(-\text{sin}\theta\Delta c_{A}+\text{cos}\theta\Delta c_{B})^{2},
+\end{equation}
+où $\lambda^{-}=1/e^{2}$ et $\lambda^{+}=1/d^{2}$ correspondent
+aux valeurs propres de la matrice et $\Delta c_{\alpha}=c_{\alpha}-c_{\alpha}^{\text{eq}}$.
+On remarque que si les demi-axes $d$ et $e$ sont égaux, c'est-à-dire
+si l’ellipsoïde est un cercle de rayon $d=e=r$, les matrices se simplifient
+considérablement sous la forme suivante :
+\begin{equation}
+\boldsymbol{K}=\Bigg(\begin{array}{cc}
+\frac{2}{r^{2}} & 0\\
+0 & \frac{2}{r^{2}}
+\end{array}\Bigg),
+\end{equation}
+où l'on peut bien voir que les demi-axes des ellipses sont inversement
+proportionnel aux valeurs propres de la matrice. 
+
+\textbf{Fraction de phase}
+
+La fraction de phase $s$ est choisie de sorte à assurer un état de
+sursaturation. En Fig. \ref{fig:delta_vs_s} est représentée la valeur
+de $\delta$ en fonction de la fraction de phase $s$ (Eq. \ref{eq:delta_vs_s})
+pour les trois compositions initiales considérées $c_{\text{ini}}^{\text{MoO}_{3}}=1.5\%,\ 2\%,\ 3\%$.
+On remarque que plus la quantité de MoO$_{3}$ est élevée, plus la
+fraction de phase peut être élevée tout en conservant la matrice en
+sursaturation. Ce phénomène traduit la capacité à créer davantage
+de gouttes enrichies en déchets nucléaires. Pour cette raison, la
+fraction de phase dans les simulations augmente avec la quantité de
+molybdène dans le système. 
+
+\begin{figure}[h]
+\begin{centering}
+\includegraphics[height=8cm]{images/delta_vs_s}
+\par\end{centering}
+\caption[Écart à l'équilibre en fonction de la fraction de phase.]{Écart à l'équilibre $\delta$ en fonction de la fraction de phase
+$s$ pour les trois compositions initiales différentes. Plus la quantité
+initiale de MoO$_{3}$ est importante, plus la fraction de phase peut
+être importante tout en restant en régime de sursaturation. \label{fig:delta_vs_s}}
+\end{figure}
+
+En raison du besoin d'observer le rayon moyen des gouttes pour caractériser
+le régime de croissance, il est nécessaire d'avoir un grand nombre
+de gouttes dans toutes les simulations. Pour cette raison, la valeur
+de $\delta$ est choisie proche de 0 permettant une fraction de phase
+plus importante.
+
+\textbf{Paramètres adimensionnés}
+
+Les paramètres dimensionnés sont résumés en Table \ref{tab:param_adim_dim}.
+Les paramètres adimensionnés sont obtenus à partir des relations précédemment
+définies, faisant intervenir l'échelle de temps $T_{\text{scale}}$
+et l'échelle de longueur $L_{\text{scale}}$. L'épaisseur d'interface
+est choisie comme une fraction de l'échelle caractéristique $L_{\text{scale}}$.
+La valeur de $\lambda$ est choisie de manière arbitraire, car la
+valeur exacte de la tension de surface n'est pas connue. 
+
+\begin{table}
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|}
+\hline 
+ & $\delta t$ & $\delta x$ & $M_{\phi}$ & $\bar{\boldsymbol{M}}_{\pi}$\tabularnewline
+\hline 
+Adimensionné & $1.96\times10^{-5}$ & $0.125$ & $20$ & $(26,26)$\tabularnewline
+\hline 
+Dimensionné & $3.2\times10^{-8}$s & $3.1$nm & $7.5\times10^{-13}$m$^{2}$/s & $(1,1)^{T}\times10^{-12}$m$^{2}$/s\tabularnewline
+\hline 
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{}\tabularnewline
+\end{tabular}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline 
+ & $L_{x}=L_{y}\ (=L_{z})$ & $W$ & $\langle R\rangle$ & $\lambda$ & $\sigma$\tabularnewline
+\hline 
+Adimensionné & $250$ (2D) & $0.5$ & $1$ & 155 & 10\tabularnewline
+\hline 
+Dimensionné & $6250$ nm (2D) & $12.5$nm & $25$nm & 155 & 0.01N/m\tabularnewline
+\hline 
+\multicolumn{1}{c|}{} & 62 (3D) & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{}\tabularnewline
+\cline{2-2} 
+\multicolumn{1}{c|}{} & 1550 nm (3D) & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{}\tabularnewline
+\cline{2-2} 
+\end{tabular}
+\par\end{centering}
+\caption[Paramètres numériques pour le régime diffusif.]{Paramètres numériques pour le régime diffusif. Les paramètres avec
+et sans dimensions sont reliés par les échelles de longueur et de
+temps définies précédemment. Les simulations en trois dimensions utilisent
+les mêmes paramètres, sur un domaine plus petit et en rajoutant la
+longueur de domaine $L_{z}$. \label{tab:param_adim_dim}}
+\end{table}
+
+\textbf{Ressources de calcul}
+
+Les ressources de calcul utilisées pour les simulations 2D et 3D sont
+résumées en Table \ref{tab:param_HPC}. Les calculs sont lancés sur
+le supercalculateur Topaze sur des partitions GPU NVIDIA A100. Les
+simulations durent 24 heures pour plusieurs millions d'itérations
+réalisées. Le maillage des simulations 2D contient 4 millions de cellules
+contre 125 millions pour les simulations 3D. On remarque de plus la
+différence d'itérations lors du calcul en 3D, montrant la lourdeur
+de calcul malgré l'augmentation de la parallélisation par l'augmentation
+de GPU.
+
+\begin{table}[H]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|}
+\hline 
+ & Mailles & Ressources & Temps de simulation & Nombre d'itérations\tabularnewline
+\hline 
+2D & 4 millions & 4 GPU & 24h & $\approx$ 50 millions\tabularnewline
+\hline 
+3D & 125 millions & 16 GPU & 24h & $\approx$ 7 millions\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption[Paramètres numériques HPC.]{Paramètres numériques HPC pour les simulations 2D et 3D. Le maillage
+en deux dimensions contient 4 millions de mailles, contre 125 millions
+en trois dimensions. Les calculs sont lancés sur le supercalculateur
+Topaze sur des partitions GPU A100. \label{tab:param_HPC}}
+\end{table}
+
+\textbf{Conditions aux bords}
+
+Les conditions aux bords sont périodiques dans tout le système et
+selon toutes les directions afin d'assurer la continuité des gouttes
+aux limites de domaine sans considérer une accumulation ou de la coalescence
+sur des parois. 
+
+\newpage
+
+\subsection{Résultats}
+
+Afin d'identifier et de quantifier les structures localisées du système
+(représentant les gouttes) nous utilisons une méthode basée sur la
+détection de composantes connexes \cite{bouti2025}. Les données ($x_{i},y_{i},\phi_{i}$)
+où l'indice $i$ correspond à chacune des cellules, sont d’abord interpolées
+sur une grille 2D définie par les valeurs uniques de $x,y$, permettant
+ainsi la reconstruction spatiale du champ $\phi$. Une fois la grille
+construite, un seuillage est appliqué sur $\phi$ de manière à isoler
+les régions d'intérêt, définies ici comme les zones où $\phi\geq0.7$.
+
+Ces régions sont ensuite analysées à l’aide de la fonction label de
+la bibliothèque $\texttt{scipy.ndimage}$, qui permet d’identifier
+les composantes connexes selon une connectivité 8-voisines en 2D (chaque
+point est connecté à ses voisins orthogonaux et diagonaux). Cette
+opération permet de distinguer les structures individuelles même lorsqu'elles
+sont proches les unes des autres, tant qu'elles ne sont pas connectées. 
+
+Le nombre total de composantes connexes détectées correspond ainsi
+au nombre de structures indépendantes (ici les gouttes) présentes
+dans le champ à un instant donné. Cette méthode permet de suivre précisément
+le nombre de gouttes $N$ au cours du temps. 
+
+Le rayon moyen peut être obtenu à partir du nombre de gouttes et de
+l'intégrale des interfaces (définie par les gradients de $\phi$)
+:
+\begin{equation}
+\begin{aligned}\int|\nabla\phi|d^{2}\boldsymbol{x} & =\int\frac{4}{W}\phi(1-\phi)d^{2}\boldsymbol{x}\\
+ & \approx\sum_{i}2\pi\int_{0}^{+\infty}\frac{4}{W}\phi^{\text{eq}}(1-\phi^{\text{eq}})rdr\\
+ & =2\pi W\sum_{i}\Bigg[\frac{R_{i}}{W}+O(\text{exp}(-4R_{i}/W))\Bigg]\\
+ & \approx2\pi N\langle R^{*}\rangle,
+\end{aligned}
+\label{eq:rayon_moyen}
+\end{equation}
+où l'on fait les hypothèses suivantes : 
+\begin{itemize}
+\item l'indice $i$ correspond à chaques gouttes, de rayon $R_{i}$,
+\item le profil $\phi^{\text{eq}}(\boldsymbol{x})$ est établi sur chaque
+goutte,
+\item les gouttes sont suffisamment séparées,
+\item les gouttes sont grandes par rapport à l'épaisseur d'interface $W$
+de sorte que le terme d'erreur $O(\text{exp}(-4R/W))$ soit négligeable.
+\end{itemize}
+Il est important de noter que l'hypothèse de gouttes séparées (à la
+fois pour les composantes connexes et pour la détermination du rayon
+moyen) peut être impactée par la présence trop importante de coalescence
+dans le système.
+
+\textbf{Simulations en deux dimensions}
+
+On présente en Fig. \ref{fig:cA} et Fig. \ref{fig:cB} les champs
+de composition $c_{A}$ et $c_{B}$ à trois instants différents et
+pour les trois compositions initiales différentes. Seulement une partie
+du domaine est représentée afin de faciliter l'observation des gouttes
+(les mailles entre 200 et 800 en $x$ et entre 0 et 1000 en $y$).
+Pour les deux champs de composition, on observe des zones blanches
+correspondant à des gouttes fraîchement disparues entraînant la diffusion
+de la composition dans la matrice avant qu'elle ne migre vers les
+plus grosses gouttes. Ce phénomène est particulièrement observable
+sur le champ de composition B. En effet, la composition d'oxyde de
+silicium (élément $A$) étant très faible dans les gouttes (de l'ordre
+de 2$\%$), la composition se dissout rapidement dans la matrice,
+entraînant peu de transfert de composition sur cet élément. En revanche,
+la composition en oxyde de sodium (élément $B$) est importante dans
+les gouttes, (de l'ordre de 50$\%$), entraînant une importante dissolution
+dans la matrice, représentée par les zones blanches de composition
+intermédiaire. Une importante quantité de sodium est relâchée dans
+la matrice suite à la disparition des gouttes. On observe également
+la diminution du nombre de gouttes au cours du temps, mais une augmentation
+de la taille de ces dernières.
+
+On peut également observer en Fig. \ref{fig:muA} et \ref{fig:muB}
+les champs de potentiels chimiques, respectivement pour les éléments
+$A$ et $B$. Les contours des gouttes à $\phi=0.5$ sont également
+représentés. Pour le champ $\mu_{A}$, le potentiel chimique est plus
+important au sein des plus grosses gouttes, signifiant que la composition
+de SiO$_{2}$ s'en échappe pour rejoindre la matrice, dont le potentiel
+chimique est intermédiaire, pour finalement rejoindre les plus petites
+gouttes, pour lesquelles le potentiel chimique est minimum. 
+
+La composition en silice étant très faibles dans les gouttes, la disparition
+des petites provient d'une augmentation locale de la silice et du
+sodium tandis que le molybdène rejoint la matrice puis les plus grosses
+gouttes pour les enrichir, et se rapprocher des compositions d'équilibre
+dans chacune des phases.
+
+À l'aide du repérage des composantes connexes, le nombre de gouttes
+au cours du temps pour les différentes compositions initiales est
+tracé en Fig. \ref{fig:Nombre-de-gouttelettes}. Plus la composition
+initiale de MoO$_{3}$ est importante, plus le nombre de gouttes à
+l'initialisation est important en raison de l'expression de la fraction
+de phase en fonction de la saturation (Fig. \ref{fig:delta_vs_s}).
+Le nombre de gouttes à l'initialisation pour les cas 1.5, 2 et 3$\%$
+de MoO$_{3}$ sont respectivement 300, 500 et 900. Dans les premiers
+instants, un grand nombre de gouttes se dissout. Ce phénomène est
+lié à la disparition des plus petites gouttes lors du régime transitoire
+avant la mise en place du régime de croissance. 
+
+En Fig. \ref{fig:Rayon-moyen} sont représentés les rayons moyens
+au cours du temps pour les trois compositions initiales différentes.
+Le rayon initial moyen correspond bien à 25 nm, validant à la fois
+l'algorithme des composantes connexes permettant d'obtenir le nombre
+de gouttes et la formule permettant de retrouver le rayon moyen (Eq
+\ref{eq:rayon_moyen}). Bien que le nombre de gouttes diminue au cours
+du temps, le rayon moyen augmente dès les premiers instants, mettant
+en évidence la mise en place d'un régime de croissance dès le début
+de la simulation. Le rayon moyen augmente de 25 à plus de 100 nm en
+fin de simulation. La croissance est très rapide en début de simulation
+et ralentit au cours du temps.
+
+\begin{figure}
+\begin{centering}
+\includegraphics[bb=70bp 0bp 914bp 338bp,clip,height=6.5cm]{images/cas1_cA}
+\par\end{centering}
+\begin{centering}
+\includegraphics[bb=70bp 0bp 914bp 338bp,clip,height=6.5cm]{images/cas2_cA}
+\par\end{centering}
+\begin{centering}
+\includegraphics[bb=70bp 0bp 914bp 338bp,clip,height=6.5cm]{images/cas3_cA}
+\par\end{centering}
+\centering{}\caption[Champs de composition de l'élément $A$ (SiO$_{2}$)]{Champs de composition de l'élément $A$ (SiO$_{2}$) à trois instants
+différents de la simulation. De haut en bas, les simulations sont
+faites pour 1.5\%, 2\% et 3\% de MoO$_{3}$.\label{fig:cA}}
+\end{figure}
+
+\begin{figure}
+\begin{centering}
+\includegraphics[bb=70bp 0bp 914bp 338bp,clip,height=6.5cm]{images/cas1_cB}
+\par\end{centering}
+\begin{centering}
+\includegraphics[bb=70bp 0bp 914bp 338bp,clip,height=6.5cm]{images/cas2_cB}
+\par\end{centering}
+\centering{}\includegraphics[bb=70bp 0bp 914bp 338bp,clip,height=6.5cm]{images/cas3_cB}\caption[Champs de composition de l'élément $B$ (Na$_{2}$O)]{Champs de composition de l'élément $B$ (Na$_{2}$O) à trois instants
+différents de la simulation. De haut en bas, les simulations sont
+faites pour 1.5\%, 2\% et 3\% de MoO$_{3}$.\label{fig:cB}}
+\end{figure}
+
+\begin{figure}
+\begin{centering}
+\includegraphics[bb=70bp 0bp 914bp 338bp,clip,height=6.5cm]{images/cas1_muA}
+\par\end{centering}
+\begin{centering}
+\includegraphics[bb=70bp 0bp 914bp 338bp,clip,height=6.5cm]{images/cas2_muA}
+\par\end{centering}
+\begin{centering}
+\includegraphics[bb=70bp 0bp 914bp 338bp,clip,height=6.5cm]{images/cas3_muA}
+\par\end{centering}
+\centering{}\caption[Champs de potentiel chimique de l'élément $A$ (SiO$_{2}$)]{Champs de potentiel chimique de l'élément $A$ (SiO$_{2}$) à trois
+instants différents de la simulation. De haut en bas, les simulations
+sont faites pour 1.5\%, 2\% et 3\% de MoO$_{3}$.\label{fig:muA}}
+\end{figure}
+
+\begin{figure}
+\begin{centering}
+\includegraphics[bb=70bp 0bp 914bp 338bp,clip,height=6.5cm]{images/cas1_muB}
+\par\end{centering}
+\begin{centering}
+\includegraphics[bb=70bp 0bp 914bp 338bp,clip,height=6.5cm]{images/cas2_muB}
+\par\end{centering}
+\centering{}\includegraphics[bb=70bp 0bp 914bp 338bp,clip,height=6.5cm]{images/cas3_muB}\caption[Champs de potentiel chimique de l'élément $B$ (Na$_{2}$O)]{Champs de potentiel chimique de l'élément $B$ (Na$_{2}$O) à trois
+instants différents de la simulation. De haut en bas, les simulations
+sont faites pour 1.5\%, 2\% et 3\% de MoO$_{3}$.\label{fig:muB}}
+\end{figure}
+
+\begin{figure}
+\centering{}\includegraphics[height=7cm]{images/number_droplet}\caption[Évolution du nombre de gouttelettes au cours du temps.]{Nombre de gouttelettes au cours de la simulation pour trois compositions
+différentes de MoO$_{3}$. On remarque que l'augmentation de la concentration
+en MoO$_{3}$ permet d'augmenter la quantité de gouttes initiale.
+Le nombre de gouttes décroît très vite aux premiers instants de simulation
+et se stabilise en fin de simulation.\label{fig:Nombre-de-gouttelettes}}
+\end{figure}
+
+\begin{figure}
+\begin{centering}
+\includegraphics[height=7cm]{images/radius}
+\par\end{centering}
+\centering{}\caption[Évolution du rayon moyen des gouttelettes pour trois compositions
+différentes.]{Évolution du rayon moyen des gouttelettes pour trois compositions
+différentes. On observe une croissance significative du rayon moyen,
+passant de 25 nm à plus de 100 nm au cours de la simulation, et même
+plus de 125 nm pour 3$\%$ de MoO$_{3}$.\label{fig:Rayon-moyen}}
+\end{figure}
+
+\begin{figure}
+\begin{centering}
+\includegraphics[height=7cm]{images/radius_log_log}
+\par\end{centering}
+\centering{}\caption[Évolution du rayon moyen en échelle log pour trois compositions différentes.]{Représentation en échelle log-log du rayon moyen. La droite noire
+correspond à une loi en $t^{1/3}$, caractéristique du mûrissement
+d’Ostwald. Les courbes issues des simulations suivent cette pente,
+confirmant la validité du modèle pour décrire la croissance des gouttelettes
+par diffusion.\label{fig:Rayon-moyen-log}}
+\end{figure}
+
+Afin de quantifier cette croissance de manière plus quantitative,
+le rayon moyen est également tracé en échelle log-log en Fig. \ref{fig:Rayon-moyen-log}.
+En noir est tracé le temps à la puissance $1/3$ en échelle log-log,
+représentant la loi suivante :
+\begin{equation}
+r\propto t^{1/3},
+\end{equation}
+caractéristique du mûrissement d'Ostwald \cite{lifshitz_1961}.\textbf{
+}On remarque que les trois simulations suivent cette loi sur les temps
+longs. Les premiers instants correspondent à l'étape transitoire,
+évoquée précédemment, avec la disparition soudaine des petites gouttes
+en début de simulation. 
+
+\newpage
+
+En raison de cette croissance, l'équilibre thermodynamique parfait
+est lent à se mettre en place, étant donné la loi $t^{1/3}$. 
+
+Une autre façon de valider le modèle mathématique, sa programmation
+dans LBM\_Saclay et la démarche de simulation (couplage aux données
+CALPHAD et adimensionnement) est d'étudier les couples de composition
+qui doivent rejoindre les positions d'équilibre en suivant les conodes
+du diagramme de phase, comme nous l'avons expliqué avec la Figure
+\ref{fig:diagramme_ternaire}. Pour cela, nous étudions les 4 millions
+de trios de composition $c_{A}(x,y,t),\ c_{B}(x,y,t),\ c_{C}(x,y,t)$
+à deux instants différents, correspondant au début et à la fin de
+la simulation, pour les trois compositions initiales différentes.
+Ces résultats sont tracés en Fig. \ref{fig:diagramme_ternaire_resultats_3},
+\ref{fig:diagramme_ternaire_resultats_2} et \ref{fig:diagramme_ternaire_resultats_1}
+(correspondant respectivement à 3, 2 et 1.5$\%$ de MoO$_{3}$). Pour
+chaque initialisation, les trois compositions sont représentées dans
+le diagramme ternaire (représentés par les points sur les images du
+haut), ainsi que la composition globale (point rouge), les compositions
+d'équilibres (points verts) et la conode d'équilibre (ligne noire).
+Les couples de composition sont colorés selon leur valeur de $\phi$.
+On observe alors une transition diffuse entre les deux phases, où
+la composition utilise différents chemins afin de rejoindre les compositions
+d'équilibre. Ces différents chemins permettent d'observer la lacune
+de miscibilité (notamment pour 3$\%$ de MoO$_{3}$) visible dans
+le diagramme ternaire obtenu avec les bases de thermodynamique (Fig.
+\ref{fig:diagramme_ternaire}). 
+
+Ces diagrammes permettent de traduire l'évolution des compositions
+vers l'équilibre et valide donc l'approximation des énergies libres,
+puisque la dynamique reproduite correspond à la théorie. De plus,
+plus la composition de molybdène est importante dans la composition
+globale, plus les points sont dispersés au sein de la lacune dans
+les premiers instants de simulation (figure de gauche), mais moins
+les points sont rassemblés sur la conode en fin de simulation (image
+de droite). Ainsi, plus la quantité de MoO$_{3}$ est importante,
+plus les chemins utilisés par diffusion pour se déplacer dans l'espace
+des compositions sont variés. Ces chemins dépendent de la matrice
+de diffusivité \cite{lahiri2017_2,Lahiri2017}.\textbf{ }Sont également
+tracées les densités de points (figures de bas). Plus la zone est
+jaune, plus la quantité de point à ces compositions est importante.
+On remarque alors que les points se rassemblent autour des compositions
+d'équilibre, permettant à nouveau de valider le bon comportement dans
+le système. 
+
+Ces figures permettent de conclure sur la dynamique d'évolution des
+compositions, en montrant également que plus la quantité de molybdène
+est importante, plus longue sera l'évolution vers l'équilibre. Il
+est également intéressant d'observer qu'un système 2D permet de reproduire
+la bonne dynamique de croissance et d'évolution des compositions de
+chaque phase vers l'équilibre. On remarque de plus que certains points
+s'accumulent le long d'une droite (en bas des diagrammes), de pente
+différente de la conode d'équilibre. Cette droite correspond en réalité
+à la frontière de la phase 0, définie par tous les points où $\Delta\bar{\omega}=0$.
+C'est ce que l'on peut observer en Fig. \ref{fig:fronti=0000E8res},
+où la frontière de la lacune de miscibilité de la phase 0 est tracée
+en rouge, tandis que la frontière la lacune de miscibilité de la phase
+1 est tracée en vert. Sur le zoom réalisé sur la frontière de la phase
+1, on y observe le même comportement. 
+
+Les points qui s'accumulent au niveau des frontières de la lacune
+de miscibilité ne suivent pas les conodes théoriques. Cela mène à
+un décrochage pour rejoindre les compositions d'équilibres. Or, comme
+nous pouvons le voir sur les diagrammes de densité de points, très
+peu de ces points se retrouvent à emprunter des conodes verticales
+suite au décrochage, nous permettant de négliger l'influence de ces
+points. En revanche, le comportement réel lors des expériences pourrait
+différer légèrement pour ces raisons. Cependant, la majorité des points
+utilisent la conode d'équilibre comme chemin de diffusion à travers
+l'espace des compositions, notamment lorsque le temps de simulation
+augmente, nous permettant de valider le modèle et particulièrement
+les approximations des énergies libres quadratiques utilisées. 
+
+\newpage
+
+\begin{figure}[H]
+\begin{centering}
+\includegraphics[bb=0bp 70.56bp 504bp 504bp,clip,width=8.1cm]{images/cas3_it10_phi}\includegraphics[bb=0bp 70.56bp 504bp 504bp,clip,width=8cm]{images/cas3_it1700_phi}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=8cm]{images/cas3_it10_densite}\includegraphics[width=8cm]{images/cas3_it1700_densite}
+\par\end{centering}
+\caption[Résultats de la simulation avec 3\% de MoO$_{3}$ représentés sur
+un diagramme ternaire.]{Résultats de la simulation avec 3\% de MoO$_{3}$ représentés sur
+un diagramme ternaire. En haut : évolution de la distribution des
+points dans le diagramme ternaire SiO$_{2}$ - Na$_{2}$O - MoO$_{3}$
+au cours de la simulation. En début de simulation (à gauche), les
+points sont dispersés dans la lacune de miscibilité. En fin de simulation
+(à droite), ils se rapprochent de la conode (trait rouge), représentant
+l’équilibre de coexistence entre deux phases. La conode relie les
+compositions des deux phases stables $c_{\alpha,\pi}^{\text{eq}}$
+(en vert) à température constante. En bas : évolution de la densité
+de points au mêmes instants. En début de simulation, les points sont
+dispersés dans la lacune. En fin de simulation, les points sont concentrés
+sur la conode avec une densité plus importantes lorsque l'on se rapproche
+des compositions d'équilibre. Le point rouge représente la composition
+initiale. \label{fig:diagramme_ternaire_resultats_3}}
+\end{figure}
+
+\begin{figure}[H]
+\begin{centering}
+\includegraphics[bb=0bp 70.56bp 504bp 504bp,clip,width=8.1cm]{images/cas2_it10_phi}\includegraphics[bb=0bp 70.56bp 504bp 504bp,clip,width=8cm]{images/cas2_it1700_phi}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=8cm]{images/cas2_it10_densite}\includegraphics[width=8cm]{images/cas2_it1700}
+\par\end{centering}
+\caption[Résultats de la simulation avec 2\% de MoO$_{3}$ représentés sur
+un diagramme ternaire.]{Résultats de simulation avec 2\% de MoO$_{3}$ représentée sur un
+diagramme ternaire. Au début de la simulation, les points sont plus
+étalés dans la conode que dans le cas à 1.5$\%$ de MoO$_{3}$. \label{fig:diagramme_ternaire_resultats_2}}
+\end{figure}
+
+\begin{figure}[H]
+\begin{centering}
+\includegraphics[bb=0bp 70.56bp 504bp 504bp,clip,width=8cm]{images/cas1_it10_phi}\includegraphics[bb=0bp 70.56bp 504bp 504bp,clip,width=8cm]{images/cas1_it1700_phi}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=8cm]{images/cas1_it10_densite}\includegraphics[width=8cm]{images/cas1_it1700_densite}
+\par\end{centering}
+\caption[Résultats de la simulation avec 1.5\% de MoO$_{3}$ représentés sur
+un diagramme ternaire.]{Résultats de la simulation avec 1.5\% de MoO$_{3}$ représentés sur
+un diagramme ternaire. \label{fig:diagramme_ternaire_resultats_1}}
+\end{figure}
+
+\begin{figure}[H]
+\begin{centering}
+\includegraphics[bb=0bp 70.56bp 504bp 504bp,clip,width=8cm]{images/cas3_it10_front}\includegraphics[bb=0bp 70.56bp 504bp 504bp,clip,width=8cm]{images/cas3it10_front_zoom}
+\par\end{centering}
+\caption[Nuage de points pour 3$\%$ de MoO$_{3}$ au début de simulation.]{Nuage de points pour 3$\%$ de MoO$_{3}$ au début de simulation.
+Les compositions en chaque points de simulation sont représentés en
+bleu. En rouge, on trouve la frontière de la lacune de miscibilité
+de la phase 0, correspondant à tous les couples de composition respectant
+la condition $\Delta\bar{\omega}=0$. En vert est représentée la frontière
+de la lacune de miscibilité de la phase 1, respectant la même condition.
+À droite, un zoom sur cette frontière est représenté. Les points de
+simulation suivent cette frontière et se retrouvent bloquée dedans,
+entraînant un décrochage pour rejoindre la composition d'équilibre
+de la phase 1. \label{fig:fronti=0000E8res}}
+\end{figure}
+
+\textbf{Simulations en trois dimensions}
+
+Des simulations 3D ont également été réalisées, avec les paramètres
+résumés en Table \ref{tab:param_thermo}, \ref{tab:param_adim_dim}
+et \ref{tab:param_HPC}. En Fig. \ref{fig:Simulation-3D_diffusion},
+on observe les simulations pour 3$\%$ de MoO$_{3}$. Au début de
+la simulation, (figure en haut à gauche), environ 600 gouttelettes
+sont initialisées. Les contours de l'interface $\phi=0.5$ sont tracés
+et colorés avec la valeur du potentiel chimique de l'élément $A$
+(SiO$_{2}$). Au cours de la simulation, on observe la disparition
+des plus petites d'entre elles. Ces dernières présentent un potentiel
+chimique $\mu_{A}$ plus faible que la moyenne de la matrice ou encore
+que les plus grosses gouttelettes. Cela signifie que la composition
+de l'élément $A$ migre des grosses gouttes vers les petites gouttes
+en passant par la phase matrice. Ce comportement est similaire à celui
+observé sur les champs de potentiel chimique dans les simulations
+2D (Fig. \ref{fig:muA}, \ref{fig:muB}). Le post-traitement de ces
+résultats étant très lourd en 3D, nous ne traçons pas le rayon moyen
+au cours du temps. Cependant, le comportement des gouttes au cours
+du temps suit bien la dynamique de mûrissement d'Ostwald, et le potentiel
+chimique tend à s'homogénéiser dans le système à la fin de la simulation,
+montrant que le système se rapproche effectivement de l'équilibre.
+
+Pour conclure, cette partie a permis de présenter les paramètres thermodynamiques
+ainsi que leur signification de manière plus précise. Nous avons par
+la suite présenté l'adimensionnement utilisé pour les paramètres physiques.
+Nous avons mené des simulations pour trois compositions globales différentes,
+avec entre 1.5 et 3$\%$ de molybdène. Il a été montré que la charge
+en MoO$_{3}$ influence la capacité de séparation de phase, notamment
+par la possibilité d'enrichissement de gouttes lorsque la composition
+augmente. Nous avons également montré que le modèle reproduit correctement
+la loi d'Ostwald, caractéristique du régime de croissance. L'évolution
+de la composition au cours du temps reproduit également correctement
+l'évolution vers les positions d'équilibre en parcourant la conode.
+Plus la composition en molybdène est faible, plus l'équilibre thermodynamique
+est rapidement atteint, avec les points de composition se concentrant
+autour des compositions d'équilibre. Cependant, les approximations
+réalisées pour développer le modèle mènent à des trajectoires qui
+s'écartent des conodes théoriques pour rejoindre les compositions
+d'équilibre, particulièrement en début de simulation. Ces chemins
+étant marginaux comparé à la conode d'équilibre, nous supposons que
+le comportement reste physiquement cohérent. Toutefois, ces chemins
+pourraient mener à des différences entre les simulations et les expériences.
+Cette question demeure, pour l'instant, en suspens. Nous avons également
+présenté des simulations 3D de ce phénomène. En revanche, ces calculs
+sont très lourds à réaliser et à traiter. Simuler la dynamique de
+croissance jusqu'à approcher l'équilibre thermodynamique dans ces
+conditions demande d'importantes ressources de calcul.
+
+\begin{figure}
+\begin{centering}
+\includegraphics[bb=450bp 100bp 1050bp 740bp,clip,height=8cm]{images/new_compo_3D/cas3_it0}\includegraphics[bb=450bp 100bp 1050bp 740bp,clip,height=8cm]{images/new_compo_3D/cas3_it72}
+\par\end{centering}
+\begin{centering}
+\includegraphics[bb=450bp 100bp 1050bp 740bp,clip,height=8cm]{images/new_compo_3D/cas3_it172}\includegraphics[bb=450bp 100bp 1050bp 740bp,clip,height=8cm]{images/new_compo_3D/cas3_it235}
+\par\end{centering}
+\caption[Simulation 3D pour 3$\%$ de MoO$_{3}$.]{Simulation 3D pour 3$\%$ de MoO$_{3}$. Les iso-contour $\phi=0.5$
+sont tracés et colorés par la valeur du potentiel chimique de l'élément
+$A$ (SiO$_{2}$). De haut en bas et de la gauche vers la droite,
+quatre instants sont représentés : $t=0$s, $t=0.1$s, $t=0.15$s,
+$t=0.25$s. Sur le troisième instant, on observe des phénomènes de
+coalescence. Le potentiel chimique est ici plus faible au niveau des
+petites gouttes, ce qui signifie que le composant $A$ sort des grosses
+gouttes, et rejoint les petites gouttes. Cela est cohérent avec le
+fait que les gouttes comporte très peu de SiO$_{2}$. Pour la dissolution
+des gouttes de petites tailles, du SiO$_{2}$ rentre pendant que du
+MoO$_{3}$ sort, afin de dissoudre les gouttes dans la matrice, enrichie
+en SiO$_{2}$ et pauvre en MoO$_{3}$.\label{fig:Simulation-3D_diffusion}}
+\end{figure}
+
+\newpage
+
+\section{Impacts des effets hydrodynamiques sur la dynamique}
+
+Nous allons désormais réaliser les simulations sur le régime hydrodynamique,
+dont la différence majeure avec le régime diffusif est la taille des
+gouttelettes, menant à la domination des effets hydrodynamiques sur
+les effets diffusifs. L'hypothèse faite est que les gouttes ont atteint
+une taille suffisante pour que l'équilibre thermodynamique soit atteint,
+ou du moins que les variations de volume sont négligeables. On utilise
+alors des gouttes de taille fixe, en résolvant cette fois ci l'équation
+d'Allen Cahn conservative (Eq. \ref{eq:CAC}), avec un couplage nul
+à la thermodynamique, traduit par $\lambda=0$ dans l'équation du
+champ de phase. Le système d'équation résolu est le suivant :
+\begin{equation}
+\begin{aligned}\partial_{t}\phi+\nabla\cdot\boldsymbol{u}\phi & =M_{\phi}\nabla\cdot\Big[\nabla\phi-\frac{4}{W}\phi(1-\phi)\boldsymbol{n}\Big],\\
+\partial_{t}c_{\alpha}+\nabla\cdot\boldsymbol{u}c_{\alpha} & =\nabla\cdot\sum_{\alpha,\beta}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta},\\
+\nabla\cdot\boldsymbol{u} & =0,\\
+\rho\partial_{t}\boldsymbol{u}+\rho\nabla\cdot(\boldsymbol{uu}^{T}) & =-\nabla p+\nabla\cdot(\eta(\nabla\boldsymbol{u}+\nabla\boldsymbol{u}^{T}))+\boldsymbol{F}_{\sigma}+\boldsymbol{F}_{g}.
+\end{aligned}
+\end{equation}
+Il est bon de noter que le couplage au changement de phase étant nul,
+l'équation de composition n'a pas d'influence sur $\phi$ ni même
+sur la vitesse $\boldsymbol{u}$. 
+
+\subsection{Adimensionnement}
+
+Cette fois ci on utilise les paramètres hydrodynamiques pour définir
+les échelles de longueur, masse et temps. On considère cette fois
+des gouttes de rayons plus importants, en supposant que la croissance
+est terminée et que les rayons sont constants dans le temps, sauf
+en cas de coalescence. On suppose alors des gouttes de rayons $\langle R\rangle=250$
+$\mu$m, afin de se placer dans le régime hydrodynamique défini par
+Pe $>1$. De la même manière, on définit $\langle R^{*}\rangle=1$.
+L'échelle de longueur vaut alors $L_{\text{scale}}=\langle R\rangle=250$
+$\mu$m. Pour l'échelle de temps, la méthode est similaire au régime
+diffusif, seulement on utilise la viscosité d'une des phases, analogue
+au coefficient de diffusion. En imposant $\delta x^{*}$, $\delta t^{*}$
+et $\tau_{NS}=1$, on peut remonter à la viscosité de la phase matrice
+$\nu_{0}^{*}$ :
+\begin{equation}
+\nu_{0}^{*}=\frac{1}{3}\big(\tau_{NS}-\frac{1}{2}\big)\frac{\delta x^{*2}}{\delta t^{*}},
+\end{equation}
+permettant d'obtenir l'expression suivante pour l'échelle de temps,
+à l'aide de la viscosité réelle de la phase matrice $\nu_{0}$: 
+\begin{equation}
+T_{\text{scale}}=\frac{L_{\text{scale}}^{2}}{\nu_{0}},
+\end{equation}
+ce qui permet d'obtenir l'expression suivante pour la viscosité adimensionnée
+$\nu_{0}^{*}$ :
+\begin{equation}
+\nu_{0}^{*}=\nu_{0}\frac{T_{\text{scale}}}{L_{\text{scale}}^{2}}=1.
+\end{equation}
+L'échelle de masse est obtenue à partir de la masse volumique réelle
+de la phase 1 $\rho_{1}$, de dimension kg/m$^{3}$, et de l'échelle
+de longueur $L_{\text{scale}}$ : 
+\begin{equation}
+M_{\text{scale}}=\rho_{1}L_{\text{scale}}^{3}.
+\end{equation}
+La valeur de la masse volumique adimensionnée $\rho_{1}^{*}$ est
+alors obtenue par la relation suivante :
+\begin{equation}
+\rho_{1}^{*}=\rho_{1}\frac{L_{\text{scale}}^{3}}{M_{\text{scale}}}=1.
+\end{equation}
+Ces différentes échelles permettent de remonter à toutes les grandeurs
+adimensionnées à utiliser dans les simulations pour coller à la réalité
+à partir des paramètres réels. Par exemple, la gravité adimensionnée
+$g^{*}$ est obtenue à partir de la gravité réelle en m/s$^{2}$,
+de l'échelle de temps et de l'échelle de longueur : 
+\begin{equation}
+g^{*}=g\times\frac{T_{\text{scale}}^{2}}{L_{\text{scale}}}.
+\end{equation}
+La tension de surface adimensionnée $\sigma^{*}$ est obtenue à partir
+de la tension de surface réelle en N/m, c'est-à-dire en kg/s$^{2}$,
+de l'échelle de temps et de l'échelle de masse :
+\begin{equation}
+\sigma^{*}=\sigma\times\frac{T_{\text{scale}}^{2}}{M_{\text{scale}}}.
+\end{equation}
+Nous calculons également le nombre de Reynolds afin d’évaluer l’influence
+relative de la viscosité et de l’inertie. Un faible nombre de Reynolds
+correspond à un écoulement dominé par la viscosité, tandis qu’un nombre
+élevé indique un régime où l’inertie prédomine, à l’origine des écoulements
+turbulents. Pour nos gouttelettes, le nombre de Reynolds s’écrit :
+\begin{equation}
+\text{Re}=\frac{\rho_{1}U<R>}{\eta_{1}}.
+\end{equation}
+D’après les paramètres mentionnés précédemment, l'ordre de grandeur
+du nombre de Reynolds est $\text{Re}\approx10^{-5}$, ce qui correspond
+bien à un régime fortement dominé par la viscosité.
+
+En raison de la très faible vitesse terminale estimée par la loi de
+Stokes ($U\approx10^{-7}$ m/s), les effets de la gravité nécessiteraient
+un temps de simulation très long pour être observés. Pour illustrer
+cette idée, on peut estimer un temps de sédimentation sur une distance
+de l’ordre de $<R>$, défini comme le temps nécessaire à parcourir
+cette distance à la vitesse $U$ :
+\begin{equation}
+t_{sed}=\frac{<R>}{U}\approx1000\ s
+\end{equation}
+Ce temps, relativement long à simuler, pose un problème en termes
+de coût numérique. En conséquence, nous proposons une méthode permettant
+de réduire le nombre d’itérations nécessaires, tout en restant dans
+un régime dominé par la viscosité. L’idée consiste à diviser la viscosité
+dynamique $\eta_{1}$ par un facteur $10^{4}$, ce qui multiplie le
+nombre de Reynolds par le même facteur, menant à $\text{Re}\approx10^{-1}$.
+Ce régime reste dominé par la viscosité, bien que la nouvelle vitesse
+terminale soit portée à $U\approx10^{-3}$ m/s. Avant de montrer des
+simulations permettant de valider cette hypothèse, les paramètres
+de simulations du régime hydrodynamique sont présentés.
+
+\subsection{Paramètres de simulation}
+
+En Table \ref{tab:Param=0000E8tres-num=0000E9riques-r=0000E9el} sont
+présentés les paramètres dimensionnés choisis pour les simulations
+de phénomènes hydrodynamiques. La fraction de phase des gouttes choisie
+est $s=0.055$. Les ordres de grandeurs des viscosités et masses volumiques
+sont choisies de sorte à être cohérents avec les valeurs d'un verre
+autour de 900 degrés Celsius, comme nous l'avons discuté précédemment.
+Le second tableau correspond aux paramètres adimensionnés lorsque
+la viscosité a été divisée d'un facteur 10000. À partir de cette viscosité
+est définie une nouvelle échelle de temps, elle-même réduite d'un
+facteur 10000. Le pas de temps est également modifié, ainsi que la
+valeur de la gravité et la valeur de la tension de surface. En revanche,
+il est nécessaire de noter que le nouveau pas de temps correspond
+à un système moins visqueux que celui que l'on considère, comme la
+vitesse est artificiellement accélérée. Ainsi, la vitesse doit être
+divisée par 10000 afin de retrouver sa valeur avec les paramètres
+réels et le temps de simulation doit quant à lui être multiplié par
+10000 afin de retrouver le temps physique réel. Il est également intéressant
+de noter qu'un calcul avec une viscosité plus faible peut également
+correspondre à un cas à plus haute température, cette fois-ci en gardant
+l'échelle de temps comme calculée.
+
+\begin{table}[h]
+\begin{centering}
+\begin{tabular}{|c|c|c|cc|c|c|c|}
+\cline{1-3} \cline{2-3} \cline{3-3} \cline{6-8} \cline{7-8} \cline{8-8} 
+ & Réel & Adimensionné &  &  &  & Modifié & Adimensionné\tabularnewline
+\cline{1-3} \cline{2-3} \cline{3-3} \cline{6-8} \cline{7-8} \cline{8-8} 
+$\rho_{0}$ & 3000 kg/m$^{3}$ & 0.75 &  &  & $\rho_{0}$ & 3000 kg/m$^{3}$ & 0.75\tabularnewline
+\cline{1-3} \cline{2-3} \cline{3-3} \cline{6-8} \cline{7-8} \cline{8-8} 
+$\rho_{1}$ & 4000 kg/m$^{3}$ & 1 &  &  & $\rho_{1}$ & 4000 kg/m$^{3}$ & 1\tabularnewline
+\cline{1-3} \cline{2-3} \cline{3-3} \cline{6-8} \cline{7-8} \cline{8-8} 
+$\nu_{0}$ & 0.3 m$^{2}$/s & 3.4 &  &  & $\nu_{0}$ & 3e$^{-5}$m$^{2}$/s & 3.4\tabularnewline
+\cline{1-3} \cline{2-3} \cline{3-3} \cline{6-8} \cline{7-8} \cline{8-8} 
+$\nu_{1}$ & 0.25 m$^{2}$/s & 2.5 &  &  & $\nu_{1}$ & 2.5e$^{-5}$m$^{2}$/s & 2.5\tabularnewline
+\cline{1-3} \cline{2-3} \cline{3-3} \cline{6-8} \cline{7-8} \cline{8-8} 
+$g$ & 9.81 m/s$^{2}$ & -1.6e$^{-8}$ &  &  & $g$ & 9.81 m/s$^{2}$ & -1.6\tabularnewline
+\cline{1-3} \cline{2-3} \cline{3-3} \cline{6-8} \cline{7-8} \cline{8-8} 
+$\sigma$ & 0.01 N/m & 6.5e$^{-8}$ &  &  & $\sigma$ & 0.01 N/m & 6.5\tabularnewline
+\cline{1-3} \cline{2-3} \cline{3-3} \cline{6-8} \cline{7-8} \cline{8-8} 
+$\delta t$ & 1e$^{-11}$s  & 1.96e$^{-5}$ &  &  & $\delta t$ & 1e$^{-7}$s & 1.96e$^{-5}$\tabularnewline
+\cline{1-3} \cline{2-3} \cline{3-3} \cline{6-8} \cline{7-8} \cline{8-8} 
+\end{tabular}
+\par\end{centering}
+\caption[Paramètres numériques réel et modifié.]{Paramètres numériques réels et modifiés pour accélérer artificiellement
+le calcul. À gauche, les paramètres réels et adimensionnés à l'aide
+des échelles de longueur, de masse et de temps. À droite, paramètres
+modifiées avec les viscosités diminuées. Dans ce cas l'échelle de
+temps est défini avec cette nouvelle viscosité, modifiant les autres
+paramètres présentant une échelle de temps comme le pas de temps,
+la gravité ou encore la tension de surface.\label{tab:Param=0000E8tres-num=0000E9riques-r=0000E9el}}
+
+\end{table}
+
+En Table \ref{tab:param_adim_dim-1} sont représentés les paramètres
+adimensionnés et dimensionnés reliés au domaine de simulation ou aux
+paramètres du champ de phase. Les ressources HPC utilisées pour les
+simulations sont les mêmes que dans le régime diffusif (Table \ref{tab:param_HPC}).
+
+\begin{table}[h]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline 
+ & $\delta x$ & $L_{x}=L_{y}\ (=L_{z})$ & $W$ & $<R>$ & $\delta R$\tabularnewline
+\hline 
+Adimensionné & $0.02$ & 40 (2D) / 10 (3D) & $0.08$ & $1$ & 0.16\tabularnewline
+\hline 
+Dimensionné & $5$ $\mu$m & 10 mm (2D) / 2.5 mm (3D) & $12.5$nm & $250$ $\mu$m & 40 $\mu$m\tabularnewline
+\cline{1-5} \cline{2-5} \cline{3-5} \cline{4-5} \cline{5-5} 
+\end{tabular}
+\par\end{centering}
+\caption[Paramètres numériques de longueur pour le régime hydrodynamique.]{Paramètres numériques de longueur pour le régime hydrodynamique.
+Les paramètres avec et sans dimensions sont reliés par l'échelle de
+longueur définie précédemment. Les simulations en trois dimensions
+utilisent les mêmes paramètres, sur un domaine plus petit, en rajoutant
+simplement la longueur de domaine $L_{z}$. \label{tab:param_adim_dim-1}}
+\end{table}
+
+
+\subsection{Résultats de simulation}
+
+La Fig \ref{fig:velocity_field} présente les champs de vitesse issus
+de deux simulations bidimensionnelles représentant la sédimentation
+de gouttelettes. La première, correspond à une simulation réalisée
+avec la viscosité réaliste. Les contours rouges indiquent l’interface
+entre les deux phases, définie par les contours $\phi=0.5$. Le second
+champ correspond à une simulation dans laquelle la viscosité a été
+réduite d’un facteur $10^{4}$. Le champ de vitesse a été ramené à
+l’échelle initiale en le divisant par ce même facteur, afin de permettre
+une comparaison directe avec le cas réaliste. Pour ces simulations,
+les conditions aux bords sont périodiques. En revanche, bien que la
+gravité n'est appliquée que sur la phase goutte, la phase matrice
+subit un entraînement conséquent, modifiant la vitesse du système.
+Afin de considérer uniquement le différenciel de vitesse entre les
+phases, la vitesse moyenne de la matrice est retranchée sur tous les
+points du domaine. Cette vitesse moyenne est définie par l'expression
+:
+\begin{equation}
+V_{\text{mean}}=\frac{1}{N_{x}N_{y}}\sum_{x,y}|\boldsymbol{u}|,
+\end{equation}
+où $|\boldsymbol{u}|=\sqrt{u_{x}^{2}+u_{y}^{2}}$ la norme du vecteur
+vitesse. La vitesse résultante dans le système est :
+\begin{equation}
+V_{x,y}=V_{x,y}-V_{\text{mean}}-\text{min}(V_{x,y}-V_{\text{mean}}),
+\end{equation}
+permettant d'imposer la vitesse de la phase matrice à 0 et de considérer
+uniquement le différentiel de vitesse entre les phases. À noter que
+la vitesse obtenue dans les simulations est sans dimension. Pour obtenir
+la vitesse en m/s, il suffit de multiplier la vitesse numérique par
+l'échelle de longueur $L_{\text{scale}}$, et la diviser par l'échelle
+de temps $T_{\text{scale}}$.
+
+On observe que les deux champs de vitesse présentent des amplitudes
+similaires dans l’ensemble du domaine. L'accélération artificielle
+proposée induit une erreur relative de 14$\%$ sur la vitesse moyenne.
+Une accélération plus faible, d'un facteur $10^{3}$, réduit cette
+erreur à environ 4$\%$, mais ne permet pas d'observer une sédimentation
+sur un temps aussi long. En considérant le compromis entre l'erreur
+introduite et l'accélération, le facteur $10^{4}$ est retenu pour
+les simulations suivantes. Cette erreur demeure acceptable dans le
+cadre de notre étude, étant donné que l'objectif premier est d'analyser
+qualitativement la dynamique de sédimentation sur des échelles de
+temps longs. Les masses volumiques et viscosités utilisées pour les
+simulations sont des ordres de grandeurs, entraînant également des
+erreurs sur le champs de vitesse par rapport à ce qui pourrait être
+observé expérimentalement. Néanmoins, la dynamique des gouttelettes
+est bien préservée malgré l’accélération artificielle du processus,
+tandis que cette dernière permet de couvrir des échelles de temps
+physiques $10^{4}$ fois plus longues.
+
+\begin{figure}[h]
+\begin{centering}
+\includegraphics[bb=40bp 90bp 630bp 520bp,clip,height=6.4cm]{images/nu_868}\includegraphics[bb=40bp 90bp 630bp 520bp,clip,height=6.4cm]{images/nu_modif10000_80}
+\par\end{centering}
+\caption[Champ de vitesse pour deux simulations avec viscosité différente.]{Champ de vitesse pour deux simulations différentes, à gauche : avec
+une viscosité de l'ordre de 1000 Pa.s, et à droite : avec une viscosité
+de 0.1 Pa.s et la vitesse redimensionnée par le facteur $10^{4}$.
+Les dynamiques entre les deux simulations sont similaires, validant
+l'hypothèse de régime visqueux tout en accélérant la vitesse artificiellement.
+L'erreur relative créée sur la vitesse moyenne est de 14$\%$. \label{fig:velocity_field}}
+\end{figure}
+
+Il est bon de noter qu'ici les viscosités sont relativement similaires
+entre les phases. En réalité, la viscosité de la phase goutte devrait
+être plus faible en raison de la présence faible de silice. Cependant,
+l'écoulement est majoritairement dominé par la viscosité du fluide
+environnant. Ainsi, dans un système très visqueux comme celui étudié,
+la variation de viscosité de la phase goutte n'impacte que très peu
+la dynamique de sédimentation. C'est ce que l'on peut voir dans l'expression
+de la vitesse de Stokes, ne dépendant que de la viscosité de la phase
+matrice (Eq \ref{eq:vitesse_stokes}).
+
+On observe en Fig. \ref{fig:Simulation-3D-hydro} les interfaces $\phi=0.5$
+et les champs de vitesse au début de la simulation ($t=1$min) et
+à la fin de la simulation ($t=$2h). Cette fois-ci, pour éviter d'avoir
+à retrancher la vitesse moyenne en post-traitement, qui est assez
+lourd pour une simulation 3D, les conditions aux bords sont périodiques
+selon toutes les directions, sauf pour les parois du haut et du bas,
+qui sont considérées comme des parois, avec des conditions de non-glissement
+(bounce-back en LBM).
+
+\begin{figure}
+\begin{centering}
+\includegraphics[height=9cm]{images/nu10000_3D\lyxdot 0002}
+\par\end{centering}
+\begin{centering}
+\includegraphics[height=9cm]{images/nu10000_3D\lyxdot 0234}
+\par\end{centering}
+\caption[Simulation 3D de sédimentation sur 64GPU (carte NVIDIA A100) répartis
+sur 16 nœuds.]{Simulation 3D sur 64GPU (carte NVIDIA A100) répartis sur 16 nœuds.
+Le maillage est de 125 millions d'éléments (500$\times$500$\times$500).
+L'isocontour ($\phi=0.5$) ainsi que le champ de vitesse sur une coupe
+au milieu du domaine est représenté à deux instants différents ($t=1$min
+et $t=2$h). On remarque une sédimentation d'environ 1mm. La simulation
+est réalisée avec une viscosité divisée par 10000 et le champ de vitesse
+est ramené à la vitesse réelle (division par 10000). L'ordre de grandeur
+de la vitesse est cohérent avec l'hypothèse de Stokes des fluides
+visqueux calculée précédemment.\label{fig:Simulation-3D-hydro}}
+\end{figure}
+
+L'ordre de grandeur de la vitesse est ramené à la vitesse réelle en
+la divisant par le facteur 10000. On peut voir que dans ces conditions,
+l'ordre de grandeur de la vitesse est de $10^{-7}$ m/s, correspondant
+à l'hypothèse de Stokes précédemment introduite, validant à la fois
+nos hypothèses de fluides visqueux et la résolution numérique, même
+avec l'accélération artificielle. En revanche, on peut voir que la
+sédimentation a lieu sur une distance d'environ 1 mm sur 2 heures
+de temps réel de simulation. Ce phénomène est donc très lent, et très
+coûteux à représenter. Une accéleration artificielle plus rapide entraînerait
+un nombre de Reynolds plus grand que 1, rendant l'hypothèse visqueuse
+caduque. 
+
+Il est important de noter que pour des simulations avec viscosité
+réelle, la vitesse de sédimentation est trop faible pour observer
+un déplacement de gouttes. L'accélération mise en place permet d'observer
+un déplacement, bien qu'il reste encore faible par rapport à l'échelle
+du procédé.
+
+\newpage
+
+\section{Extension au modèle quaternaire }
+
+Le modèle ternaire est un modèle simplifié d'un verre complexe de
+vitrification. Or, des études montrent que l'ajout du Bore dans le
+système permet de reproduire plus correctement le comportement d'un
+verre plus complexe \cite{schuller_2023}.\textbf{ }Cette partie est
+dédiée à étendre le modèle ternaire à un système quaternaire, puis
+à un système à $n$ composants.
+
+\textbf{Modification du modèle}
+
+L'ajout du bore B$_{2}$O$_{3}$ nécessite le développement d'un système
+quaternaire. La robustesse du modèle développé permet de passer d'un
+système ternaire à un système quaternaire (ou plus) très simplement.
+On note $D$ le quatrième composant du système, correspondant au bore.
+La contrainte sur les compositions devient alors :
+\begin{equation}
+c_{A}(\boldsymbol{x},t)+c_{B}(\boldsymbol{x},t)+c_{C}(\boldsymbol{x},t)+c_{D}(\boldsymbol{x},t)=1.\label{eq:compo_quaternaire}
+\end{equation}
+Cette contrainte, de manière analogue au système ternaire, permet
+de considérer seulement les trois premières compositions, définissant
+alors le vecteur composition suivante :
+\begin{equation}
+(c_{A},c_{B},c_{C})^{T}.
+\end{equation}
+De la même manière, on peut définir le vecteur potentiel chimique
+$(\mu_{A},\mu_{B},\mu_{C})^{T}$, respectant les mêmes conditions
+à l'équilibre qu'en ternaire. Nous n'allons pas ici détailler toute
+la méthode puisqu'elle est analogue à la théorie développée dans le
+chapitre précédant pour le système ternaire. La méthode consiste en
+fait à augmenter d'une dimension tous les paramètres définis pour
+le système ternaire. Par exemple, toutes les matrices passent d'une
+dimension 2 à une dimension 3. En effet, les énergies libres dépendent
+cette fois ci des trois champs de composition :
+\begin{equation}
+\begin{aligned}f_{\pi}(c_{A,\pi},c_{B,\pi},c_{C,\pi})\approx f_{\pi}(c_{A,\pi}^{\text{eq}},c_{B,\pi}^{\text{eq}},c_{C,\pi}^{\text{eq}})+\sum_{\alpha}\frac{\partial f_{\pi}}{\partial c_{\alpha}}\Bigg|_{c_{\alpha,\pi}^{\text{eq}}}\delta c_{\alpha}+\frac{1}{2}\sum_{\alpha,\beta}\frac{\partial{{}^2}f_{\pi}}{\partial c_{\alpha}\partial c_{\beta}}\Bigg|_{c_{\alpha,\pi}^{\text{eq}},c_{\beta,\pi}^{\text{eq}}}\delta c_{\alpha}\delta c_{\beta}\\
+\alpha,\beta=A,B,C
+\end{aligned}
+\end{equation}
+avec $\delta c_{\alpha}=(c_{\pi,\alpha}-c_{\pi,\alpha}^{\text{eq}})$.
+Cette approximation permet de définir les coefficients des matrices
+$\boldsymbol{K}_{\pi}$ à partir des dérivées secondes des énergies
+libres, cette fois-ci avec trois valeurs possibles des coefficients
+$\alpha$ et $\beta$, correspondant aux trois composants $A$, $B$
+et $C$ :
+\begin{equation}
+\begin{aligned}K_{\pi}^{\alpha\beta}=\frac{\partial^{2}f_{\pi}}{\partial c_{\alpha}\partial c_{\beta}}\Bigg|_{c_{\alpha,\pi}^{\text{eq}},c_{\beta,\pi}^{\text{eq}}}, &  & \alpha,\beta=A,B,C\end{aligned}
+.
+\end{equation}
+La forme de la matrice est donc de la forme suivante :
+\begin{equation}
+\boldsymbol{K}_{\pi}=\Bigg(\begin{array}{ccc}
+K_{\pi}^{AA} & K_{\pi}^{AB} & K_{\pi}^{AC}\\
+K_{\pi}^{BA} & K_{\pi}^{BB} & K_{\pi}^{BC}\\
+K_{\pi}^{CA} & K_{\pi}^{CB} & K_{\pi}^{CC}
+\end{array}\Bigg),
+\end{equation}
+qui est bien une matrice de dimension 3. L'expression du grand potentiel
+est identique au cas ternaire, avec simplement des matrices, des vecteurs
+de composition et de potentiel chimique de dimension 3. Le système
+d'équation reste identique, à l'exception qu'une équation supplémentaire
+en composition apparaît, avec $\alpha=A,B,C$ :
+\begin{equation}
+\begin{aligned}\partial_{t}\phi+\nabla\cdot\boldsymbol{u}\phi & =M_{\phi}\nabla^{2}\phi-\frac{M_{\phi}}{W^{2}}\omega_{\text{dw}}^{\prime}(\phi)+\frac{M_{\phi}}{W^{2}}\lambda p'(\phi)\Delta\bar{\omega}(\boldsymbol{\bar{\mu}})\\
+\partial_{t}c_{\alpha}+\nabla\cdot\boldsymbol{u}c_{\alpha} & =\nabla\cdot\sum_{\alpha}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta}\\
+\nabla\cdot\boldsymbol{u} & =0\\
+\rho\partial_{t}\boldsymbol{u}+\rho\nabla\cdot(\boldsymbol{uu}^{T}) & =-\nabla p+\nabla\cdot(\eta(\nabla\boldsymbol{u}+\nabla\boldsymbol{u}^{T}))+\boldsymbol{F}_{\sigma}+\boldsymbol{F}_{g}.
+\end{aligned}
+\end{equation}
+La matrice de mobilité est également de dimension 3 :
+\begin{equation}
+\bar{\boldsymbol{M}}_{\pi}^{*}=\Bigg[\begin{array}{ccc}
+M_{\pi,A}^{*} & 0 & 0\\
+0 & M_{\pi,B}^{*} & 0\\
+0 & 0 & M_{\pi,C}^{*}
+\end{array}\Bigg],
+\end{equation}
+où l'on peut définir mobilités interpolées intervenant dans le taux
+de collision de chaque équation de composition pour l'élément $\alpha$
+:
+\begin{equation}
+\begin{aligned}\bar{M}_{\alpha}^{*}=\big(1-p(\phi)\big)\bar{M}_{0,\alpha}^{*}+p(\phi)\bar{M}_{1,\alpha}^{*}\phi, &  & \alpha=A,B,C.\end{aligned}
+\end{equation}
+Le schéma numérique est identique, avec l'ajout d'une équation de
+composition à résoudre, identique aux deux premières :
+\begin{equation}
+c_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=c_{i}(\boldsymbol{x},t)-\frac{1}{\tau_{c}+0.5}\Big[c_{i}(\boldsymbol{x},t)-c_{i}^{\text{eq}}(\boldsymbol{x},t)\Big],
+\end{equation}
+où $c_{i}$ est la fonction de distribution de l'élément $C$ et $c_{i}^{\text{eq}}$est
+la fonction de distribution, analogue à celle présentée précédemment
+pour l'élément $A$ (Eq. \ref{eq:fi_eq_cA}).
+
+Le schéma introduisant le paramètre $\gamma$ peut également être
+utilisé afin de stabiliser le calcul dans le cadre d'une matrice 3$\times$3
+non diagonale.
+
+\textbf{Simulations quaternaire}
+
+Afin de montrer la possibilité d'utiliser le modèle pour représenter
+un système quaternaire, des premières simulations 2D ont été réalisées.
+Comme nous l'avons expliqué précédemment, il n'existe pour l'instant
+pas de bases de données thermodynamiques pour un tel système de verre.
+Les simulations sont donc réalisées le plus simplement, avec des paramètres
+arbitraires. On ne parle pas ici de paramètres dimensionnés, les simulations
+sont réalisées afin de montrer la possibilité numérique de résoudre
+le système à 3 équations de compositions couplées à une équation d'interface.
+Le régime étudié est le régime diffusif. Les paramètres sont résumés
+en Table \ref{tab:param_quaternaire}. Cette simulation étant purement
+à titre d'ouverture sur les possibilités de calcul, sans utiliser
+des paramètres représentatifs d'un système en particulier, un plus
+petit domaine est résolu et les matrices identités sont utilisées
+comme matrices hessiennes. Les compositions initiales sont choisies
+arbitrairement, égales pour chaque élément $A$, $B$ et $C$ mais
+différentes pour le composant $D$. Il en est de même pour les compositions
+d'équilibres dans chaque phase. La fraction de phase est choisie de
+sorte à se placer dans un régime de sursaturation, c'est-à-dire $\delta>0$,
+afin d'observer la croissance des gouttes.
+
+\begin{table}[h]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|}
+\hline 
+$\delta t$ & $\delta x$ & $M_{\phi}$ & $\bar{\boldsymbol{M}}_{\pi}$ & $N_{x}\times N_{y}$\tabularnewline
+\hline 
+$1.96e^{-5}$ & $0.125$ & $20$ & $(26,26,26)$ & 250000\tabularnewline
+\hline 
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{}\tabularnewline
+\end{tabular}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline 
+$\bar{\boldsymbol{K}}_{\pi}$ & $L_{x}=L_{y}\ (=L_{z})$ & $W$ & $<R>$ & $\lambda$ & $\sigma$\tabularnewline
+\hline 
+Id$_{3}$ & $62$ (2D) & $0.5$ & $1$ & 150 & 1\tabularnewline
+\hline 
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{}\tabularnewline
+\end{tabular}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|}
+\hline 
+$c_{\alpha,\text{ini}}$ & $c_{\alpha,0}^{\text{eq}}$ & $c_{\alpha,1}^{\text{eq}}$ & $\delta$ & $s$\tabularnewline
+\hline 
+(0.21,0.21,0.21) & (0.2,0.2,0.2) & (0.3,0.3,0.3) & 0.02 & 0.08\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption[Paramètres numériques pour le régime diffusif en quaternaire.]{Paramètres numériques pour le régime diffusif en quaternaire. Les
+paramètres avec et sans dimensions sont reliés par les échelles de
+longueurs et de masse définies précédemment. Les vecteurs dans l'espace
+des compositions sont notés $c_{\alpha}$, avec $\alpha=A,B,C$. \label{tab:param_quaternaire}}
+\end{table}
+
+La Fig. \ref{fig:Simulations_quaternaire} présente deux instants
+de simulation pour le système quaternaire. Le premier instant (Figure
+du haut) représente l'instant 14000$\delta t$, et le second (Figure
+du bas) l'instant 400000$\delta t$. Pour chaque instant, le domaine
+est découpé en trois parties afin de représenter trois champs différents.
+La partie de gauche du domaine représente le potentiel chimique de
+l’élément $A$, qui, en raison de la relation de fermeture et de l'égalité
+des compositions initiales et d'équilibre, est égal au potentiel chimique
+des éléments $B$ et $C$. Sur cette partie du domaine sont également
+représentés les contours de l'interface des gouttes à la valeur $\phi=0.5$.
+Ce champ montre bien la variation de potentiel chimique entre les
+gouttes en fonction de leur rayon. Le potentiel chimique est à son
+maximum dans les petites gouttes, et à son minimum dans les plus grandes.
+Les transferts de composition allant des zones de potentiel haut vers
+les zones de potentiel bas, les petites gouttes disparaissent, avec
+une réorganisation de la composition vers les plus grosses. Le composant
+$D$ a donc un comportement contraire, afin d'assurer la contrainte
+sur les compositions (Eq \ref{eq:compo_quaternaire}). En bas à droite
+est représenté le champ de composition de l'élément $A$, correspondant
+également aux valeurs des compositions des éléments \textbf{$B$}
+et $C$. En haut à gauche est représenté la composition de l'élément
+$D$, obtenue via la relation de fermeture entre les compositions
+(Eq \ref{eq:compo_quaternaire}). 
+
+\begin{figure}
+\begin{centering}
+\includegraphics[bb=300bp 100bp 1200bp 942bp,clip,height=9cm]{images/quaternary_it7}
+\par\end{centering}
+\begin{centering}
+\includegraphics[bb=300bp 100bp 1200bp 942bp,clip,height=9cm]{images/quaternary_it198}
+\par\end{centering}
+\caption[Simulations 2D pour une système quaternaire.]{Simulations 2D pour une système quaternaire. Deux instants différents
+sont représentés, 14000$\delta t$ en haut et 400000$\delta t$ en
+bas. Pour chaque instant, différents champs sont représentés sur le
+domaine. À gauche est représenté le potentiel chimique de l'élément
+$A$. En bas à droite est représentée la composition pour ce même
+élément. En haut à droite est représentée la composition de l'élément
+$D$. En raison des compositions initiales et d'équilibre imposée,
+on a $c_{A}=c_{B}=c_{C}$ et $\mu_{A}=\mu_{B}=\mu_{C}$. Les contours
+$\phi=0.5$ des gouttes sont représentées sur les cartes de potentiel.
+Sur ces dernières, le potentiel chimique est plus élevée au niveau
+des gouttes de faibles rayons, et diminue lorsque le rayon de la goutte
+augmente, ce qui est cohérent avec la condition de Gibbs-Thomson.
+Le second instant montre la diminution du nombre de gouttes mais l'augmentation
+de la taille de ces dernières, ce qui est cohérent avec la dynamique
+de croissance d'Ostwald.\label{fig:Simulations_quaternaire}}
+\end{figure}
+
+Les deux instants permettent d'observer la disparition des plus petites
+gouttes, avec une augmentation du rayon moyen des gouttes, comme nous
+l'avons observé précédemment dans le cas ternaire. Le rayon moyen
+au cours du temps en échelle log est tracé en Fig. \ref{fig:rayon_moyen_log_quaternaire}. 
+
+\begin{figure}
+\begin{centering}
+\includegraphics[bb=0bp 0bp 432bp 432bp,clip,height=7cm]{images/quaternaire_rayon_log}
+\par\end{centering}
+\caption[Rayon moyen au cours du temps en échelle logarithmique pour un cas
+quaternaire.]{Rayon moyen au cours du temps en échelle log pour un cas quaternaire.
+La ligne noire correspond à la loi $t^{1/3}$. La simulation retranscrit
+globalement le comportement de cette pente. Les oscillations et écarts
+à la pente s'expliquent par le peu de gouttes présentes dans cette
+simulation (de l'ordre de 100 à l'initialisation), ne permettant pas
+de reproduire le comportement statistique du rayon moyen d'un grand
+nombre de gouttes. \label{fig:rayon_moyen_log_quaternaire}}
+\end{figure}
+
+\begin{figure}
+\begin{centering}
+\includegraphics[bb=0bp 0bp 432bp 432bp,clip,height=7cm]{images/nombre_goutte_quaternaire}
+\par\end{centering}
+\caption[Nombre de gouttes au cours du temps pour un cas quaternaire.]{Nombre de gouttes au cours du temps pour un cas quaternaire. À l'initialisation,
+une centaine de gouttes sont créées. Très vite, le nombre de gouttes
+devient trop faible pour représenter un phénomène statistique sur
+les rayons des gouttes, expliquant l'écart entre le rayon moyen et
+la loi d'Ostwald.\label{fig:Nombre-de-goutte_quaternaire}}
+\end{figure}
+
+La pente noire correspond toujours à la droite $t^{1/3}$ en échelle
+log. On remarque que le rayon moyen suit la même dynamique que dans
+les cas précédents, avec une partie transitoire jusqu'à ce que le
+régime de croissance se mette en place. En revanche, la partie croissance
+semble moins suivre la pente de la loi d'Ostwald. Cela est dû au fait
+que peu de gouttes sont utilisées pour cette simulation à petite échelle
+(100 gouttes à l'initialisation), rendant plus compliqué d'observer
+un phénomène statistique valable pour un grand nombre de gouttes.
+On peut observer le nombre de gouttes au cours du temps en Fig. \ref{fig:Nombre-de-goutte_quaternaire}.
+Le nombre de gouttes décroît très rapidement, menant à une quantité
+trop faible pour représenter la loi d'Ostwald précisément. 
+
+\textbf{Généralisation à $\boldsymbol{n}$ composants}
+
+La robustesse de cette modélisation réside dans sa capacité à ajouter
+un composant, simplement en rajoutant une équation de composition
+et en augmentant les paramètres physiques relatifs aux compositions
+d'une dimension. Ainsi, la résolution d'un système à $n$ composants
+est possible avec la méthode numérique, simplement en définissant
+un système d'équation à $n-1$ équation de composition, des matrices
+thermodynamiques, des vecteurs composition et potentiel chimique de
+dimension $n-1$.
+
+La principale difficulté pour l'ajout d'un composant réside dans le
+développement des bases de données thermodynamiques, permettant d'avoir
+accès aux matrices hessiennes, mais également aux vecteurs de compositions
+d'équilibre. En effet, il n'existe aujourd'hui qu'une base de données
+ternaire pour les verres nucléaires. Une nouvelle base SiO$_{2}$-Na$_{2}$O-B$_{2}$O$_{3}$-MoO$_{3}$
+doit être mise en place afin de pouvoir lancer des calculs représentatifs
+du système physique en quaternaire.
+
+En conclusion, ce modèle est construit pour représenter n'importe
+quel système à $n$ composants, avec des modifications mineures à
+apporter au code numérique afin de passer d'un nombre $n$ à un nombre
+$n+1$ de composants. La contrainte principale est l'accès à une base
+de donnée thermodynamique cohérente avec le système étudié. 
+
+\section{Conclusion du chapitre}
+
+Ce chapitre a premièrement permis de définir deux régimes extrêmes,
+représentant chacun un des deux phénomènes principaux influençant
+la dynamique des verres hétérogènes lors d'une séparation de phase
+liquide/liquide. Ces régimes sont déterminés par le nombre de Peclet,
+lui-même étroitement lié au rayon des gouttes.
+
+Le premier régime correspond à la domination des effets diffusifs.
+Les paramètres principaux sont les paramètres thermodynamiques issus
+des bases de données, mais également les coefficients de diffusion
+des composants et la tension de surface. Les résultats de simulation
+montrent un régime de croissance typique du mûrissement d'Ostwald,
+avec la diminution du nombre de gouttes, mais l'augmentation du rayon
+moyen. Ce rayon évolue, pour les différentes compositions considérées,
+selon le temps à la puissance 1/3, caractéristique de la loi d'Ostwald.
+Les compositions dans tout le domaine évoluent également vers leurs
+positions d'équilibre en suivant la conode d'équilibre, montrant la
+bonne approximation des énergies libres ainsi que la robustesse du
+modèle à représenter le régime diffusif. Des simulations 3D sont également
+présentées, montrant la bonne reproduction de la dynamique attendue
+dans des simulations en trois dimensions.
+
+Le second régime correspond à la domination des effets hydrodynamiques.
+Les effets diffusifs sont négligés, de sorte à assurer la conservation
+du nombre de gouttelettes ainsi que leur rayon. Dans ce régime, les
+gouttes sont supposées avoir un rayon constant (sauf en cas de coalescence).
+Les paramètres principaux sont les viscosités et masses volumiques
+de chaque phase. Le verre liquide étant très visqueux, les écoulements
+sont également dominés par la viscosité, et particulièrement par celle
+de la phase matrice. Une méthode pour accélérer le calcul tout en
+conservant la dynamique d'écoulement est proposée. Malgré cette accélération,
+la sédimentation des gouttes est très faible. Deux conclusions peuvent
+ainsi être faites. La première est que, pour une température fixée
+constante (au sein du creuset froid), les simulations permettent de
+représenter la sédimentation des gouttes (d'après les ordres de grandeurs
+calculés et observés), mais ce phénomène est très lent, menant à des
+difficultés pour observer cette dynamique sur des temps longs. La
+seconde conclusion est que, dans le cas d'une variation de température
+(au sein du colis vitrifié), la vitesse et dynamique de sédimentation
+seront fortement influencées par les variations de température, notamment
+via la modification des viscosités. Afin de connaître la microstructure
+finale du verre, il est alors nécessaire de coupler le modèle à la
+température, c'est-à-dire d'inclure une température qui varie dans
+l'espace et le temps.
+
+Les deux régimes présentés correspondent à des cas extrêmes. Représenter
+ces deux phénomènes sur une même simulation demande des ressources
+trop importantes de calcul, étant donné qu'il serait nécessaire d'observer
+le passage de gouttes nanométriques à millimétriques sur un même domaine
+de simulation. La jonction entre ces deux régimes correspond à des
+gouttes de l'ordre du micron, avec à la fois des effets diffusifs
+et hydrodynamiques. Avec ce modèle, la représentation d'une situation
+intermédiaire à celles proposées dans cette étude est possible. En
+revanche, la différence d'ordre de grandeurs entre les viscosités
+et les coefficients de diffusion entraînerait des difficultés sur
+les taux de collision du schéma numérique de Boltzmann sur réseau.
+Des solutions existent pour palier à ces problèmes, notamment l'utilisation
+d'autres opérateurs de collision, comme l'opérateur MRT, ou bien d'autres
+opérateurs existant dans la littérature.
+\end{document}
