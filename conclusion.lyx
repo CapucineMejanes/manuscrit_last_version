@@ -195,7 +195,7 @@ O, et MoO
  thermodynamiques représentatives du système verrier.
  L'erreur engendrée par cette méthode a également été discutée.
  Ce chapitre a donc permis de s'assurer de la validité des simulations qui
- ont été réalisées dans chapitre suivant.
+ ont été réalisées dans le chapitre suivant.
 \end_layout
 
 \begin_layout Standard
@@ -212,9 +212,9 @@ noprefix "false"
 , nous avons discuté des deux principaux phénomènes physiques ayant lieu
  au sein du système liquide/liquide : le mûrissement d'Ostwald, et la sédimentat
 ion.
- Ces deux régimes ont été étudiés séparément en étudiant le nombre de Peclet,
- indicateur de la domination d'un phénomène sur l'autre, proportionnel au
- rayon des gouttes au cube.
+ Ces deux régimes ont été étudiés séparément en considérant le nombre de
+ Peclet, indicateur de la domination d'un phénomène sur l'autre, proportionnel
+ au rayon des gouttes au cube.
  Pour des gouttes de l'ordre de la dizaine de nanomètres, la diffusion domine
  le système.
  Dans ce cas, le modèle reproduit correctement le régime de croissance typique
@@ -228,7 +228,7 @@ ion.
  L’augmentation de la concentration met également en évidence un ralentissement
  de l’établissement de l’équilibre thermodynamique.
  Les résultats observés sur les diagrammes ternaires permettent de valider
- l'approche thermodynamique utilisée, notamment les formes des énergies
+ l'approche thermodynamique utilisée, notamment les approximations des énergies
  libres utilisées.
  Le second régime correspond à des gouttes de l'ordre du millimètre.
  Dans ce cas, la diffusion est négligée et le système est supposé à l'équilibre
@@ -240,7 +240,8 @@ ion.
  des nombres sans dimensions du système.
  Enfin, l'extension du modèle à un système quaternaire, ou plus, a été présentée.
  Ce modèle est opérationnel, mais le manque de données thermodynamiques
- pour un système quaternaire ou plus n'est pour l'instant pas disponible.
+ pour un système quaternaire ou plus ne permet pas de réaliser des simulations
+ représentatives d'un système verrier.
 \end_layout
 
 \begin_layout Standard

@@ -146,8 +146,8 @@ Pour rappel, on souhaite représenter un verre ternaire, qui est un modèle
 \begin_inset Formula $_{2}$
 \end_inset
 
-O, qui sont les éléments majoritaires dans le verre de confinement actuellement
- utilisé.
+O, qui sont les composants majoritaires dans le verre de confinement actuellemen
+t utilisé.
  Pour les déchets, l'oxyde considéré est celui responsable de la séparation
  de phase liquide-liquide : l'oxyde de molybdène MoO
 \begin_inset Formula $_{3}$
@@ -179,9 +179,7 @@ status open
 
 
 \backslash
-cite{verdier_2022}, 
-\backslash
-cite{Verdier_2024}
+cite{verdier_2022,Verdier_2024}
 \end_layout
 
 \end_inset
@@ -216,7 +214,15 @@ Les grandeurs étudiées sont les compositions
 \begin_inset Formula $c_{C}(\boldsymbol{x},t)$
 \end_inset
 
-, champs définis en tout point de l'espace au cours du temps.
+, champs définis en tout point de l'espace 
+\begin_inset Formula $\boldsymbol{x}$
+\end_inset
+
+ à chaque instant 
+\begin_inset Formula $t$
+\end_inset
+
+.
  En faisant l'hypothèse que le nombre de molécules de chaque espèce reste
  constant, et sans considérer les éventuelles transformations chimiques
  inter-molécules, la contrainte suivante sur les champs de composition est
@@ -376,13 +382,13 @@ status open
 status open
 
 \begin_layout Plain Layout
-Énergie libre volumique d'un système ternaire.
+Énergie volumique d'un système ternaire.
  
 \end_layout
 
 \end_inset
 
-Énergie libre volumique du système ternaire SiO
+Énergie volumique du système ternaire SiO
 \begin_inset Formula $_{2}$
 \end_inset
 
@@ -431,6 +437,19 @@ noprefix "false"
 
 \end_inset
 
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{bordier_2015}
+\end_layout
+
+\end_inset
+
 .
  Ce diagramme représente les compositions des 3 composants et l'ensemble
  des lignes vertes, appelées conodes, représentent les compositions où l'on
@@ -443,7 +462,21 @@ noprefix "false"
  Ainsi, pour cet exemple, le système sera composé de deux phases en coexistence
  dont une très enrichie en molybdène (environ 50%) et une phase composée
  principalement de silice (environ 80%).
- 
+ Sur ce diagramme sont également représentés les points expérimentaux de
+ la littérature 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{Stemp_74,Stemp_75}
+\end_layout
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -479,7 +512,20 @@ Diagramme ternaire à 1673K obtenu avec Thermo-Calc.
 
 \end_inset
 
-Diagramme ternaire à 1673K obtenu avec Thermo-Calc.
+Diagramme ternaire à 1673K obtenu avec Thermo-Calc 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{bordier_2015}
+\end_layout
+
+\end_inset
+
+.
  La lacune de miscibilité est représentée par la courbe noire.
  En dehors de cette zone, une seule phase sera observée à cette température.
  Pour un mélange homogène de composition 
@@ -598,7 +644,7 @@ où l'on note
 
 .
  Cette expression peut être écrite en fonction du potentiel chimique à l'aide
- de la relation 
+ de la relation (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "eq:mu_derivee_f"
@@ -608,7 +654,7 @@ noprefix "false"
 
 \end_inset
 
- :
+) :
 \begin_inset Formula 
 \begin{equation}
 \begin{aligned}f_{\pi}(c_{A},c_{B})=f_{\pi}(c_{A,\pi}^{\text{eq}},c_{B,\pi}^{\text{eq}})+\sum_{\alpha}\frac{\mu_{\alpha}^{\text{eq}}}{V_{a}}\big(c_{\alpha}-c_{\pi,\alpha}^{\text{eq}}\big)+\frac{1}{2}\sum_{\alpha,\beta}K_{\pi,\alpha\beta}\big(c_{\alpha}-c_{\pi,\alpha}^{\text{eq}}\big)\big(c_{\beta}-c_{\pi,\beta}^{\text{eq}}\big) &  & \alpha,\beta=A,B\end{aligned}
@@ -723,13 +769,13 @@ Or, on reconnaît ici la dérivée de l'énergie libre par rapport à la composi
  :
 \begin_inset Formula 
 \begin{equation}
-\omega_{\pi}(\mu_{A},\mu_{B})=f_{\pi}(c_{A},c_{B})-\frac{1}{V_{a}}\sum_{\alpha}\mu_{\alpha}\cdot c_{\alpha}(\mu_{A},\mu_{B}),
+\omega_{\pi}(\mu_{A},\mu_{B})=f_{\pi}(c_{A},c_{B})-\frac{1}{V_{a}}\sum_{\alpha}\mu_{\alpha}c_{\alpha}(\mu_{A},\mu_{B}),
 \end{equation}
 
 \end_inset
 
 où la nouvelle variable correspond à la fonction grand potentiel 
-\begin_inset Formula $\omega_{\pi}(\mu_{A},)$
+\begin_inset Formula $\omega_{\pi}(\mu_{A},\mu_{B})$
 \end_inset
 
 .
@@ -758,12 +804,12 @@ noprefix "false"
 ) :
 \begin_inset Formula 
 \begin{equation}
-\mu_{\alpha}(c_{A},c_{B})=V_{a}\frac{\partial f_{\pi}}{\partial c_{\alpha}}=\mu_{\alpha}^{\text{eq}}+V_{a}\sum_{\beta}K_{\pi}^{\alpha\beta}(c_{\beta}-c_{\beta,\pi}^{\text{eq}}),
+\mu_{\alpha}(c_{A},c_{B})=V_{a}\frac{\partial f_{\pi}}{\partial c_{\alpha}}=\mu_{\alpha}^{\text{eq}}+V_{a}\sum_{\beta}K_{\pi}^{\alpha\beta}(c_{\beta}-c_{\beta,\pi}^{\text{eq}}).
 \end{equation}
 
 \end_inset
 
-et inverser cette relation permet d'obtenir l'expression de la composition
+Inverser cette relation permet d'obtenir l'expression de la composition
  en fonction du potentiel chimique :
 \begin_inset Formula 
 \begin{equation}
@@ -782,7 +828,7 @@ où
 
 .
  Désormais, nous écrivons l'expression du grand potentiel dans chaque phase
- en réalisant la transformée de Legendre de l'énergie libre 
+ en réalisant la transformée de Legendre de l'énergie libre (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "eq:energie_libre_expression"
@@ -792,7 +838,7 @@ noprefix "false"
 
 \end_inset
 
- :
+) :
 \begin_inset Formula 
 \begin{equation}
 \begin{aligned}\omega_{\pi}(\mu_{A},\mu_{B}) & =f_{\pi}(c_{A},c_{B})-\frac{1}{V_{a}}\sum_{\alpha}\mu_{\alpha}c_{\alpha}(\mu_{A},\mu_{B}),\\
@@ -898,7 +944,7 @@ En exprimant
 \begin_inset Formula $\tilde{\mu}_{\alpha}$
 \end_inset
 
- à partir de la relation 
+ à partir de la relation (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "eq:expression_c"
@@ -908,7 +954,7 @@ noprefix "false"
 
 \end_inset
 
-, le grand potentiel s'écrit :
+), le grand potentiel s'écrit :
 \begin_inset Formula 
 \begin{equation}
 \tilde{\omega}_{\pi}(\tilde{\mu}_{A},\tilde{\mu}_{B})=-\sum_{\alpha}\frac{\tilde{\mu}_{\alpha}}{V_{a}}c_{\alpha,\pi}^{\text{eq}}-\sum_{\alpha\beta}\big(K_{\pi}^{-1}\big)^{\alpha\beta}\frac{\tilde{\mu}_{\alpha}\tilde{\mu}_{\beta}}{V_{a}^{2}}+\frac{1}{2}\sum_{\alpha,\beta}\big(K_{\pi}^{-1}\big)^{\alpha\beta}\frac{\tilde{\mu}_{\alpha}\tilde{\mu}_{\beta}}{V_{a}^{2}}.
@@ -987,7 +1033,7 @@ pour
 , ce qui donne explicitement l'expression suivante :
 \begin_inset Formula 
 \begin{equation}
-c_{\alpha}(\phi,\tilde{\mu}_{A},\tilde{\mu}_{B})=\big(1-p(\phi)\big)\Big[\sum_{\alpha,\beta}\frac{\tilde{\mu}_{\alpha}}{V_{a}}(K_{0}^{-1})^{\alpha\beta}+c_{\alpha,0}^{\text{eq}}\Big]+p(\phi)\Big[\Big[\sum_{\alpha,\beta}\frac{\tilde{\mu}_{\alpha}}{V_{a}}(K_{1}^{-1})^{\alpha\beta}+c_{\alpha,1}^{\text{eq}}\Big].\label{eq:c_phi_dim}
+c_{\alpha}(\phi,\tilde{\mu}_{A},\tilde{\mu}_{B})=\big(1-p(\phi)\big)\Big[\sum_{\alpha,\beta}\frac{\tilde{\mu}_{\alpha}}{V_{a}}(K_{0}^{-1})^{\alpha\beta}+c_{\alpha,0}^{\text{eq}}\Big]+p(\phi)\Big[\sum_{\alpha,\beta}\frac{\tilde{\mu}_{\alpha}}{V_{a}}(K_{1}^{-1})^{\alpha\beta}+c_{\alpha,1}^{\text{eq}}\Big].\label{eq:c_phi_dim}
 \end{equation}
 
 \end_inset
@@ -1053,7 +1099,7 @@ cite{Plapp_2016}
 
 \end_inset
 
-.
+, et de la dimension d'une énergie en joules.
  
 \end_layout
 
@@ -1475,7 +1521,7 @@ Le coefficient
  L'équation de composition avec la loi d'Onsager s'écrit :
 \begin_inset Formula 
 \begin{equation}
-\partial_{t}c_{\alpha}=\nabla\cdot\sum_{\alpha\beta}M^{\alpha\beta}(\phi)\nabla\mu_{\beta},
+\begin{aligned}\partial_{t}c_{\alpha}=\nabla\cdot\sum_{\beta}M^{\alpha\beta}(\phi)\nabla\mu_{\beta}, &  & \alpha,\beta=A,B.\end{aligned}
 \end{equation}
 
 \end_inset
@@ -1517,7 +1563,7 @@ J
  écrire l'équation de la sorte suivante :
 \begin_inset Formula 
 \begin{equation}
-\partial_{t}c_{\alpha}=\nabla\cdot\sum_{\alpha\beta}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta},
+\begin{aligned}\partial_{t}c_{\alpha}=\nabla\cdot\sum_{\beta}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta}, &  & \alpha,\beta=A,B.\end{aligned}
 \end{equation}
 
 \end_inset
@@ -1539,7 +1585,7 @@ où
 \end_inset
 
 L'équation vectorielle résultante donne en réalité un système avec deux
- équations de composition pour chaque élément 
+ équations de composition pour chaque composant 
 \begin_inset Formula $A$
 \end_inset
 
@@ -1583,8 +1629,8 @@ et la mobilité interpolée est de la forme suivante :
 
 \end_inset
 
-On peut de ce fait décrire la mobilité interpolée de chaque élément sous
- la forme d'un scalaire pour chaque élément 
+On peut de ce fait décrire la mobilité interpolée de chaque composant sous
+ la forme d'un scalaire pour 
 \begin_inset Formula $\alpha=A,B$
 \end_inset
 
@@ -1768,7 +1814,8 @@ noprefix "false"
 \begin_inset Formula 
 \begin{equation}
 \begin{aligned}\tau_{0}\big(\partial_{t}\phi+\nabla\cdot\boldsymbol{u}\phi\big) & =W^{2}\nabla^{2}\phi-\omega_{\text{dw}}^{\prime}(\phi)+\lambda p'(\phi)\Delta\bar{\omega}(\boldsymbol{\bar{\mu}}),\\
-\partial_{t}c_{\alpha}+\nabla\cdot\boldsymbol{u}c_{\alpha} & =\nabla\cdot\sum_{\alpha\beta}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta},\\
+\begin{aligned}\partial_{t}c_{\alpha}\end{aligned}
+ & =\nabla\cdot\sum_{\beta}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta}, & \alpha,\beta=A,B.\\
 \nabla\cdot\boldsymbol{u} & =0,\\
 \rho\partial_{t}\boldsymbol{u}+\rho\nabla\cdot(\boldsymbol{uu}^{T}) & =-\nabla p+\nabla\cdot(\eta(\nabla\boldsymbol{u}+\nabla\boldsymbol{u}^{T}))+\boldsymbol{F}_{\sigma}+\boldsymbol{F}_{g}.
 \end{aligned}
@@ -1873,17 +1920,12 @@ cite{fakhari_2017, boutin_2022,verdier_2020,Verdier_2024}
  ce terme additionnel, le schéma LBM classique devient :
 \begin_inset Formula 
 \begin{equation}
-f_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=f_{i}(\boldsymbol{x},t)-\frac{\delta t}{\bar{\tau}}(f_{i}-f_{i}^{\text{eq}})+\delta tS_{i}(\boldsymbol{x},t),\label{eq:LBM_ordre1}
+f_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=f_{i}(\boldsymbol{x},t)-\frac{\delta t}{\tau}(f_{i}-f_{i}^{\text{eq}})+\delta tS_{i}(\boldsymbol{x},t)\label{eq:LBM_ordre1}
 \end{equation}
 
 \end_inset
 
-où 
-\begin_inset Formula $\bar{\tau}=\tau\delta t$
-\end_inset
-
-.
- Cette formulation donne un schéma explicite et d'ordre 1 en temps.
+Cette formulation donne un schéma explicite et d'ordre 1 en temps.
  Pour améliorer la précision à l'ordre 2 en temps, on réalise une intégration
  par méthode trapézoïdale d'ordre 2 implicite.
  Cette méthode permet de traiter le forçage de manière stable et précise
@@ -1891,7 +1933,7 @@ où
  L'équation résultante est alors la suivante :
 \begin_inset Formula 
 \begin{equation}
-f_{i}^{*}=f_{i}-\frac{\delta t}{2\bar{\tau}}(f_{i}^{*}-f_{i}^{*\text{eq}})-\frac{\delta t}{2\bar{\tau}}(f_{i}-f_{i}^{\text{eq}})+\frac{\delta t}{2}S_{i}^{*}+\frac{\delta t}{2}S_{i},\label{eq:LBM_implicite}
+f_{i}^{*}=f_{i}-\frac{\delta t}{2\tau}(f_{i}^{*}-f_{i}^{*\text{eq}})-\frac{\delta t}{2\tau}(f_{i}-f_{i}^{\text{eq}})+\frac{\delta t}{2}S_{i}^{*}+\frac{\delta t}{2}S_{i},\label{eq:LBM_implicite}
 \end{equation}
 
 \end_inset
@@ -1916,8 +1958,8 @@ où l'indice
  On réalise les changements de variables suivants :
 \begin_inset Formula 
 \begin{equation}
-\begin{aligned}\bar{f}_{i}^{*}=f_{i}^{*}+\frac{\delta t}{2\bar{\tau}}(f_{i}^{*}-f_{i}^{*\text{eq}})-\frac{\delta t}{2}S_{i}^{*},\\
-\bar{f}_{i}=f_{i}+\frac{\delta t}{2\bar{\tau}}(f_{i}-f_{i}^{\text{eq}})-\frac{\delta t}{2}S_{i}.
+\begin{aligned}\bar{f}_{i}^{*}=f_{i}^{*}+\frac{\delta t}{2\tau}(f_{i}^{*}-f_{i}^{*\text{eq}})-\frac{\delta t}{2}S_{i}^{*},\\
+\bar{f}_{i}=f_{i}+\frac{\delta t}{2\tau}(f_{i}-f_{i}^{\text{eq}})-\frac{\delta t}{2}S_{i}.
 \end{aligned}
 \end{equation}
 
@@ -1930,7 +1972,7 @@ En inversant la seconde équation, on obtient l'expression de
  suivante :
 \begin_inset Formula 
 \begin{equation}
-f_{i}=\frac{2\bar{\tau}}{2\bar{\tau}+\delta t}\Big[\bar{f}_{i}+\frac{\delta t}{2\bar{\tau}}f_{i}^{\text{eq}}+\frac{\delta t}{2}S_{i}\Big].
+f_{i}=\frac{2\tau}{2\tau+\delta t}\Big[\bar{f}_{i}+\frac{\delta t}{2\tau}f_{i}^{\text{eq}}+\frac{\delta t}{2}S_{i}\Big].
 \end{equation}
 
 \end_inset
@@ -1966,10 +2008,10 @@ noprefix "false"
 ) devient :
 \begin_inset Formula 
 \begin{equation}
-\begin{aligned}f_{i}^{*} & =f_{i}-\frac{\delta t}{2\bar{\tau}}(f_{i}^{*}-f_{i}^{*\text{eq}})-\frac{\delta t}{2\bar{\tau}}(f_{i}-f_{i}^{\text{eq}})+\frac{\delta t}{2}S_{i}^{*}+\frac{\delta t}{2}S_{i},\\
-\bar{f}_{i}^{*}-\frac{\delta t}{2\bar{\tau}}(f_{i}^{*}-f_{i}^{*\text{eq}})+\frac{\delta t}{2}S_{i}^{*} & =\bar{f}_{i}-\frac{\delta t}{2\bar{\tau}}(f_{i}-f_{i}^{\text{eq}})+\frac{\delta t}{2}S_{i}-\frac{\delta t}{2\bar{\tau}}(f_{i}^{*}-f_{i}^{*\text{eq}})-\frac{\delta t}{2\bar{\tau}}(f_{i}-f_{i}^{\text{eq}})+\frac{\delta t}{2}S_{i}^{*}+\frac{\delta t}{2}S_{i},\\
-\bar{f}_{i}^{*} & =\bar{f}_{i}-\frac{\delta t}{\bar{\tau}}(f_{i}-f_{i}^{\text{eq}})+\delta tS_{i},\\
-\bar{f}_{i}^{*} & =\bar{f}_{i}-\frac{\delta t}{\bar{\tau}}(\frac{2\bar{\tau}}{2\bar{\tau}+\delta t}\Big[\bar{f}_{i}+\frac{\delta t}{2\bar{\tau}}f_{i}^{\text{eq}}+\frac{\delta t}{2}S_{i}\Big]-f_{i}^{\text{eq}})+\delta tS_{i}.
+\begin{aligned}f_{i}^{*} & =f_{i}-\frac{\delta t}{2\tau}(f_{i}^{*}-f_{i}^{*\text{eq}})-\frac{\delta t}{2\tau}(f_{i}-f_{i}^{\text{eq}})+\frac{\delta t}{2}S_{i}^{*}+\frac{\delta t}{2}S_{i},\\
+\bar{f}_{i}^{*}-\frac{\delta t}{2\tau}(f_{i}^{*}-f_{i}^{*\text{eq}})+\frac{\delta t}{2}S_{i}^{*} & =\bar{f}_{i}-\frac{\delta t}{2\tau}(f_{i}-f_{i}^{\text{eq}})+\frac{\delta t}{2}S_{i}-\frac{\delta t}{2\tau}(f_{i}^{*}-f_{i}^{*\text{eq}})-\frac{\delta t}{2\tau}(f_{i}-f_{i}^{\text{eq}})+\frac{\delta t}{2}S_{i}^{*}+\frac{\delta t}{2}S_{i},\\
+\bar{f}_{i}^{*} & =\bar{f}_{i}-\frac{\delta t}{\tau}(f_{i}-f_{i}^{\text{eq}})+\delta tS_{i},\\
+\bar{f}_{i}^{*} & =\bar{f}_{i}-\frac{\delta t}{\tau}(\frac{2\tau}{2\tau+\delta t}\Big[\bar{f}_{i}+\frac{\delta t}{2\tau}f_{i}^{\text{eq}}+\frac{\delta t}{2}S_{i}\Big]-f_{i}^{\text{eq}})+\delta tS_{i}.
 \end{aligned}
 \end{equation}
 
@@ -1978,7 +2020,7 @@ noprefix "false"
 Finalement, le schéma numérique est de la forme suivante :
 \begin_inset Formula 
 \begin{equation}
-\bar{f}_{i}^{*}=\bar{f}_{i}-\frac{\delta t}{\bar{\tau}+\delta t/2}\Big[\bar{f}_{i}-f_{i}^{\text{eq}}+\frac{\delta t}{2}S_{i}\Big]+\delta tS_{i}.
+\bar{f}_{i}^{*}=\bar{f}_{i}-\frac{\delta t}{\tau+\delta t/2}\Big[\bar{f}_{i}-f_{i}^{\text{eq}}+\frac{\delta t}{2}S_{i}\Big]+\delta tS_{i}.
 \end{equation}
 
 \end_inset
@@ -1988,7 +2030,7 @@ On remarque que cette formulation est désormais explicite.
  revenir à la formulation classique du schéma de Boltzmann sur réseau :
 \begin_inset Formula 
 \begin{equation}
-\bar{f}_{i}^{*}=\bar{f}_{i}-\frac{\delta t}{\bar{\tau}^{\prime}}\Big[\bar{f}_{i}-\bar{f}_{i}^{\text{eq}}\Big]+\delta tS_{i},
+\bar{f}_{i}^{*}=\bar{f}_{i}-\frac{\delta t}{\tau^{\prime}}\Big[\bar{f}_{i}-\bar{f}_{i}^{\text{eq}}\Big]+\delta tS_{i},
 \end{equation}
 
 \end_inset
@@ -2002,10 +2044,22 @@ où l'on a défini la fonction d'équilibre suivante :
 \end_inset
 
 et le nouveau temps de collision 
-\begin_inset Formula $\bar{\tau}^{\prime}=\bar{\tau}+\frac{\delta t}{2}$
+\begin_inset Formula $\tau^{\prime}=\tau+\frac{\delta t}{2}$
 \end_inset
 
-.
+, qui correspond au taux de collision déterminé dans le chapitre précédent
+ (Eq.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:tau_ex"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
  Ce schéma permet d’atteindre une précision d’ordre 2 en temps, tout en
  assurant une prise en compte plus précise du terme source et une meilleure
  stabilité numérique.
@@ -2070,7 +2124,7 @@ bulk
  pour obtenir une précision d’ordre 2 en temps :
 \begin_inset Formula 
 \begin{equation}
-f_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=f_{i}(\boldsymbol{x},t)-\frac{1}{\tau_{\phi}+0.5}\Big[f_{i}(\boldsymbol{x},t)-f_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+\delta tS_{\phi,i}(\boldsymbol{x},t).
+f_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=f_{i}(\boldsymbol{x},t)-\frac{\delta t}{\tau_{\phi}+\delta t/2}\Big[f_{i}(\boldsymbol{x},t)-f_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+\delta tS_{\phi,i}(\boldsymbol{x},t).
 \end{equation}
 
 \end_inset
@@ -2101,21 +2155,41 @@ S_{\phi,i}=w_{i}S_{\phi}=-\frac{w_{i}}{\tau_{0}}\Big[\omega_{\text{dw}}^{\prime}
 
 \end_inset
 
-Le taux de collision est lié à la mobilité de l'interface 
+Le taux de collision pour un schéma d'ordre 2 est lié à la mobilité de l'interfa
+ce 
 \begin_inset Formula $M_{\phi}$
 \end_inset
 
- par : 
+ par la relation : 
 \begin_inset Formula 
 \begin{equation}
-\tau_{\phi}=\frac{M_{\phi}}{\delta tc_{s}^{2}}+\frac{1}{2}.
+\tau_{\phi}=\frac{M_{\phi}}{c_{s}^{2}}.
 \end{equation}
 
 \end_inset
 
 Le schéma est construit de manière à garantir que les moments de la distribution
  d’équilibre reproduisent les quantités macroscopiques attendues.
- Ainsi, 
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+newpage
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Ainsi, 
 \end_layout
 
 \begin_layout Itemize
@@ -2187,7 +2261,7 @@ ce qui, après développement et utilisation de la relation entre
 On rappelle l'expression de l'équation vectorielle de composition :
 \begin_inset Formula 
 \begin{equation}
-\partial_{t}c_{\alpha}+\nabla\cdot\boldsymbol{u}c_{\alpha}=\nabla\cdot\sum_{\alpha\beta}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta},
+\begin{aligned}\partial_{t}c_{\alpha}=\nabla\cdot\sum_{\beta}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta}, &  & \alpha,\beta=A,B.\end{aligned}
 \end{equation}
 
 \end_inset
@@ -2199,7 +2273,7 @@ Cette équation ne possède pas de terme de forçage, ne nécessitant pas de
  B :
 \begin_inset Formula 
 \begin{equation}
-a_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=a_{i}(\boldsymbol{x},t)-\frac{1}{\tau_{A}+0.5}\Big[a_{i}(\boldsymbol{x},t)-a_{i}^{\text{eq}}(\boldsymbol{x},t)\Big].
+a_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=a_{i}(\boldsymbol{x},t)-\frac{\delta t}{\tau_{A}}\Big[a_{i}(\boldsymbol{x},t)-a_{i}^{\text{eq}}(\boldsymbol{x},t)\Big].
 \end{equation}
 
 \end_inset
@@ -2265,7 +2339,7 @@ Le moment d'ordre 0 donne directement la composition :
 Le moment d'ordre 1 est lié à l'advection :
 \begin_inset Formula 
 \begin{equation}
-\sum_{i}\xi_{i\alpha}a_{i}=u_{\alpha}c_{A}.
+\sum_{i}\xi_{i\alpha}a_{i}^{\text{eq}}=u_{\alpha}c_{A}.
 \end{equation}
 
 \end_inset
@@ -2277,7 +2351,7 @@ Le moment d'ordre 1 est lié à l'advection :
 Le moment d'ordre 2 restitue le potentiel chimique :
 \begin_inset Formula 
 \begin{equation}
-\sum_{i}\xi_{i\alpha}\xi_{i\beta}a_{i}=c_{s}^{2}\bar{\mu}_{A}\delta_{\alpha\beta}.
+\sum_{i}\xi_{i\alpha}\xi_{i\beta}a_{i}^{\text{eq}}=c_{s}^{2}\bar{\mu}_{A}\delta_{\alpha\beta}.
 \end{equation}
 
 \end_inset
@@ -2286,11 +2360,11 @@ Le moment d'ordre 2 restitue le potentiel chimique :
 \end_layout
 
 \begin_layout Standard
-Le taux de collision utilisé dans les opérateurs de collision est à la mobilité
- effective du composant A selon : 
+Le taux de collision utilisé dans les opérateurs de collision est lié à
+ la mobilité effective du composant A selon la relation suivante : 
 \begin_inset Formula 
 \begin{equation}
-\tau_{A}=\frac{\bar{M}_{A}(\phi)}{\delta tc_{s}^{2}}+\frac{1}{2},
+\tau_{A}=\frac{\bar{M}_{A}(\phi)}{c_{s}^{2}}+\frac{\delta t}{2},
 \end{equation}
 
 \end_inset
@@ -2324,7 +2398,7 @@ On rappelle l'expression des équations de Navier-Stokes à résoudre :
 Le schéma numérique pour ces équations est le suivant :
 \begin_inset Formula 
 \begin{equation}
-v_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=v_{i}(\boldsymbol{x},t)-\frac{1}{\tau_{NS}+0.5}\Big[v_{i}(\boldsymbol{x},t)-v_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+\delta tS_{v,i}.
+v_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=v_{i}(\boldsymbol{x},t)-\frac{\delta t}{\tau_{\nu}+\delta t/2}\Big[v_{i}(\boldsymbol{x},t)-v_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+\delta tS_{v,i}.
 \end{equation}
 
 \end_inset
@@ -2389,17 +2463,12 @@ avec
  la fonction suivante :
 \begin_inset Formula 
 \begin{equation}
-\Gamma_{i}(u_{\alpha})=w_{i}\Big(1+\frac{u_{\alpha}\xi_{i\alpha}}{c_{s}^{2}}+\frac{\xi_{i\alpha}\xi_{i\beta}u_{\alpha}u_{\beta}}{2c_{s}^{4}}-\frac{u_{\alpha}u_{\alpha}}{2c_{s}^{2}}\Big),
+\Gamma_{i}(\boldsymbol{u})=w_{i}\Big(1+\frac{\boldsymbol{u}\cdot\boldsymbol{\xi}_{i}}{c_{s}^{2}}+\frac{(\boldsymbol{u}\cdot\boldsymbol{\xi}_{i})^{2}}{2c_{s}^{4}}-\frac{\boldsymbol{u}^{2}}{2c_{s}^{2}}\Big).
 \end{equation}
 
 \end_inset
 
-où 
-\begin_inset Formula $\alpha,\beta,\gamma=x,y,z$
-\end_inset
-
- représente les composantes de l'espace.
- Cette fonction d’équilibre, en l’absence de termes sources, permet de retrouver
+Cette fonction d’équilibre, en l’absence de termes sources, permet de retrouver
  l’équation de Navier-Stokes compressible, avec les relations suivantes
  :
 \begin_inset Formula 
@@ -2426,7 +2495,8 @@ cite{he_1997}
 
 \end_inset
 
- pour des fluides incompressibles 
+ pour des fluides incompressibles, également utilisée dans les travaux de
+ Verdier 
 \begin_inset ERT
 status open
 
@@ -2487,7 +2557,7 @@ cite{guo_2002}
  dynamique, interpolée entre les deux phases :
 \begin_inset Formula 
 \begin{equation}
-\tau_{NS}=\frac{\nu(\phi)}{\delta tc_{s}^{2}}+\frac{1}{2},
+\tau_{\nu}=\frac{\nu(\phi)}{c_{s}^{2}},
 \end{equation}
 
 \end_inset
@@ -2988,7 +3058,7 @@ name "tab:Param_stefan"
 \end_layout
 
 \begin_layout Standard
-On peut également tracer les compositions de chaque élément (
+On peut également tracer les compositions de chaque composant (
 \begin_inset Formula $A$
 \end_inset
 
@@ -3067,6 +3137,7 @@ noprefix "false"
 
 \begin_layout Standard
 \begin_inset Float figure
+placement h
 wide false
 sideways false
 status open
@@ -4350,7 +4421,11 @@ Dans notre configuration, on considère une goutte circulaire (2D) en équilibre
  La pression est plus élevée à l'intérieur de la goutte en raison de la
  concentration des particules de fluides au sein de cette dernière.
  Pour une goutte en deux dimensions, la différence de pression est liée
- au rayon de courbure selon :
+ au rayon de courbure 
+\begin_inset Formula $R$
+\end_inset
+
+ de la goutte selon :
 \begin_inset Formula 
 \begin{equation}
 \Delta p=\frac{\sigma}{R}.
@@ -4768,7 +4843,7 @@ L'introduction de paramètres non diagonaux dans les matrices
  de temps et inversement proportionnel au pas d'espace au carré :
 \begin_inset Formula 
 \begin{equation}
-\tau_{\alpha}=\frac{\bar{M}_{\alpha}(\phi)}{\delta tc_{s}^{2}}+\frac{1}{2}=3\frac{\delta t}{\delta x^{2}}\bar{M}_{\alpha}(\phi)+\frac{1}{2}.
+\begin{aligned}\tau_{\alpha}=\frac{\bar{M}_{\alpha}(\phi)}{c_{s}^{2}}+\frac{\delta t}{2}=3\frac{\delta t^{2}}{\delta x^{2}}\bar{M}_{\alpha}(\phi)+\frac{\delta t}{2}, &  & \alpha=A,B.\end{aligned}
 \end{equation}
 
 \end_inset
@@ -4818,7 +4893,7 @@ on cohérente et sans changer les paramètres de discrétisation.
  dans l'équation de composition :
 \begin_inset Formula 
 \begin{equation}
-\partial_{t}\gamma c\alpha+\nabla\cdot\gamma\boldsymbol{u}c_{\alpha}=\nabla\cdot\gamma\sum_{\alpha,\beta}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta}.
+\begin{aligned}\partial_{t}\gamma c_{\alpha}+\nabla\cdot\gamma\boldsymbol{u}c_{\alpha}=\nabla\cdot\gamma\sum_{\beta}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta}, &  & \alpha,\beta=A,B\end{aligned}
 \end{equation}
 
 \end_inset
@@ -4859,7 +4934,7 @@ Le moment d'ordre 1 est lié à l'advection multipliée par
  :
 \begin_inset Formula 
 \begin{equation}
-\sum_{i}\xi_{i\alpha}a_{i}=\gamma u_{\alpha}c_{A}.
+\sum_{i}\xi_{i\alpha}a_{i}^{\text{eq}}=\gamma u_{\alpha}c_{A}.
 \end{equation}
 
 \end_inset
@@ -4875,7 +4950,7 @@ Le moment d'ordre 2 restitue le potentiel chimique multiplié par
  :
 \begin_inset Formula 
 \begin{equation}
-\sum_{i}\xi_{i\alpha}\xi_{i\beta}a_{i}=\gamma c_{s}^{2}\bar{\mu}_{A}\delta_{\alpha\beta}.
+\sum_{i}\xi_{i\alpha}\xi_{i\beta}a_{i}^{\text{eq}}=\gamma c_{s}^{2}\bar{\mu}_{A}\delta_{\alpha\beta}.
 \end{equation}
 
 \end_inset
@@ -4900,8 +4975,8 @@ Cependant, il est également possible de ne pas prendre en compte le paramètre
  :
 \begin_inset Formula 
 \begin{equation}
-\begin{aligned}\frac{\partial\gamma c_{\alpha}}{\partial t}+\nabla\cdot\gamma c_{\alpha}\boldsymbol{u} & =\nabla\cdot(c_{s}^{2}(\tau\delta t-\frac{\delta t}{2})(\nabla\mu_{\alpha}),\\
-\bar{M}_{\alpha}^{\prime}(\phi) & =c_{s}^{2}(\tau\delta t+\frac{\delta t}{2}).
+\begin{aligned}\frac{\partial\gamma c_{\alpha}}{\partial t}+\nabla\cdot\gamma c_{\alpha}\boldsymbol{u} & =\nabla\cdot(c_{s}^{2}(\tau_{\alpha}-\frac{\delta t}{2})(\nabla\mu_{\alpha}),\\
+\bar{M}_{\alpha}^{\prime}(\phi) & =c_{s}^{2}(\tau-\frac{\delta t}{2}).
 \end{aligned}
 \end{equation}
 
@@ -4916,8 +4991,8 @@ Cette relation entre la mobilité et le taux de collision permet alors de
  :
 \begin_inset Formula 
 \begin{equation}
-\begin{aligned}\gamma\bar{M}_{\alpha}(\phi)= & c_{s}^{2}(\tau\delta t+\frac{\delta t}{2}),\\
-\tau= & \frac{\gamma\bar{M}_{\alpha}(\phi)}{c_{s}^{2}}+\frac{1}{2}.
+\begin{aligned}\gamma\bar{M}_{\alpha}(\phi)= & c_{s}^{2}(\tau_{\alpha}-\frac{\delta t}{2}),\\
+\tau_{\alpha}= & \frac{\gamma\bar{M}_{\alpha}(\phi)}{c_{s}^{2}}+\frac{\delta t}{2}.
 \end{aligned}
 \end{equation}
 
@@ -4985,7 +5060,7 @@ Le moment d'ordre 1 est lié à l'advection multipliée par
  :
 \begin_inset Formula 
 \begin{equation}
-\sum_{i}\xi_{i\alpha}a_{i}=\gamma u_{\alpha}c_{A}.
+\sum_{i}\xi_{i\alpha}a_{i}^{\text{eq}}=\gamma u_{\alpha}c_{A}.
 \end{equation}
 
 \end_inset
@@ -4997,7 +5072,7 @@ Le moment d'ordre 1 est lié à l'advection multipliée par
 Le moment d'ordre 2 restitue le potentiel chimique :
 \begin_inset Formula 
 \begin{equation}
-\sum_{i}\xi_{i\alpha}\xi_{i\beta}a_{i}=c_{s}^{2}\bar{\mu}_{A}\delta_{\alpha\beta}.
+\sum_{i}\xi_{i\alpha}\xi_{i\beta}a_{i}^{\text{eq}}=c_{s}^{2}\bar{\mu}_{A}\delta_{\alpha\beta}.
 \end{equation}
 
 \end_inset

@@ -1040,11 +1040,11 @@ cite{cartalade_2016,Younsi2015}
 \begin_layout Standard
 En raison de la présence du terme d'anisotropie devant la dérivée temporelle,
  le schéma classique présenté précédemment doit être modifié.
- En utilisant le schéma de collision BGK, le schéma pour une équation de
- ce type s'écrit :
+ En utilisant le schéma de collision BGK à l'ordre 2, le schéma pour une
+ équation de ce type s'écrit :
 \begin_inset Formula 
 \begin{equation}
-\tau(\boldsymbol{n})f(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=f_{i}(\boldsymbol{x},t)-(1-\tau(\boldsymbol{n}))f_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t)-\frac{1}{\tau_{\phi}}\Big(f_{i}(\boldsymbol{x},t)-f_{i}^{\text{eq}}(\boldsymbol{x},t)\Big)+\omega_{i}\delta tQ_{\phi},
+\tau(\boldsymbol{n})f_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=f_{i}(\boldsymbol{x},t)-(1-\tau(\boldsymbol{n}))f_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t)-\frac{\delta t}{\tau_{\phi}+\delta t/2}\Big(f_{i}(\boldsymbol{x},t)-f_{i}^{\text{eq}}(\boldsymbol{x},t)\Big)+w_{i}\delta tQ_{\phi},
 \end{equation}
 
 \end_inset
@@ -1059,7 +1059,7 @@ où l'on retrouve le terme
  Le taux de relaxation s'écrit : 
 \begin_inset Formula 
 \begin{equation}
-\tau_{\phi}=\frac{W^{2}}{\tau_{0}}\frac{a_{s}^{2}(\boldsymbol{n})}{\delta tc_{s}^{2}}+\frac{1}{2}.
+\tau_{\phi}=\frac{W^{2}}{\tau_{0}}\frac{a_{s}^{2}(\boldsymbol{n})}{c_{s}^{2}}.
 \end{equation}
 
 \end_inset
@@ -1079,7 +1079,7 @@ La fonction d'équilibre
  s'écrit :
 \begin_inset Formula 
 \begin{equation}
-f_{i}^{eq}(\boldsymbol{x},t)=w_{i}\Bigg(\phi-\frac{\boldsymbol{\xi}_{i}}{c_{s}^{2}}\cdot\mathcal{\boldsymbol{N}}(\boldsymbol{x},t)\frac{W^{2}}{\tau_{0}}\Bigg)-\frac{1}{2}\delta tQ_{\phi}.
+f_{i}^{\text{eq}}(\boldsymbol{x},t)=w_{i}\Bigg(\phi-\frac{\boldsymbol{\xi}_{i}}{c_{s}^{2}}\cdot\boldsymbol{\mathcal{N}}(\boldsymbol{x},t)\frac{W^{2}}{\tau_{0}}\Bigg)-\frac{1}{2}\delta tQ_{\phi}.
 \end{equation}
 
 \end_inset
@@ -1141,7 +1141,7 @@ L'équation de supersaturation comporte également un terme devant la dérivée
  de collisions BGK, s'écrit alors :
 \begin_inset Formula 
 \begin{equation}
-\psi(\phi)g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=g_{i}(\boldsymbol{x},t)-(1-\psi(\phi))g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t)-\frac{1}{\tau_{U}}\Big(g_{i}(\boldsymbol{x},t)-g_{i}^{eq}(\boldsymbol{x},t)\Big)+\omega_{i}\delta tQ_{U},
+\psi(\phi)g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=g_{i}(\boldsymbol{x},t)-(1-\psi(\phi))g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t)-\frac{\delta t}{\tau_{U}}\Big(g_{i}(\boldsymbol{x},t)-g_{i}^{eq}(\boldsymbol{x},t)\Big)+w_{i}\delta tQ_{U},
 \end{equation}
 
 \end_inset
@@ -1227,7 +1227,7 @@ noprefix "false"
 ) :
 \begin_inset Formula 
 \begin{equation}
-g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=g_{i}(\boldsymbol{x},t)-\frac{1}{\tau_{U}}\Big[g_{i}(\boldsymbol{x},t)-g_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+w_{i}\delta t\Big[S+\frac{Q_{U}}{\psi(\phi)}\Big],
+g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=g_{i}(\boldsymbol{x},t)-\frac{\delta t}{\tau_{U}}\Big[g_{i}(\boldsymbol{x},t)-g_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+w_{i}\delta t\Big[S+\frac{Q_{U}}{\psi(\phi)}\Big],
 \end{equation}
 
 \end_inset
@@ -1236,7 +1236,7 @@ qui correspond à un schéma classique de résolution LBM.
  Le taux de collision s'écrit :
 \begin_inset Formula 
 \begin{equation}
-\tau_{u}=\frac{D_{l}}{\delta tc_{s}^{2}}.
+\tau_{U}=\frac{D_{l}}{c_{s}^{2}}+\frac{\delta t}{2}.
 \end{equation}
 
 \end_inset
@@ -1634,7 +1634,7 @@ Supersaturation
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1250\times1250$
+\begin_inset Formula $1000\times1000$
 \end_inset
 
 
@@ -2857,7 +2857,7 @@ Le coefficient
 
 \begin_layout Standard
 Différentes équations sont utilisées dans la littérature.
- Dans cette étude, on utilise la version de Sun et Beckerman 
+ Dans cette étude, nous considérons la version de Sun et Beckerman 
 \begin_inset ERT
 status open
 
@@ -3030,7 +3030,7 @@ Dans ce cas, il est également nécessaire de modifier l'équation afin d'utilis
  un schéma classique LBM : 
 \begin_inset Formula 
 \begin{equation}
-g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=g_{i}(\boldsymbol{x},t)-\frac{1}{\tau_{U}+1/2}\Big[g_{i}(\boldsymbol{x},t)-g_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+w_{i}\delta t\Big[S(\boldsymbol{x},t)+\frac{Q_{U}(\boldsymbol{x},t)}{\psi(\phi)}\Big].
+g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=g_{i}(\boldsymbol{x},t)-\frac{\delta t}{\tau_{U}}\Big[g_{i}(\boldsymbol{x},t)-g_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+w_{i}\delta t\Big[S(\boldsymbol{x},t)+\frac{Q_{U}(\boldsymbol{x},t)}{\psi(\phi)}\Big].
 \end{equation}
 
 \end_inset
@@ -3038,7 +3038,7 @@ g_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=g_{i}(\boldsymbol{x}
 où le taux de collision est similaire à celui défini précédemment :
 \begin_inset Formula 
 \begin{equation}
-\tau_{U}=\frac{D_{l}}{\delta tc_{s}^{2}}.
+\tau_{U}=\frac{D_{l}}{c_{s}^{2}}+\frac{\delta t}{2}.
 \end{equation}
 
 \end_inset
@@ -3179,7 +3179,7 @@ Or, le terme souhaité pour respecter l'équation de supersaturation est :
 
 \end_inset
 
-Le second terme de l'équation 
+Le second terme de l'équation (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "eq:moment1"
@@ -3189,7 +3189,7 @@ noprefix "false"
 
 \end_inset
 
- est donc supprimé dans le terme source 
+) est donc supprimé dans le terme source 
 \begin_inset Formula $S(\boldsymbol{x},t)$
 \end_inset
 
@@ -3233,13 +3233,13 @@ cite{zu_2013,fakhari_2017}
  Le schéma est le suivant :
 \begin_inset Formula 
 \begin{equation}
-\boldsymbol{h}_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=\boldsymbol{h}_{i}(\boldsymbol{x},t)-\boldsymbol{M}^{-1}\boldsymbol{SM}\Big[\boldsymbol{h}_{i}(\boldsymbol{x},t)-\boldsymbol{h}_{i}^{\text{eq}}(\boldsymbol{x},t)\Big]+\delta t\boldsymbol{\mathcal{H}}_{i},
+\boldsymbol{h}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=\boldsymbol{h}(\boldsymbol{x},t)-\boldsymbol{M}^{-1}\boldsymbol{SM}\Big[\boldsymbol{h}(\boldsymbol{x},t)-\boldsymbol{h}^{\text{eq}}(\boldsymbol{x},t)\Big]+\delta t\boldsymbol{\mathcal{H}},
 \end{equation}
 
 \end_inset
 
 où 
-\begin_inset Formula $\boldsymbol{h}_{i}$
+\begin_inset Formula $\boldsymbol{h}=(h_{i})_{i=1,...,n}$
 \end_inset
 
  est le vecteur des fonctions de distributions dans l'espace des 
@@ -3247,15 +3247,14 @@ où
 \end_inset
 
 , 
-\begin_inset Formula $\boldsymbol{\mathcal{H}}_{i}$
+\begin_inset Formula $\boldsymbol{\mathcal{H}}=(\mathcal{H}_{i})_{i=1,...,n}$
 \end_inset
 
- est le vecteur du terme source (dont chaque composante est égale et se
- note 
-\begin_inset Formula $\mathcal{H}_{i}$
+ est le vecteur du terme source, 
+\begin_inset Formula $\boldsymbol{h}^{\text{eq}}=(h_{i}^{\text{eq}})_{i=1,...,n}$
 \end_inset
 
-), 
+ est le vecteur des fonctions d'équilibres, 
 \begin_inset Formula $\boldsymbol{M}$
 \end_inset
 
@@ -3276,19 +3275,19 @@ où
  Cette matrice est de la forme suivante en D2Q9:
 \begin_inset Formula 
 \begin{equation}
-\boldsymbol{S}=\text{diag}(1,1,1,1,1,1,1,\frac{1}{\tau_{\text{NS}}+1/2},\frac{1}{\tau_{\text{NS}}+1/2}),
+\boldsymbol{S}=\text{diag}(1,1,1,1,1,1,1,\frac{\delta t}{\tau_{\nu}+\delta t/2},\frac{\delta t}{\tau_{\nu}+\delta t/2}),
 \end{equation}
 
 \end_inset
 
 Le taux de collision 
-\begin_inset Formula $\tau_{\text{NS}}$
+\begin_inset Formula $\tau_{\nu}$
 \end_inset
 
  est le taux classique utilisé dans l'opérateur BGK : 
 \begin_inset Formula 
 \begin{equation}
-\tau_{\text{NS}}=\frac{\nu(\phi)}{\delta tc_{s}^{2}}.
+\tau_{\nu}=\frac{\nu(\phi)}{c_{s}^{2}}.
 \end{equation}
 
 \end_inset
@@ -3307,7 +3306,7 @@ Dans ce cadre, nous proposons une nouvelle formulation de la fonction d'équilib
 e :
 \begin_inset Formula 
 \begin{equation}
-h_{i}^{\text{eq}}=w_{i}\Big[\Big(\frac{1-\phi}{2}\Big)p^{\star}+\Gamma_{i}\Big]-\frac{1}{2}\delta t\mathcal{H}_{i},\label{eq:feq_NS}
+h_{i}^{\text{eq}}=w_{i}\Big[\Big(\frac{1-\phi}{2}\Big)p^{\star}+\Gamma_{i}(\boldsymbol{u})\Big]-\frac{1}{2}\delta t\mathcal{H}_{i},\label{eq:feq_NS}
 \end{equation}
 
 \end_inset
@@ -3323,7 +3322,7 @@ où
  est la fonction suivante :
 \begin_inset Formula 
 \begin{equation}
-\Gamma_{i}=\Big[\Big(\frac{1-\phi}{2}\Big)\frac{u_{\alpha}\xi_{i\alpha}}{c_{s}^{2}}+\Big(\frac{1-\phi}{2}\Big)^{2}\frac{u_{\alpha}u_{\beta}\xi_{i\alpha}\xi_{i\beta}}{2c_{s}^{4}}-\Big(\frac{1-\phi}{2}\Big)^{2}\frac{u_{\alpha}u_{\alpha}}{2c_{s}^{2}}\Big].
+\Gamma_{i}(\boldsymbol{u})=\Big[\Big(\frac{1-\phi}{2}\Big)\frac{\boldsymbol{u}\cdot\boldsymbol{\xi}_{i}}{c_{s}^{2}}+\Big(\frac{1-\phi}{2}\Big)^{2}\frac{(\boldsymbol{u}\cdot\boldsymbol{\xi}_{i})^{2}}{2c_{s}^{4}}-\Big(\frac{1-\phi}{2}\Big)^{2}\frac{\boldsymbol{u}^{2}}{2c_{s}^{2}}\Big].
 \end{equation}
 
 \end_inset
@@ -5159,6 +5158,22 @@ name "tab:ecart_sigma_star"
 \end_layout
 
 \begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+newpage
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 
 \series bold
 Pics de pression
@@ -5220,6 +5235,7 @@ noprefix "false"
 
 \begin_layout Standard
 \begin_inset Float figure
+placement h
 wide false
 sideways false
 status open
@@ -5578,7 +5594,22 @@ Enfin, appliquer ce modèle aux verres nucléaires nécessite une amélioration
  dans une des phases ne tient pas.
  Or, c'est cette hypothèse qui permet de définir l'expression du terme de
  variation de densité dans les équations de Navier-Stokes.
- 
+ Il est donc nécessaire d'utiliser une autre formulation du terme de production
+ pour un système liquide/liquide, qui pourrait ensuite être ajoutée comme
+ terme de force dans le schéma LBM utilisé pour les verres au Chapitre 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:chapitre1"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ Toutefois, ce système liquide/solide a mis en évidence des phénomènes qu’il
+ est nécessaire de comprendre (notamment les pics de pression) avant de
+ pouvoir l’utiliser dans un modèle plus complexe.
 \end_layout
 
 \end_body

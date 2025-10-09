@@ -749,7 +749,7 @@ Dans le cas des verres nucléaires contenant de fortes teneurs en MoO
 
  conduit à la formation d’une vitrocéramique lors du refroidissement, pouvant
  évoluer vers une distribution hétérogène de phases enrichies et appauvries
- en certains éléments (par exemple le MoO
+ en certains composants (par exemple le MoO
 \begin_inset Formula $_{3}$
 \end_inset
 
@@ -1545,7 +1545,7 @@ e entre les différentes phases, mais également de pouvoir considérer les
  phénomènes thermodynamiques ayant lieu, et donc d'utiliser un modèle thermodyna
 miquement cohérent.
  Ce point est particulièrement important en raison de l'utilisation de données
- thermodynamiques issues des bases CALPHAD.
+ thermodynamiques issues des bases CALPHAD (CALculation of PHAse Diagram).
  La manière dont sont obtenues ces données doit être cohérente avec le modèle
  utilisé, afin de les prendre en compte correctement.
  Pour ces différentes raisons, le choix d'une méthode à champ de phase est
@@ -2000,8 +2000,20 @@ noprefix "false"
 
 \begin_layout Standard
 L'obtention des profils d'énergies pour un mélange binaire se fait grâce
- aux bases de données thermodynamiques de type CALPHAD (CALculation of PHAse
- Diagram).
+ aux bases de données thermodynamiques de type CALPHAD 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+cite{lukas_2007}
+\end_layout
+
+\end_inset
+
+.
  Cette méthode est une approche thermodynamique permettant de calculer les
  diagrammes de phases ainsi que les équilibres de phases dans des systèmes
  multi-composants de différentes natures (alliages métalliques, oxydes,
@@ -2009,7 +2021,7 @@ L'obtention des profils d'énergies pour un mélange binaire se fait grâce
  Elle repose sur des approximations d’énergie libre de Gibbs pour chaque
  phase, ajustées à partir de données expérimentales et/ou de calculs.
  L'énergie dépend de la composition de chaque phase, mais également de la
- température.
+ température .
  Il est important de noter que pour simplifier cette étude, on considère
  des phénomènes isothermes, et donc aucun couplage à la température (outre
  les données thermodynamiques obtenues à une température donnée).
@@ -2318,7 +2330,8 @@ On peut alors écrire l'équation d'évolution du paramètre d'ordre
 
 \end_inset
 
-Cette équation n'est pas conservative.
+Cette équation n'est pas conservative, mais assure la minimisation de l'énergie
+ du système.
 \end_layout
 
 \begin_layout Standard
@@ -2565,7 +2578,7 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename /home/catB/cm270055/These/écrits/manuscrit_remanie/images/diffuse_interface.pdf
+	filename images/phi.pdf
 	height 6cm
 	BoundingBox 30bp 0bp 380bp 226bp
 	clip
@@ -2875,6 +2888,11 @@ L'équation d'Allen-Cahn conservative s'écrit alors :
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+Cette équation sera utilisée par la suite pour représenter des phases de
+ volume constant.
 \end_layout
 
 \begin_layout Standard
@@ -3209,12 +3227,17 @@ où le potentiel chimique
  est obtenu par la relation suivante :
 \begin_inset Formula 
 \begin{equation}
-\mu_{\pi}=\frac{\partial f_{\pi}}{\partial c_{\pi}}
+\mu_{\pi}=V_{a}\frac{\partial f_{\pi}}{\partial c_{\pi}},
 \end{equation}
 
 \end_inset
 
-L'équation résultante est alors une équation de diffusion couplée entre
+où 
+\begin_inset Formula $V_{a}$
+\end_inset
+
+ est le volume atomique.
+ L'équation résultante est alors une équation de diffusion couplée entre
  la variable extensive et la variable intensive, puisque la composition
  diffuse selon les flux de potentiel chimique : 
 \begin_inset Formula 
@@ -3834,7 +3857,7 @@ Comme la fonction de distribution dépend du temps, de l’espace et de la
 \end_inset
 
 .
- On représente en Fig 
+ En Fig 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:reseau_2D_3D"
@@ -3854,8 +3877,29 @@ noprefix "false"
 
 \end_inset
 
- deux exemples d’ensembles normalisés de vitesses discrétisées en 2D et
- en 3D.
+ sont représentés deux exemples d’ensembles normalisés de vitesses discrétisées
+ en 2D et en 3D.
+ On note D
+\begin_inset Formula $d$
+\end_inset
+
+Q
+\begin_inset Formula $q$
+\end_inset
+
+ chaque réseau, où 
+\begin_inset Formula $d$
+\end_inset
+
+ correspond à la dimension des vecteurs vitesse, et 
+\begin_inset Formula $q$
+\end_inset
+
+ le nombre de vitesse discrétisée 
+\begin_inset Formula $\boldsymbol{e}_{i}$
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -4782,7 +4826,7 @@ avec
  Il s'écrit de la manière suivante : 
 \begin_inset Formula 
 \begin{equation}
-\Omega_{i}^{BGK}(\boldsymbol{x},t)=-\frac{1}{\tau}\Big(f_{i}(\boldsymbol{x},t)-f_{i}^{\text{eq}}(\boldsymbol{x},t)\Big),
+\Omega_{i}^{BGK}(\boldsymbol{x},t)=-\frac{\delta t}{\tau}\Big(f_{i}(\boldsymbol{x},t)-f_{i}^{\text{eq}}(\boldsymbol{x},t)\Big),
 \end{equation}
 
 \end_inset
@@ -4795,7 +4839,7 @@ où
 \begin_inset Formula $\tau$
 \end_inset
 
- représente le temps de collision, lié à la stabilité du schéma numérique
+ représente le taux de collision, lié à la stabilité du schéma numérique
  et aux paramètres de l'équation considérée.
  Les grandeurs macroscopiques du système sont retrouvées grâce aux moments
  de la fonction de distribution qui, par conservation, doivent être égaux
@@ -4803,8 +4847,8 @@ où
 \begin_inset Formula 
 \begin{equation}
 \begin{aligned}M_{0} & =\sum_{i}f_{i}=\sum_{i}f_{i}^{\text{eq}},\\
-M_{1,\alpha} & =\sum_{i}f_{i}\xi_{i\alpha}=\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha},\\
-M_{2,\alpha\beta} & =\sum_{i}f_{i}\xi_{i\alpha}\xi_{i\beta}=\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}.
+M_{1\alpha} & =\sum_{i}f_{i}\xi_{i\alpha}=\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha},\\
+M_{2}^{\alpha\beta} & =\sum_{i}f_{i}\xi_{i\alpha}\xi_{i\beta}=\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}.
 \end{aligned}
 \end{equation}
 
@@ -4830,7 +4874,7 @@ cite{kruger_2016}
  Les moments se retrouvent alors dans l'équation de la forme suivante :
 \begin_inset Formula 
 \begin{equation}
-\frac{\partial M_{0}}{\partial t}+\nabla\cdot\boldsymbol{M}_{1}\propto\nabla\cdot(\nabla\boldsymbol{M}_{2}).\label{eq:eq_moment_continue}
+\frac{\partial M_{0}}{\partial t}+\nabla\cdot\boldsymbol{M}_{1}\propto\nabla(\nabla:\boldsymbol{M}_{2}).\label{eq:eq_moment_continue}
 \end{equation}
 
 \end_inset
@@ -4885,7 +4929,7 @@ avec
  la bonne reconstruction des grandeurs macroscopiques à partir des moments
  de la fonction d'équilibre.
  Les valeurs des ensembles 
-\begin_inset Formula $\omega_{i}$
+\begin_inset Formula $w_{i}$
 \end_inset
 
  et des valeurs de 
@@ -5250,7 +5294,7 @@ name "tab:weights"
 \end_layout
 
 \begin_layout Standard
-À partir des relations 
+À partir des relations (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "eq:relations_omega_i"
@@ -5260,7 +5304,7 @@ noprefix "false"
 
 \end_inset
 
- et de la fonction d'équilibre 
+) et de la fonction d'équilibre (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "eq:distrib_eq_c"
@@ -5270,18 +5314,18 @@ noprefix "false"
 
 \end_inset
 
-, les grandeurs macroscopiques du système sont alors :
+), les grandeurs macroscopiques du système sont alors :
 \begin_inset Formula 
 \begin{equation}
 \begin{aligned}M_{0}=\sum_{i}f_{i}^{\text{eq}}=c,\\
 M_{1\alpha}=\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}=u_{\alpha}c,\\
-M_{2\alpha\beta}=\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}=c_{s}^{2}\mu_{\alpha}\delta_{\alpha\beta}.
+M_{2}^{\alpha\beta}=\sum_{i}f_{i}^{\text{eq}}\xi_{i\alpha}\xi_{i\beta}=c_{s}^{2}\mu\delta_{\alpha\beta}.
 \end{aligned}
 \end{equation}
 
 \end_inset
 
-D'après la relation 
+D'après la relation (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "eq:distrib_eq_c"
@@ -5291,16 +5335,22 @@ noprefix "false"
 
 \end_inset
 
-, l'expression de ces différents moments permet d'obtenir à l'équation continue
- suivante :
+) et les développements de Chapman-Enskog permettant d'obtenir le facteur
+ exact présent dans l'équation continue, l'expression de ces différents
+ moments permet d'obtenir à l'équation continue suivante :
 \begin_inset Formula 
 \begin{equation}
-\frac{\partial c}{\partial t}+\nabla\cdot c\boldsymbol{u}=\nabla\cdot(c_{s}^{2}(\tau\delta t-\frac{\delta t}{2})(\nabla\mu),
+\frac{\partial c}{\partial t}+\nabla\cdot c\boldsymbol{u}=\nabla\cdot(c_{s}^{2}(\tau-\frac{\delta t}{2})(\nabla\mu),
 \end{equation}
 
 \end_inset
 
-qui correspond bien à la forme d'équation recherchée (Eq 
+où le terme 
+\begin_inset Formula $c_{s}^{2}(\tau-\frac{\delta t}{2})$
+\end_inset
+
+ apparaît lors des développements.
+ Cette équation correspond bien à la forme d'équation recherchée (Eq 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "eq:equation_c"
@@ -5310,10 +5360,11 @@ noprefix "false"
 
 \end_inset
 
-), en définissant la mobilité en fonction du temps de collision :
+), en définissant la relation suivante entre la mobilité et le taux de collision
+ :
 \begin_inset Formula 
 \begin{equation}
-M=c_{s}^{2}(\tau\delta t+\frac{\delta t}{2}),
+M=c_{s}^{2}(\tau-\frac{\delta t}{2}),
 \end{equation}
 
 \end_inset
@@ -5321,13 +5372,13 @@ M=c_{s}^{2}(\tau\delta t+\frac{\delta t}{2}),
 ce qui donne l'expression suivante pour le taux de collision :
 \begin_inset Formula 
 \begin{equation}
-\tau=\frac{M}{c_{s}²\delta t}+\frac{1}{2}.
+\tau=\frac{M}{c_{s}²}+\frac{\delta t}{2}.\label{eq:tau_ex}
 \end{equation}
 
 \end_inset
 
 Cette méthode permet de résoudre tout type d'équations aux dérivées partielles
- de type advection-diffusion, mais également les équations de Navier-Stokes.
+ de type advection-diffusion, mais également les équations de Navier-Stokes
  
 \begin_inset ERT
 status open
@@ -5341,7 +5392,23 @@ cite{fakhari_2017,kruger_2016}
 
 \end_inset
 
+.
+ Plus de détails sur l'origine de ce facteur de proportionnalité entre le
+ taux de collision et la mobilité (ou d'autres paramètres en fonction de
+ l'équation considérée) sont disponibles dans la littérature 
+\begin_inset ERT
+status open
 
+\begin_layout Plain Layout
+
+
+\backslash
+cite{kruger_2016}
+\end_layout
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
@@ -5355,7 +5422,7 @@ Jusqu'ici, le seul opérateur de collision présenté est l'opérateur le plus
 \end_inset
 
 , représentant un système se relaxant vers un état d'équilibre selon le
- temps de collision 
+ taux de collision 
 \begin_inset Formula $\tau$
 \end_inset
 
@@ -5367,22 +5434,22 @@ Jusqu'ici, le seul opérateur de collision présenté est l'opérateur le plus
 
 , dont la valeur doit être supérieur à 0.5 pour assurer la stabilité du calcul.
  L'expression de 
-\begin_inset Formula $\tau$
+\begin_inset Formula $\tau_{\nu}$
 \end_inset
 
  pour l'équation de Navier-Stokes s'écrit :
 \begin_inset Formula 
 \begin{equation}
-\tau=\frac{\nu}{c_{s}^{2}\delta t}+\frac{1}{2}.
+\tau_{\nu}=\frac{\nu}{c_{s}^{2}}+\frac{\delta t}{2}.
 \end{equation}
 
 \end_inset
 
 On remarque l'analogie entre cette expression et celle pour l'équation de
  composition.
- Pour pallier cette dépendance entre les temps de collision et les paramètres
+ Pour pallier cette dépendance entre les taux de collision et les paramètres
  macroscopiques du système, d'autres méthodes ont été développées.
- Par exemple, la méthode Multiple Relaxation Time) définit un temps de collision
+ Par exemple, la méthode Multiple Relaxation Time) définit un taux de collision
  
 \begin_inset Formula $\tau_{i}$
 \end_inset
@@ -5391,7 +5458,7 @@ On remarque l'analogie entre cette expression et celle pour l'équation de
 \begin_inset Formula $f_{i}$
 \end_inset
 
-, permettant d'adapter certains temps pour améliorer la stabilité 
+, permettant d'adapter certains taux pour améliorer la stabilité 
 \begin_inset ERT
 status open
 
@@ -5408,7 +5475,7 @@ cite{dhumieres}
  Les étapes de collisions et d'advections s'écrivent alors :
 \begin_inset Formula 
 \begin{equation}
-f_{i}(\boldsymbol{x}+\boldsymbol{\xi}_{i}\delta t,t+\delta t)=f_{i}(\boldsymbol{x},t)-\boldsymbol{M}^{-1}\boldsymbol{S}\boldsymbol{M}(\boldsymbol{f}-\boldsymbol{f}^{\text{eq}}),
+\boldsymbol{f}(\boldsymbol{x}+\boldsymbol{\xi}_{i}\delta t,t+\delta t)=\boldsymbol{f}(\boldsymbol{x},t)-\boldsymbol{M}^{-1}\boldsymbol{S}\boldsymbol{M}(\boldsymbol{f}-\boldsymbol{f}^{\text{eq}}),
 \end{equation}
 
 \end_inset
@@ -5436,14 +5503,14 @@ avec
 \begin_inset Formula $\boldsymbol{S}$
 \end_inset
 
- est une matrice diagonale comprenant les temps de relaxation 
+ est une matrice diagonale comprenant les taux de relaxation 
 \begin_inset Formula $\tau_{i}$
 \end_inset
 
 .
- On impose alors un temps de collision que l'on peut modifier en fonction
+ On impose alors un taux de collision que l'on peut modifier en fonction
  de la fonction de distribution.
- Dans la littérature, il a été montré que certains temps de relaxation sont
+ Dans la littérature, il a été montré que certains taux de relaxation sont
  des paramètres libres pouvant être modifiés pour améliorer la stabilité
  
 \begin_inset ERT
@@ -5460,8 +5527,8 @@ cite{dhumieres,kruger_2016,MRT}
 
 .
  Un autre exemple d'opérateur de collision est l'opérateur Two Relaxation
- Time (TRT), qui est un cas spécial du MRT avec seulement deux temps de
- collision différents, 
+ Time (TRT), qui est un cas spécial du MRT avec seulement deux taux de collision
+ différents, 
 \begin_inset Formula $\tau_{+}$
 \end_inset
 
@@ -5496,10 +5563,10 @@ Code LBM_Saclay
 Le code utilisé pour la résolution des systèmes d'équation est le code LBM_Sacla
 y, développé au Service de Thermohydraulique et de Mécanique des Fluides
  du CEA.
- Ce code, développé depuis 2012, est basé sur la méthode de Boltzmann sur
- réseau pour simuler des phénomènes thermodynamique, notamment suite à des
- observations expérimentales dans les verres nucléaires, menées sur le site
- de Marcoule.
+ Ce code, développé depuis 2018, est basé sur la méthode de Boltzmann sur
+ réseau pour simuler des phénomènes thermodynamique et de mécanique des
+ fluides, notamment suite à des observations expérimentales dans les verres
+ nucléaires, menées sur le site de Marcoule.
  Il est utilisé pour résoudre différents systèmes d'équations aux dérivées
  partielles représentant diverses applications industrielles ou de recherche.
  

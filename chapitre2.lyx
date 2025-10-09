@@ -297,7 +297,7 @@ cite{fluegel_2008}
 \end_inset
 
 .
- La phase matrice étant principalement constituée de ces deux éléments,
+ La phase matrice étant principalement constituée de ces deux composants,
  on définit la masse volumique caractéristique 
 \begin_inset Formula $\rho_{0}=3000$
 \end_inset
@@ -307,7 +307,7 @@ cite{fluegel_2008}
 \end_inset
 
 .
- Le molybdène étant un élément lourd, sa forte concentration dans la phase
+ Le molybdène étant un composant lourd, sa forte concentration dans la phase
  gouttes augmente la masse volumique.
  On suppose alors une masse volumique dans la phase 1 de l'ordre de 
 \begin_inset Formula $\rho_{1}=$
@@ -566,11 +566,11 @@ newpage
 
 \begin_layout Standard
 Pour l'échelle de temps, on utilise le taux de collision 
-\begin_inset Formula $\tau_{\phi}$
+\begin_inset Formula $\tau_{\phi}^{\prime}=\tau_{\phi}+\delta t/2$
 \end_inset
 
  que l'on impose afin d'assurer la stabilité (ici, on impose 
-\begin_inset Formula $\tau_{\phi}=1$
+\begin_inset Formula $\tau_{\phi}^{\prime}/\delta t=1$
 \end_inset
 
  afin d'assurer la stabilité 
@@ -581,7 +581,7 @@ status open
 
 
 \backslash
-cite{kruger}
+cite{kruger_2016}
 \end_layout
 
 \end_inset
@@ -605,7 +605,7 @@ cite{kruger}
  l'équation d'interface :
 \begin_inset Formula 
 \begin{equation}
-M_{\phi}^{*}=\frac{1}{3}\big(\tau_{\phi}-\frac{1}{2}\big)\frac{\delta x^{*2}}{\delta t^{*}}.
+M_{\phi}^{*}=c_{s}^{2}\tau_{\phi}=\frac{1}{3}\big(\tau_{\phi}^{\prime}-\frac{\delta t}{2}\big)\frac{\delta x^{*2}}{\delta t^{*2}}.
 \end{equation}
 
 \end_inset
@@ -868,8 +868,8 @@ Finalement, la composition est initialisée dans chaque phase à l’aide de
 \begin_inset Formula 
 \begin{equation}
 c_{\alpha}(\mathbf{x})=\begin{cases}
-(1-\delta)c_{\alpha,0}^{\text{eq}}+\delta c_{\alpha,1}^{\text{eq}} & \text{si }\varphi(\mathbf{x})<\frac{1}{2},\\
-c_{\alpha,1}^{\text{eq}} & \text{si }\varphi(\mathbf{x})\geq\frac{1}{2}.
+(1-\delta)c_{\alpha,0}^{\text{eq}}+\delta c_{\alpha,1}^{\text{eq}} & \text{si }\phi^{\text{eq}}(\mathbf{x})<\frac{1}{2},\\
+c_{\alpha,1}^{\text{eq}} & \text{si }\phi^{\text{eq}}(\mathbf{x})\geq\frac{1}{2}.
 \end{cases}
 \end{equation}
 
@@ -932,6 +932,7 @@ cite{schuller_2023}
 
 \begin_layout Standard
 \begin_inset Float table
+placement h
 wide false
 sideways false
 status open
@@ -1986,8 +1987,8 @@ status open
 \end_inset
 
  en fonction des compositions.
- Les ellipses correspondent aux ISO-valeurs de l'énergie libre, avec une
- valeur minimale autour des points d'équilibre.
+ Les ellipses correspondent aux ISO-valeurs de l'énergie, avec une valeur
+ minimale autour des points d'équilibre.
  Le point d'équilibre de la phase 0 est visible en haut du paysage thermodynamiq
 ue, avec une ellipse étalée selon une direction privilégiée en raison de
  la différence des valeurs propres.
@@ -3352,20 +3353,7 @@ Résultats
 \begin_layout Standard
 Afin d'identifier et de quantifier les structures localisées du système
  (représentant les gouttes) nous utilisons une méthode basée sur la détection
- de composantes connexes 
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-cite{bouti2025}
-\end_layout
-
-\end_inset
-
-.
+ de composantes connexes.
  Les données (
 \begin_inset Formula $x_{i},y_{i},\phi_{i}$
 \end_inset
@@ -3542,7 +3530,7 @@ t à des gouttes fraîchement disparues entraînant la diffusion de la compositi
  dans la matrice avant qu'elle ne migre vers les plus grosses gouttes.
  Ce phénomène est particulièrement observable sur le champ de composition
  B.
- En effet, la composition d'oxyde de silicium (élément 
+ En effet, la composition d'oxyde de silicium (composant 
 \begin_inset Formula $A$
 \end_inset
 
@@ -3551,8 +3539,8 @@ t à des gouttes fraîchement disparues entraînant la diffusion de la compositi
 \end_inset
 
 ), la composition se dissout rapidement dans la matrice, entraînant peu
- de transfert de composition sur cet élément.
- En revanche, la composition en oxyde de sodium (élément 
+ de transfert de composition sur ce composant.
+ En revanche, la composition en oxyde de sodium (composant 
 \begin_inset Formula $B$
 \end_inset
 
@@ -3590,7 +3578,8 @@ noprefix "false"
 
 \end_inset
 
- les champs de potentiels chimiques, respectivement pour les éléments 
+ les champs de potentiels chimiques, respectivement pour les composants
+ 
 \begin_inset Formula $A$
 \end_inset
 
@@ -3625,88 +3614,29 @@ La composition en silice étant très faibles dans les gouttes, la disparition
  tandis que le molybdène rejoint la matrice puis les plus grosses gouttes
  pour les enrichir, et se rapprocher des compositions d'équilibre dans chacune
  des phases.
-\end_layout
-
-\begin_layout Standard
-À l'aide du repérage des composantes connexes, le nombre de gouttes au cours
- du temps pour les différentes compositions initiales est tracé en Fig.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "fig:Nombre-de-gouttelettes"
-plural "false"
-caps "false"
-noprefix "false"
-
+ Pour le potentiel chimique 
+\begin_inset Formula $\mu_{B}$
 \end_inset
 
-.
- Plus la composition initiale de MoO
-\begin_inset Formula $_{3}$
+, celui-ci est minimal au sein des petites gouttes à l’instant 
+\begin_inset Formula $t=1$
 \end_inset
 
- est importante, plus le nombre de gouttes à l'initialisation est important
- en raison de l'expression de la fraction de phase en fonction de la saturation
- (Fig.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "fig:delta_vs_s"
-plural "false"
-caps "false"
-noprefix "false"
-
+ s, tandis que la situation s’inverse à 
+\begin_inset Formula $t=2$
 \end_inset
 
-).
- Le nombre de gouttes à l'initialisation pour les cas 1.5, 2 et 3
-\begin_inset Formula $\%$
-\end_inset
-
- de MoO
-\begin_inset Formula $_{3}$
-\end_inset
-
- sont respectivement 300, 500 et 900.
- Dans les premiers instants, un grand nombre de gouttes se dissout.
- Ce phénomène est lié à la disparition des plus petites gouttes lors du
- régime transitoire avant la mise en place du régime de croissance.
- 
-\end_layout
-
-\begin_layout Standard
-En Fig.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "fig:Rayon-moyen"
-plural "false"
-caps "false"
-noprefix "false"
-
-\end_inset
-
- sont représentés les rayons moyens au cours du temps pour les trois composition
-s initiales différentes.
- Le rayon initial moyen correspond bien à 25 nm, validant à la fois l'algorithme
- des composantes connexes permettant d'obtenir le nombre de gouttes et la
- formule permettant de retrouver le rayon moyen (Eq 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "eq:rayon_moyen"
-plural "false"
-caps "false"
-noprefix "false"
-
-\end_inset
-
-).
- Bien que le nombre de gouttes diminue au cours du temps, le rayon moyen
- augmente dès les premiers instants, mettant en évidence la mise en place
- d'un régime de croissance dès le début de la simulation.
- Le rayon moyen augmente de 25 à plus de 100 nm en fin de simulation.
- La croissance est très rapide en début de simulation et ralentit au cours
- du temps.
+ s, où la valeur devient minimale dans les plus grosses gouttes.
+ Ce phénomène provient probablement des effets de couplage entre les composants
+ d'un mélange ternaire, qui est exprimé par les coefficients non-diagonaux
+ des matrices thermodynamiques.
+ En effet, puisque dans la matrice de la phase continue, le coefficient
+ non-diagonal est du même ordre de grandeur que les coefficients diagonaux,
+ le champ de potentiel chimique est influencé par les deux champs de concentrati
+on.
+ Afin de comprendre les conditions menant à un minimum ou à un maximum de
+ potentiel chimique, une étude plus poussée des matrices ainsi que des compositi
+ons initiales et d’équilibre serait nécessaire.
 \end_layout
 
 \begin_layout Standard
@@ -3763,7 +3693,7 @@ status collapsed
 status open
 
 \begin_layout Plain Layout
-Champs de composition de l'élément 
+Champs de composition du composant 
 \begin_inset Formula $A$
 \end_inset
 
@@ -3776,7 +3706,7 @@ Champs de composition de l'élément
 
 \end_inset
 
-Champs de composition de l'élément 
+Champs de composition du composant 
 \begin_inset Formula $A$
 \end_inset
 
@@ -3859,7 +3789,7 @@ status collapsed
 status open
 
 \begin_layout Plain Layout
-Champs de composition de l'élément 
+Champs de composition du composant 
 \begin_inset Formula $B$
 \end_inset
 
@@ -3872,7 +3802,7 @@ O)
 
 \end_inset
 
-Champs de composition de l'élément 
+Champs de composition du composant 
 \begin_inset Formula $B$
 \end_inset
 
@@ -3959,7 +3889,7 @@ status collapsed
 status open
 
 \begin_layout Plain Layout
-Champs de potentiel chimique de l'élément 
+Champs de potentiel chimique du composant 
 \begin_inset Formula $A$
 \end_inset
 
@@ -3972,7 +3902,7 @@ Champs de potentiel chimique de l'élément
 
 \end_inset
 
-Champs de potentiel chimique de l'élément 
+Champs de potentiel chimique du composant 
 \begin_inset Formula $A$
 \end_inset
 
@@ -4055,7 +3985,7 @@ status collapsed
 status open
 
 \begin_layout Plain Layout
-Champs de potentiel chimique de l'élément 
+Champs de potentiel chimique du composant 
 \begin_inset Formula $B$
 \end_inset
 
@@ -4068,7 +3998,7 @@ O)
 
 \end_inset
 
-Champs de potentiel chimique de l'élément 
+Champs de potentiel chimique du composant 
 \begin_inset Formula $B$
 \end_inset
 
@@ -4102,7 +4032,106 @@ name "fig:muB"
 \end_layout
 
 \begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+newpage
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+À l'aide du repérage des composantes connexes, le nombre de gouttes au cours
+ du temps pour les différentes compositions initiales est tracé en Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Nombre-de-gouttelettes"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ Plus la composition initiale de MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ est importante, plus le nombre de gouttes à l'initialisation est important
+ en raison de l'expression de la fraction de phase en fonction de la saturation
+ (Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:delta_vs_s"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+ Le nombre de gouttes à l'initialisation pour les cas 1.5, 2 et 3
+\begin_inset Formula $\%$
+\end_inset
+
+ de MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ sont respectivement 300, 500 et 900.
+ Dans les premiers instants, un grand nombre de gouttes se dissout.
+ Ce phénomène est lié à la disparition des plus petites gouttes lors du
+ régime transitoire avant la mise en place du régime de croissance.
+ 
+\end_layout
+
+\begin_layout Standard
+En Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Rayon-moyen"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ sont représentés les rayons moyens au cours du temps pour les trois composition
+s initiales différentes.
+ Le rayon initial moyen correspond bien à 25 nm, validant à la fois l'algorithme
+ des composantes connexes permettant d'obtenir le nombre de gouttes et la
+ formule permettant de retrouver le rayon moyen (Eq 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:rayon_moyen"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+ Bien que le nombre de gouttes diminue au cours du temps, le rayon moyen
+ augmente dès les premiers instants, mettant en évidence la mise en place
+ d'un régime de croissance dès le début de la simulation.
+ Le rayon moyen augmente de 25 à plus de 100 nm en fin de simulation.
+ La croissance est très rapide en début de simulation et ralentit au cours
+ du temps.
+\end_layout
+
+\begin_layout Standard
 \begin_inset Float figure
+placement h
 wide false
 sideways false
 status collapsed
@@ -4164,7 +4193,7 @@ name "fig:Nombre-de-gouttelettes"
 \begin_inset Float figure
 wide false
 sideways false
-status collapsed
+status open
 
 \begin_layout Plain Layout
 \align center
@@ -4298,7 +4327,8 @@ noprefix "false"
 \begin_inset Formula $1/3$
 \end_inset
 
- en échelle log-log, représentant la loi suivante :
+ en échelle log-log, représentant la loi suivante, illustrant la lenteur
+ à atteindre un équilibre thermodynamique :
 \begin_inset Formula 
 \begin{equation}
 r\propto t^{1/3},
@@ -4327,32 +4357,6 @@ cite{lifshitz_1961}
 On remarque que les trois simulations suivent cette loi sur les temps longs.
  Les premiers instants correspondent à l'étape transitoire, évoquée précédemment
 , avec la disparition soudaine des petites gouttes en début de simulation.
- 
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-newpage
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-En raison de cette croissance, l'équilibre thermodynamique parfait est lent
- à se mettre en place, étant donné la loi 
-\begin_inset Formula $t^{1/3}$
-\end_inset
-
-.
  
 \end_layout
 
@@ -4522,8 +4526,8 @@ noprefix "false"
 \end_inset
 
 , où la frontière de la lacune de miscibilité de la phase 0 est tracée en
- rouge, tandis que la frontière la lacune de miscibilité de la phase 1 est
- tracée en vert.
+ rouge, tandis que la frontière de la lacune de miscibilité de la phase
+ 1 est tracée en vert.
  Sur le zoom réalisé sur la frontière de la phase 1, on y observe le même
  comportement.
  
@@ -4746,9 +4750,9 @@ Résultats de simulation avec 2% de MoO
 \begin_inset Formula $_{3}$
 \end_inset
 
- représentée sur un diagramme ternaire.
- Au début de la simulation, les points sont plus étalés dans la conode que
- dans le cas à 1.5
+ représentés sur un diagramme ternaire.
+ Les points sont moins dispersés au sein de la lacune au début de la simulation
+ que pour 3
 \begin_inset Formula $\%$
 \end_inset
 
@@ -4756,7 +4760,7 @@ Résultats de simulation avec 2% de MoO
 \begin_inset Formula $_{3}$
 \end_inset
 
-.
+ et tendent plus rapidement à se placer le long de la conode d'équilibre.
  
 \begin_inset CommandInset label
 LatexCommand label
@@ -4846,6 +4850,8 @@ Résultats de la simulation avec 1.5% de MoO
 \end_inset
 
  représentés sur un diagramme ternaire.
+ Dans ce cas, les points sont très rapidement le long de la conode, montrant
+ que le système s'approche rapidement de l'équilibre thermodynamique.
  
 \begin_inset CommandInset label
 LatexCommand label
@@ -5024,7 +5030,7 @@ noprefix "false"
 \begin_inset Formula $\phi=0.5$
 \end_inset
 
- sont tracés et colorés avec la valeur du potentiel chimique de l'élément
+ sont tracés et colorés avec la valeur du potentiel chimique du composant
  
 \begin_inset Formula $A$
 \end_inset
@@ -5042,7 +5048,7 @@ noprefix "false"
 
  plus faible que la moyenne de la matrice ou encore que les plus grosses
  gouttelettes.
- Cela signifie que la composition de l'élément 
+ Cela signifie que la composition du composant 
 \begin_inset Formula $A$
 \end_inset
 
@@ -5201,7 +5207,7 @@ Simulation 3D pour 3
 \begin_inset Formula $\phi=0.5$
 \end_inset
 
- sont tracés et colorés par la valeur du potentiel chimique de l'élément
+ sont tracés et colorés par la valeur du potentiel chimique du composant
  
 \begin_inset Formula $A$
 \end_inset
@@ -5305,7 +5311,7 @@ es, menant à la domination des effets hydrodynamiques sur les effets diffusifs.
  pour que l'équilibre thermodynamique soit atteint, ou du moins que les
  variations de volume sont négligeables.
  On utilise alors des gouttes de taille fixe, en résolvant cette fois ci
- l'équation d'Allen Cahn conservative (Eq.
+ l'équation d'Allen-Cahn conservative (Eq.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -5325,7 +5331,7 @@ noprefix "false"
 \begin_inset Formula 
 \begin{equation}
 \begin{aligned}\partial_{t}\phi+\nabla\cdot\boldsymbol{u}\phi & =M_{\phi}\nabla\cdot\Big[\nabla\phi-\frac{4}{W}\phi(1-\phi)\boldsymbol{n}\Big],\\
-\partial_{t}c_{\alpha}+\nabla\cdot\boldsymbol{u}c_{\alpha} & =\nabla\cdot\sum_{\alpha,\beta}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta},\\
+\partial_{t}c_{\alpha}+\nabla\cdot\boldsymbol{u}c_{\alpha} & =\nabla\cdot\sum_{\beta}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta}, & \alpha,\beta=A,B\\
 \nabla\cdot\boldsymbol{u} & =0,\\
 \rho\partial_{t}\boldsymbol{u}+\rho\nabla\cdot(\boldsymbol{uu}^{T}) & =-\nabla p+\nabla\cdot(\eta(\nabla\boldsymbol{u}+\nabla\boldsymbol{u}^{T}))+\boldsymbol{F}_{\sigma}+\boldsymbol{F}_{g}.
 \end{aligned}
@@ -5384,7 +5390,12 @@ m, afin de se placer dans le régime hydrodynamique défini par Pe
 
 m.
  Pour l'échelle de temps, la méthode est similaire au régime diffusif, seulement
- on utilise la viscosité d'une des phases, analogue au coefficient de diffusion.
+ on utilise la viscosité d'une des phases, analogue au coefficient de diffusion,
+ qui dépend du taux de collision 
+\begin_inset Formula $\tau_{\nu}^{\prime}=\tau_{\nu}+\delta t/2$
+\end_inset
+
+.
  En imposant 
 \begin_inset Formula $\delta x^{*}$
 \end_inset
@@ -5394,7 +5405,7 @@ m.
 \end_inset
 
  et 
-\begin_inset Formula $\tau_{NS}=1$
+\begin_inset Formula $\tau_{\nu}^{\prime}/\delta t=1$
 \end_inset
 
 , on peut remonter à la viscosité de la phase matrice 
@@ -5404,7 +5415,7 @@ m.
  :
 \begin_inset Formula 
 \begin{equation}
-\nu_{0}^{*}=\frac{1}{3}\big(\tau_{NS}-\frac{1}{2}\big)\frac{\delta x^{*2}}{\delta t^{*}},
+\nu_{0}^{*}=\frac{1}{3}\big(\tau_{\nu}^{\prime}-\frac{\delta t}{2}\big)\frac{\delta x^{*2}}{\delta t^{*2}},
 \end{equation}
 
 \end_inset
@@ -6742,7 +6753,7 @@ noprefix "false"
  En revanche, bien que la gravité n'est appliquée que sur la phase goutte,
  la phase matrice subit un entraînement conséquent, modifiant la vitesse
  du système.
- Afin de considérer uniquement le différenciel de vitesse entre les phases,
+ Afin de considérer uniquement le différentiel de vitesse entre les phases,
  la vitesse moyenne de la matrice est retranchée sur tous les points du
  domaine.
  Cette vitesse moyenne est définie par l'expression :
@@ -7244,7 +7255,7 @@ aire en composition apparaît, avec
 \begin_inset Formula 
 \begin{equation}
 \begin{aligned}\partial_{t}\phi+\nabla\cdot\boldsymbol{u}\phi & =M_{\phi}\nabla^{2}\phi-\frac{M_{\phi}}{W^{2}}\omega_{\text{dw}}^{\prime}(\phi)+\frac{M_{\phi}}{W^{2}}\lambda p'(\phi)\Delta\bar{\omega}(\boldsymbol{\bar{\mu}})\\
-\partial_{t}c_{\alpha}+\nabla\cdot\boldsymbol{u}c_{\alpha} & =\nabla\cdot\sum_{\alpha}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta}\\
+\partial_{t}c_{\alpha}+\nabla\cdot\boldsymbol{u}c_{\alpha} & =\nabla\cdot\sum_{\beta}\bar{M}^{\alpha\beta}(\phi)\nabla\bar{\mu}_{\beta} & \alpha,\beta=A,B\\
 \nabla\cdot\boldsymbol{u} & =0\\
 \rho\partial_{t}\boldsymbol{u}+\rho\nabla\cdot(\boldsymbol{uu}^{T}) & =-\nabla p+\nabla\cdot(\eta(\nabla\boldsymbol{u}+\nabla\boldsymbol{u}^{T}))+\boldsymbol{F}_{\sigma}+\boldsymbol{F}_{g}.
 \end{aligned}
@@ -7264,8 +7275,8 @@ M_{\pi,A}^{*} & 0 & 0\\
 
 \end_inset
 
-où l'on peut définir mobilités interpolées intervenant dans le taux de collision
- de chaque équation de composition pour l'élément 
+où l'on peut définir les mobilités interpolées intervenant dans le taux
+ de collision de chaque équation de composition pour le composant 
 \begin_inset Formula $\alpha$
 \end_inset
 
@@ -7281,7 +7292,7 @@ Le schéma numérique est identique, avec l'ajout d'une équation de composition
  à résoudre, identique aux deux premières :
 \begin_inset Formula 
 \begin{equation}
-c_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=c_{i}(\boldsymbol{x},t)-\frac{1}{\tau_{c}+0.5}\Big[c_{i}(\boldsymbol{x},t)-c_{i}^{\text{eq}}(\boldsymbol{x},t)\Big],
+c_{i}(\boldsymbol{x}+\boldsymbol{e}_{i}\delta x,t+\delta t)=c_{i}(\boldsymbol{x},t)-\frac{\delta t}{\tau_{c}}\Big[c_{i}(\boldsymbol{x},t)-c_{i}^{\text{eq}}(\boldsymbol{x},t)\Big],
 \end{equation}
 
 \end_inset
@@ -7290,7 +7301,7 @@ où
 \begin_inset Formula $c_{i}$
 \end_inset
 
- est la fonction de distribution de l'élément 
+ est la fonction de distribution du composant 
 \begin_inset Formula $C$
 \end_inset
 
@@ -7299,7 +7310,7 @@ où
 \end_inset
 
 est la fonction de distribution, analogue à celle présentée précédemment
- pour l'élément 
+ pour le composant 
 \begin_inset Formula $A$
 \end_inset
 
@@ -7363,7 +7374,7 @@ noprefix "false"
  particulier, un plus petit domaine est résolu et les matrices identités
  sont utilisées comme matrices hessiennes.
  Les compositions initiales sont choisies arbitrairement, égales pour chaque
- élément 
+ composant 
 \begin_inset Formula $A$
 \end_inset
 
@@ -7993,13 +8004,14 @@ noprefix "false"
 .
  Pour chaque instant, le domaine est découpé en trois parties afin de représente
 r trois champs différents.
- La partie de gauche du domaine représente le potentiel chimique de l’élément
+ La partie de gauche du domaine représente le potentiel chimique du composant
  
 \begin_inset Formula $A$
 \end_inset
 
 , qui, en raison de la relation de fermeture et de l'égalité des compositions
- initiales et d'équilibre, est égal au potentiel chimique des éléments 
+ initiales et d'équilibre, est égal au potentiel chimique des composants
+ 
 \begin_inset Formula $B$
 \end_inset
 
@@ -8037,11 +8049,11 @@ noprefix "false"
 \end_inset
 
 ).
- En bas à droite est représenté le champ de composition de l'élément 
+ En bas à droite est représenté le champ de composition du composant 
 \begin_inset Formula $A$
 \end_inset
 
-, correspondant également aux valeurs des compositions des éléments 
+, correspondant également aux valeurs des compositions des composants 
 \series bold
 
 \begin_inset Formula $B$
@@ -8054,7 +8066,7 @@ noprefix "false"
 \end_inset
 
 .
- En haut à gauche est représenté la composition de l'élément 
+ En haut à gauche est représenté la composition du composant 
 \begin_inset Formula $D$
 \end_inset
 
@@ -8128,13 +8140,13 @@ Simulations 2D pour une système quaternaire.
 
  en bas.
  Pour chaque instant, différents champs sont représentés sur le domaine.
- À gauche est représenté le potentiel chimique de l'élément 
+ À gauche est représenté le potentiel chimique du composant 
 \begin_inset Formula $A$
 \end_inset
 
 .
- En bas à droite est représentée la composition pour ce même élément.
- En haut à droite est représentée la composition de l'élément 
+ En bas à droite est représentée la composition pour ce même composant.
+ En haut à droite est représentée la composition du composant 
 \begin_inset Formula $D$
 \end_inset
 
@@ -8370,8 +8382,8 @@ La robustesse de cette modélisation réside dans sa capacité à ajouter un
 \begin_inset Formula $n-1$
 \end_inset
 
- équation de composition, des matrices thermodynamiques, des vecteurs compositio
-n et potentiel chimique de dimension 
+ équations de composition, des matrices thermodynamiques, des vecteurs compositi
+on et potentiel chimique de dimension 
 \begin_inset Formula $n-1$
 \end_inset
 
@@ -8380,7 +8392,7 @@ n et potentiel chimique de dimension
 
 \begin_layout Standard
 La principale difficulté pour l'ajout d'un composant réside dans le développemen
-t des bases de données thermodynamiques, permettant d'avoir accès aux matrices
+t des bases de données thermodynamiques permettant d'avoir accès aux matrices
  hessiennes, mais également aux vecteurs de compositions d'équilibre.
  En effet, il n'existe aujourd'hui qu'une base de données ternaire pour
  les verres nucléaires.
@@ -8455,6 +8467,12 @@ tion du rayon moyen.
  d'équilibre en suivant la conode d'équilibre, montrant la bonne approximation
  des énergies libres ainsi que la robustesse du modèle à représenter le
  régime diffusif.
+ L'enrichissement en MoO
+\begin_inset Formula $_{3}$
+\end_inset
+
+ dans les simulations augmente la tendance à la séparation de phase, mais
+ ralentit la cinétique d’atteinte de l’équilibre thermodynamique.
  Des simulations 3D sont également présentées, montrant la bonne reproduction
  de la dynamique attendue dans des simulations en trois dimensions.
 \end_layout
@@ -8500,7 +8518,7 @@ Les deux régimes présentés correspondent à des cas extrêmes.
  En revanche, la différence d'ordre de grandeurs entre les viscosités et
  les coefficients de diffusion entraînerait des difficultés sur les taux
  de collision du schéma numérique de Boltzmann sur réseau.
- Des solutions existent pour palier à ces problèmes, notamment l'utilisation
+ Des solutions existent pour palier ces difficultés, notamment l'utilisation
  d'autres opérateurs de collision, comme l'opérateur MRT, ou bien d'autres
  opérateurs existant dans la littérature.
 \end_layout
