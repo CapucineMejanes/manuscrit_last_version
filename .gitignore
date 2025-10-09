@@ -1,0 +1,6 @@
+*.html
+*jar
+*.lyx~
+*.lyx.emergency
+\#*\#
+chapter*.tex
